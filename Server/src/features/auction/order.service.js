@@ -2,7 +2,7 @@ import { prisma } from "../../config/db.js";
 import generateError from "../../utils/generate.error.js";
 import { notifySiteAdmins, writeAdminAudit } from "../admin/admin.audit.service.js";
 import { getPlatformWallet } from "./platform.company.service.js";
-import { settleEscrowToSeller } from "./escrow.settlement.service.js";
+import { escrowBreakdown, settleEscrowToSeller } from "./escrow.settlement.service.js";
 import {
     changeLockedBalance,
     creditAvailableWallet,
@@ -243,8 +243,9 @@ const resolveOrderDispute = async (tx, {
     if (!["SELLER_RELEASE", "BUYER_REFUND"].includes(resolution)) {
         throw generateError("A valid dispute resolution is required", 400);
     }
-    if (!sameMoney(dispute.order.amount, dispute.order.escrowAmount)) {
-        throw generateError("Order total and locked escrow amount do not match", 409);
+    const disputeBreakdown = escrowBreakdown(dispute.order);
+    if (!sameMoney(disputeBreakdown.locked, disputeBreakdown.expectedLocked)) {
+        throw generateError("Order escrow amount does not match the expected locked funds", 409);
     }
 
     const { wallet: platformWallet } = await getPlatformWallet(tx);
@@ -253,7 +254,7 @@ const resolveOrderDispute = async (tx, {
     if (refundBuyer) {
         await changeLockedBalance(tx, {
             walletId: platformWallet.id,
-            amount: dispute.order.amount,
+            amount: disputeBreakdown.locked,
             direction: "DECREASE",
             type: "ESCROW_REFUND",
             idempotencyKey: `order:${dispute.orderId}:dispute-release`,
@@ -264,7 +265,7 @@ const resolveOrderDispute = async (tx, {
 
         await creditAvailableWallet(tx, {
             companyId: dispute.order.buyerCompanyId,
-            amount: dispute.order.amount,
+            amount: disputeBreakdown.locked,
             type: "ESCROW_REFUND",
             idempotencyKey: `order:${dispute.orderId}:dispute-recipient-credit`,
             description: "Order escrow refunded to buyer after dispute resolution",

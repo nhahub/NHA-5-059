@@ -78,14 +78,27 @@ export default function OrderPaymentGate({
     currency: 'EGP',
   };
 
+  const platformFee = quote?.platformFee != null
+    ? Number(quote.platformFee)
+    : quote?.productAmount != null
+      ? Math.round(Number(quote.productAmount) * 0.1 * 100) / 100
+      : null;
   const breakdown = quote
     ? {
         product: `${money(quote.productAmount, lang)} EGP`,
         shipping: `${money(quote.shippingAmount, lang)} EGP`,
+        fee: platformFee != null && platformFee > 0
+          ? `${money(platformFee, lang)} EGP`
+          : '',
         shippingHint:
           Number(quote.shippingAmount) > 0 && Number(quote.bundles) > 0 && Number(quote.bundlePrice) > 0
             ? `${money(quote.bundlePrice, lang)} × ${quote.bundles}`
             : '',
+        feeNote: platformFee != null && platformFee > 0
+          ? t('orders.platformFee')
+              .replace('{pct}', '10')
+              .replace('{amount}', `${money(platformFee, lang)} EGP`)
+          : '',
       }
     : null;
 

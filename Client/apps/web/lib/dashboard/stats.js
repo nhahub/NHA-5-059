@@ -35,9 +35,10 @@ function requestAmount(request) {
   return Math.round(quantity * price * 100) / 100;
 }
 
-function orderDeals(requests, role) {
+function orderDeals(requests, role, excludeAuctionIds) {
   return requests
     .filter((request) => request.status === REQUEST_STATUS.PAID)
+    .filter((request) => !(request.auctionId && excludeAuctionIds?.has(String(request.auctionId))))
     .map((request) => ({
       id: `order-${request.id}`,
       kind: 'order',
@@ -68,7 +69,13 @@ function auctionDeals(auctions, subject, companyId) {
       time(settlement.closedAt) ??
       time(auction.endAt);
     if (at === null) continue;
-    const base = { kind: 'auction', amount: finite(settlement.soldAmount), at, title: auction.title ?? '' };
+    const base = {
+      kind: 'auction',
+      auctionId: String(auction.id),
+      amount: finite(settlement.soldAmount),
+      at,
+      title: auction.title ?? '',
+    };
     const href = `/auctions/${auction.id}`;
     if (
       String(auction.creatorId) === subject ||
@@ -197,7 +204,7 @@ function dealActivities(deals) {
 
 function incomingRequests(requests) {
   return requests
-    .filter((request) => request.status === REQUEST_STATUS.PENDING)
+    .filter((request) => request.status === REQUEST_STATUS.PENDING || request.status === 'price_change')
     .sort((first, second) => String(second.createdAt).localeCompare(String(first.createdAt)))
     .map((request) => ({
       id: request.id,
@@ -209,6 +216,7 @@ function incomingRequests(requests) {
       unitPrice: finite(request.unitPrice),
       createdAt: request.createdAt,
       status: request.status,
+      priceChangePending: Boolean(request.priceChangePending),
     }));
 }
 
@@ -230,13 +238,15 @@ function buildDashboardStats({
   const listingsOk = availability.listings !== false;
   const auctionsOk = availability.auctions !== false;
 
+  const auctionDealList = auctionDeals(auctions, subject, companyId);
+  const coveredAuctionIds = new Set(auctionDealList.map((deal) => deal.auctionId));
   const buyerDeals = [
-    ...orderDeals(buyerRequests, 'buyer'),
-    ...auctionDeals(auctions, subject, companyId).filter((d) => d.role === 'buyer'),
+    ...orderDeals(buyerRequests, 'buyer', coveredAuctionIds),
+    ...auctionDealList.filter((d) => d.role === 'buyer'),
   ];
   const sellerDeals = [
-    ...orderDeals(sellerRequests, 'seller'),
-    ...auctionDeals(auctions, subject, companyId).filter((d) => d.role === 'seller'),
+    ...orderDeals(sellerRequests, 'seller', coveredAuctionIds),
+    ...auctionDealList.filter((d) => d.role === 'seller'),
   ];
   const deals = [...buyerDeals, ...sellerDeals];
   const orderEvents = [...buyerRequests, ...sellerRequests].map((request) => ({
@@ -379,6 +389,7 @@ function mapPrStatus(pr) {
   const orderStatus = String(pr.orderStatus ?? '').toUpperCase();
   if (['ESCROW', 'COMPLETED', 'DISPUTED'].includes(orderStatus)) return REQUEST_STATUS.PAID;
   const raw = String(pr.status ?? '').toLowerCase();
+  if (raw === 'price_change_pending') return 'price_change';
   if (raw === 'approved') return REQUEST_STATUS.ACCEPTED;
   if (raw === 'rejected') return REQUEST_STATUS.REJECTED;
   if (raw === 'cancelled') return REQUEST_STATUS.CANCELLED;
@@ -402,6 +413,7 @@ function normalizeBackendPurchaseRequest(pr) {
     acceptedUnitPrice: finite(pr.acceptedUnitPrice ?? pr.unitPrice),
     total: pr.total == null ? null : finite(pr.total),
     status: mapPrStatus(pr),
+    priceChangePending: String(pr.status ?? '').toLowerCase() === 'price_change_pending',
     paidAt: pr.paidAt ?? null,
     createdAt: pr.createdAt ?? null,
     deadline: pr.paymentDeadline ?? pr.responseDeadline ?? null,

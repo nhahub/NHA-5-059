@@ -7,7 +7,7 @@ import { currentSubject, failure, unauthorized } from '@/lib/orders/api';
 const STATUS_MAP = {
   pending: 'pending',
   approved: 'accepted',
-  price_change_pending: 'pending',
+  price_change_pending: 'price_change',
   rejected: 'rejected',
   expired: 'expired',
   paid: 'paid',
@@ -31,6 +31,7 @@ function normalizeRequest(request) {
     shippingAmount: request.shippingAmount == null ? 0 : Number(request.shippingAmount),
     deliveryAddress: request.deliveryAddress ?? null,
     shippingResponsibility: request.shippingResponsibility ?? null,
+    priceChangePending: String(request.status ?? '').toLowerCase() === 'price_change_pending',
     status,
     createdAt: request.createdAt,
     respondedAt: request.respondedAt ?? null,

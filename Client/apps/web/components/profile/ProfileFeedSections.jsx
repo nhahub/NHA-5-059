@@ -46,6 +46,9 @@ export const PROFILE_COPY = {
     publishedListings: 'Listings',
     activeAuctions: 'Auctions',
     revenueEgp: 'Company Revenue',
+    totalOrders: 'Orders',
+    activeOrders: 'In Progress',
+    purchasesTotal: 'Purchases',
     purchasesLabel: 'Recent Purchases',
     totalSpent: 'Total Spent',
     teamMembersLabel: 'Team Members',
@@ -86,6 +89,9 @@ export const PROFILE_COPY = {
     publishedListings: 'الإعلانات',
     activeAuctions: 'المزادات',
     revenueEgp: 'أرباح الشركة',
+    totalOrders: 'الطلبات',
+    activeOrders: 'جارية',
+    purchasesTotal: 'المشتريات',
     purchasesLabel: 'المشتريات الأخيرة',
     totalSpent: 'إجمالي المشتريات',
     teamMembersLabel: 'أعضاء الفريق',
@@ -276,6 +282,38 @@ export function AboutSection({
                 {Number(stats?.completedSalesCount ?? 0).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}
               </strong>
             </div>
+            {stats?.ordersCount != null && (
+              <div className={s.profitBox}>
+                <span className={s.profitLabel}>{c.totalOrders}</span>
+                <strong className={s.profitVal}>
+                  {Number(stats.ordersCount).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}
+                </strong>
+              </div>
+            )}
+            {stats?.pendingOrdersCount != null && (
+              <div className={s.profitBox}>
+                <span className={s.profitLabel}>{c.activeOrders}</span>
+                <strong className={s.profitVal}>
+                  {Number(stats.pendingOrdersCount).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}
+                </strong>
+              </div>
+            )}
+            {stats?.purchasesTotal != null && (
+              <div className={s.profitBox}>
+                <span className={s.profitLabel}>{c.purchasesTotal}</span>
+                <strong className={s.profitVal}>
+                  {fmtMoney(stats.purchasesTotal, lang)} {c.egp}
+                </strong>
+              </div>
+            )}
+            {stats?.bidsCount != null && (
+              <div className={s.profitBox}>
+                <span className={s.profitLabel}>{c.bidsLabel}</span>
+                <strong className={s.profitVal}>
+                  {Number(stats.bidsCount).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}
+                </strong>
+              </div>
+            )}
           </div>
         </section>
       )}

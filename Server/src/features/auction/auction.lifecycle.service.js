@@ -3,7 +3,7 @@ import { Prisma } from "../../generated/prisma/client.ts";
 import generateError from "../../utils/generate.error.js";
 import { notifySiteAdmins } from "../admin/admin.audit.service.js";
 import { getPlatformWallet, rejectPlatformCompany } from "./platform.company.service.js";
-import { settleEscrowToSeller } from "./escrow.settlement.service.js";
+import { buyerPlatformFee, settleEscrowToSeller } from "./escrow.settlement.service.js";
 import {
     changeLockedBalance,
     creditAvailableWallet,
@@ -1021,7 +1021,7 @@ const payAuctionWinner = async ({
         return existingOrder;
     }
 
-    const { wallet: platformWallet } = await getPlatformWallet(tx);
+    const { wallet: platformWallet, company: platformCompany } = await getPlatformWallet(tx);
     let winningDeposit = await tx.auctionDeposit.findFirst({
         where: { auctionId, companyId, status: { in: ["PAID", "RETAINED"] } },
     });
@@ -1043,7 +1043,9 @@ const payAuctionWinner = async ({
             destination: delivery.destination,
         })
         : null;
-    const orderTotal = toDecimal(bid.amount.toString()).plus(shipping?.amount ?? 0);
+    const platformFee = buyerPlatformFee(bid.amount);
+    const orderTotal = toDecimal(bid.amount.toString()).plus(shipping?.amount ?? 0).plus(platformFee);
+    const escrowedTotal = orderTotal.minus(shipping?.amount ?? 0);
     const appliedDepositAmount = winningDeposit
         ? (winningDeposit.amount.lessThan(bid.amount) ? winningDeposit.amount : bid.amount)
         : toDecimal(0);
@@ -1056,7 +1058,8 @@ const payAuctionWinner = async ({
         sellerCompanyId: auction.listing.companyId,
         buyerUserId: user.id,
         amount: orderTotal,
-        escrowAmount: orderTotal,
+        platformFee,
+        escrowAmount: escrowedTotal,
         shippingAmount: shipping?.amount ?? toDecimal(0),
         shippingBundles: shipping?.bundles ?? null,
         shippingBundlePrice: shipping?.bundlePrice ?? null,
@@ -1129,7 +1132,7 @@ const payAuctionWinner = async ({
 
     await changeLockedBalance(tx, {
         walletId: platformWallet.id,
-        amount: order.amount,
+        amount: escrowedTotal,
         direction: "INCREASE",
         type: "ESCROW_LOCK",
         idempotencyKey: `auction-order:${order.id}:platform-lock`,
@@ -1137,6 +1140,18 @@ const payAuctionWinner = async ({
         actorUserId: user.id,
         orderId: order.id,
     });
+
+    if (shipping && toDecimal(shipping.amount).greaterThan(0)) {
+        await creditAvailableWallet(tx, {
+            companyId: platformCompany.id,
+            amount: shipping.amount,
+            type: "SHIPPING_FEE",
+            idempotencyKey: `auction-order:${order.id}:shipping-direct`,
+            description: "Platform-collected shipping fee",
+            actorUserId: user.id,
+            orderId: order.id,
+        });
+    }
 
     const deposits = await tx.auctionDeposit.findMany({
         where: { auctionId, status: { in: ["PAID", "RETAINED"] } },
@@ -1215,14 +1230,16 @@ const quoteAuctionPayment = async ({
     }
 
     const productAmount = order.amount.minus(order.shippingAmount);
+    const platformFee = buyerPlatformFee(productAmount);
     if (auction.listing.shippingResponsibility !== "PLATFORM") {
         return {
             productAmount,
+            platformFee,
             shippingAmount: toDecimal(0),
             bundles: 0,
             bundlePrice: toDecimal(0),
             weightKg: toDecimal(0),
-            total: order.amount,
+            total: productAmount.plus(platformFee),
             deliveryAddress: null,
             platformShips: false,
         };
@@ -1237,11 +1254,12 @@ const quoteAuctionPayment = async ({
     });
     return {
         productAmount: quote.productAmount,
+        platformFee,
         shippingAmount: quote.shipping.amount,
         bundles: quote.shipping.bundles,
         bundlePrice: quote.shipping.bundlePrice,
         weightKg: quote.shipping.weightKg,
-        total: quote.total,
+        total: quote.productAmount.plus(quote.shipping.amount).plus(platformFee),
         deliveryAddress: quote.delivery.snapshot,
         platformShips: true,
     };

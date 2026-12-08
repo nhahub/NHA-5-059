@@ -1,5 +1,5 @@
 import { get } from './client';
 
-export function getDashboardStats() {
-  return get('/api/dashboard/stats');
+export function getDashboardStats({ fresh = false } = {}) {
+  return get(`/api/dashboard/stats${fresh ? '?fresh=1' : ''}`);
 }

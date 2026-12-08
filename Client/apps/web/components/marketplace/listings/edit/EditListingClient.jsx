@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import FlairButton from '@bikia/ui/FlairButton';
 import { getMyListing, saveDraftListing, updateListing } from '@/api/listings';
 import { ensureAccessToken } from '@/api/client';
+import { getAddresses } from '@/api/auth';
+import { governoratesFor } from '@bikia/i18n/dictionaries';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { DIRS } from '@bikia/i18n/config';
 import {
@@ -164,8 +166,46 @@ export default function EditListingClient({ listingId }) {
   const [saved, setSaved] = useState(false);
   const [isDraft, setIsDraft] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [addresses, setAddresses] = useState([]);
+  const [selectedAddressId, setSelectedAddressId] = useState('');
   const draftConvertedRef = useRef(false);
   const mediaUrlsRef = useRef([]);
+
+  useEffect(() => {
+    let alive = true;
+    getAddresses()
+      .then((res) => {
+        if (alive) setAddresses(Array.isArray(res?.data?.addresses) ? res.data.addresses : []);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const pickSavedAddress = useCallback((id) => {
+    setSelectedAddressId(id);
+    const chosen = addresses.find((item) => item.id === id);
+    if (!chosen) return;
+    const govNames = governoratesFor(lang);
+    const gov = govNames[chosen.gov] ?? '';
+    const full = [chosen.street, chosen.building ? `${t('addr.building')} ${chosen.building}` : '', chosen.details, gov]
+      .filter(Boolean)
+      .join(', ');
+    setForm((prev) => prev && ({
+      ...prev,
+      governorate: gov || prev.governorate,
+      city: chosen.city || prev.city,
+      fullAddress: full || prev.fullAddress,
+    }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.governorate;
+      delete next.city;
+      delete next.fullAddress;
+      return next;
+    });
+  }, [addresses, lang, t]);
 
   useEffect(() => () => {
     mediaUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
@@ -523,6 +563,18 @@ export default function EditListingClient({ listingId }) {
                   <p className={s.shipNote}>{t('listings.new.ship.platformNote')}</p>
                 )}
               </Field>
+
+              {addresses.length > 0 && (
+                <Field id="edit-saved-address" label={t('addr.title')} full>
+                  <Select id="edit-saved-address" value={selectedAddressId} onChange={pickSavedAddress} placeholder={t('addr.select')}>
+                    {addresses.map((addr) => (
+                      <option key={addr.id} value={addr.id}>
+                        {`${governoratesFor(lang)[addr.gov] ?? ''} · ${addr.city} — ${addr.street}`}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              )}
 
               <Field id="edit-gov" label={t('listings.new.f.country')} error={errors.governorate}>
                 <TextInput id="edit-gov" value={form.governorate} onChange={(v) => setField('governorate', v)} error={errors.governorate} />

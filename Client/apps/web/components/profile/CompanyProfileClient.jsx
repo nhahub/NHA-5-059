@@ -83,10 +83,14 @@ export default function CompanyProfileClient({ companyId }) {
   const teamMembers = company.teamMembers ?? [];
   const heatmap = company.activityHeatmap ?? [];
 
+  const fmt = (n) => Number(n ?? 0).toLocaleString(isAr ? 'ar-EG' : 'en-US');
   const statItems = [
-    { label: pc.publishedListings, value: Number(company.listingsCount ?? 0).toLocaleString(isAr ? 'ar-EG' : 'en-US') },
-    { label: pc.activeAuctions, value: Number(company.auctionsCount ?? 0).toLocaleString(isAr ? 'ar-EG' : 'en-US') },
+    { label: pc.publishedListings, value: fmt(company.listingsCount) },
+    { label: pc.activeAuctions, value: fmt(company.auctionsCount) },
+    { label: pc.teamMembersLabel, value: fmt(company.membersCount) },
+    { label: pc.totalOrders, value: fmt(company.ordersCount) },
     { label: pc.revenueEgp, value: `${fmtMoney(company.totalRevenue, lang)} ${pc.egp}`, accent: true },
+    { label: pc.completedDeals, value: fmt(company.completedDealsCount) },
   ];
 
   return (
@@ -175,7 +179,7 @@ export default function CompanyProfileClient({ companyId }) {
           )}
 
           {activeTab === 'about' && (
-            <AboutSection company={company} stats={{ totalRevenue: company.totalRevenue, completedRevenue: company.completedRevenue, completedSalesCount: company.completedSalesCount }} teamMembers={teamMembers} showProfit showTeam lang={lang} />
+            <AboutSection company={company} stats={company} teamMembers={teamMembers} showProfit showTeam lang={lang} />
           )}
         </div>
       </article>
