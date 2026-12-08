@@ -1020,7 +1020,21 @@
 }
 
 .stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-step-actions {
-    gap: 10px
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding-block: 8px max(8px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(8, 11, 8, 0), rgba(8, 11, 8, .9) 30%)
+}
+
+.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-interest-chips {
+    gap: 6px
+}
+
+.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-chip {
+    padding-inline: 8px;
+    font-size: 13px
 }
 
 .stage.is-compact .login-card.is-account:has(.lf-textarea) .hero.hero-static {
@@ -1653,6 +1667,7 @@
 
 .lf-side form.lf-register .lf-fields>.lf-field:has(.lf-textarea),
 .lf-side form.lf-register .lf-fields>.lf-pw-pair,
+.lf-side form.lf-register .lf-fields>.lf-interests,
 .lf-side form.lf-register .lf-fields>.lf-step-actions {
     grid-column: 1 / -1
 }
@@ -1970,3 +1985,90 @@
 }
 
 /* end interests */
+
+/* start register desktop layout */
+
+@media (min-width:769px) {
+    .login-card.is-account {
+        max-height: calc(100dvh - 48px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable
+    }
+
+    .lf-side form.lf-register {
+        height: 414px;
+        align-content: start;
+        align-items: start;
+        overflow-y: auto;
+        overscroll-behavior: contain
+    }
+
+    .lf-side form.lf-register .lf-fields {
+        max-height: 414px;
+        overflow-y: auto;
+        align-content: start;
+        padding-inline-end: 8px;
+        scrollbar-gutter: stable
+    }
+
+    .lf-side form.lf-register>button.lf-submit,
+    .lf-side form.lf-register .lf-step-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 5
+    }
+
+    .login-card.is-account .lf-register {
+        min-height: 0
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields {
+        row-gap: 2px
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]) {
+        flex-basis: calc(50% - 8px)
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-line1"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(.lf-textarea),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-interests,
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-step-actions {
+        flex-basis: 100%
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-step-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+        padding-block: 8px;
+        background: linear-gradient(180deg, rgba(12, 15, 12, 0), var(--panel-b) 35%)
+    }
+
+    .lf-side form.lf-register:has(.lf-textarea) {
+        align-content: start;
+        align-items: start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable
+    }
+
+    .lf-side form.lf-register:has(.lf-textarea) .lf-fields {
+        max-height: 414px;
+        overflow-y: auto;
+        padding-inline-end: 8px;
+        scrollbar-gutter: stable
+    }
+
+    .lf-side form.lf-register:has(.lf-textarea) .lf-step-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        padding-block: 8px;
+        background: linear-gradient(180deg, rgba(8, 11, 8, 0), rgba(8, 11, 8, .96) 30%)
+    }
+}
+
+/* end register desktop layout */

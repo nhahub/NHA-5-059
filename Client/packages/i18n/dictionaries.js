@@ -1058,6 +1058,8 @@ export const dictionaries = {
     'register.interestOther': 'Other',
     'register.interestOtherPh': 'Type your interest…',
     'register.interestsHint': 'Pick at least one. Custom interests are reviewed by support before being added.',
+    'register.interestsFallbackHint':
+      'No active categories. Choose one suggestion or enter your own; support will review it.',
     'register.verifyTitle': 'Check your email',
     'register.verifyText1': 'We created your account and sent a verification message to',
     'register.verifyText2': 'Confirm your email, then sign in.',
@@ -3523,6 +3525,7 @@ export const dictionaries = {
     'register.interestOther': 'أخرى',
     'register.interestOtherPh': 'اكتب اهتمامك…',
     'register.interestsHint': 'اختر اهتمامًا واحدًا على الأقل. الاهتمامات المخصصة تراجعها الدعم قبل إضافتها.',
+    'register.interestsFallbackHint': 'لا توجد تصنيفات نشطة. اختر مقترحًا واحدًا أو اكتب اهتمامك؛ وسيراجعه الدعم.',
     'register.verifyTitle': 'تحقق من بريدك الإلكتروني',
     'register.verifyText1': 'أنشأنا حسابك وأرسلنا رسالة تحقق إلى',
     'register.verifyText2': 'أكّد بريدك الإلكتروني ثم سجّل الدخول.',

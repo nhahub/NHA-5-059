@@ -11,6 +11,7 @@
         "dev": "nodemon src/server.js",
         "start": "node src/server.js",
         "seed": "node prisma/seed.js",
+        "seed:categories": "node prisma/seed-material-categories.js",
         "grant:site-admin": "node prisma/grant-site-admin.js",
         "configure:platform-company": "node prisma/configure-platform-company.js",
         "test": "node --test"

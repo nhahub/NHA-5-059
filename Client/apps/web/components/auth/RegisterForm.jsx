@@ -30,6 +30,16 @@ const INVITE_ROLE_KEYS = {
   BUYER: 'dash.permissions.buyer',
 };
 
+const FALLBACK_INTERESTS = [
+  { value: 'Metals', ar: 'معادن' },
+  { value: 'Plastics', ar: 'بلاستيك' },
+  { value: 'Paper & Cardboard', ar: 'ورق وكرتون' },
+  { value: 'Glass', ar: 'زجاج' },
+  { value: 'Leather', ar: 'جلود' },
+  { value: 'Wood', ar: 'أخشاب' },
+  { value: 'Industrial Equipment', ar: 'معدات صناعية' },
+];
+
 function inviteRoleLabel(roleName, t) {
   const key = INVITE_ROLE_KEYS[String(roleName ?? '').trim().toUpperCase()];
   return key ? t(key) : String(roleName ?? '');
@@ -147,7 +157,14 @@ export function RegisterFormBody({ onDone, onBack, lang = 'en' }) {
   };
 
   const [otherOpen, setOtherOpen] = useState(false);
-  const otherSelected = otherOpen || Boolean(v.customInterest?.trim());
+  const fallbackInterests = categories.length
+    ? []
+    : FALLBACK_INTERESTS.map((interest) => ({
+      ...interest,
+      label: lang === 'ar' ? interest.ar : interest.value,
+    }));
+  const selectedFallback = fallbackInterests.some(({ value }) => value === v.customInterest);
+  const otherSelected = otherOpen || (Boolean(v.customInterest?.trim()) && !selectedFallback);
 
   useEffect(() => {
     let token = new URLSearchParams(window.location.search).get('invitation');
@@ -451,13 +468,11 @@ export function RegisterFormBody({ onDone, onBack, lang = 'en' }) {
             <EmailField id={`${id}-ce`} name="company-email" label={t('register.companyEmail')} {...field('companyEmail')} />
             <TextField id={`${id}-cy`} name="country-name" label={t('register.country')} icon="globe" placeholder={t('register.ph.country')} autoComplete="country-name" autoCapitalize="words" lang={lang} {...field('country')} />
             <TextField id={`${id}-ci`} name="address-level2" label={t('register.city')} icon="pin" placeholder={t('register.ph.city')} autoComplete="address-level2" autoCapitalize="words" lang={lang} {...field('city')} />
-            <TextField id={`${id}-st`} name="address-line1" label={t('register.street')} icon="road" placeholder={t('register.ph.street')} autoComplete="address-line1" autoCapitalize="words" lang={lang} {...field('street')} />
-            <TextAreaField id={`${id}-de`} name="description" label={t('register.description')} placeholder={t('register.ph.description')} {...field('description')} />
 
             <div className="lf-interests" ref={refs.interestIds} tabIndex={-1}>
               <span className="lf-label">{t('register.interests')}</span>
               <div className="lf-interest-chips" role="group" aria-label={t('register.interests')}>
-                {categories.map((cat) => {
+                {categories.length ? categories.map((cat) => {
                   const selected = (v.interestIds ?? []).includes(cat.id);
                   return (
                     <button
@@ -471,19 +486,31 @@ export function RegisterFormBody({ onDone, onBack, lang = 'en' }) {
                       {cat.name}
                     </button>
                   );
-                })}
+                }) : fallbackInterests.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={`lf-chip${v.customInterest === value ? ' lf-chip-on' : ''}`}
+                    aria-pressed={v.customInterest === value}
+                    disabled={busy}
+                    onClick={() => {
+                      setOtherOpen(false);
+                      set('customInterest')(v.customInterest === value ? '' : value);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
                 <button
                   type="button"
                   className={`lf-chip${otherSelected ? ' lf-chip-on' : ''}`}
                   aria-pressed={otherSelected}
                   disabled={busy}
                   onClick={() => {
-                    setOtherOpen((open) => {
-                      const next = !open;
-                      if (!next) set('customInterest')('');
-                      else setTimeout(() => refs.customInterest.current?.focus(), 0);
-                      return next;
-                    });
+                    const next = !otherOpen;
+                    setOtherOpen(next);
+                    set('customInterest')('');
+                    if (next) setTimeout(() => refs.customInterest.current?.focus(), 0);
                   }}
                 >
                   {t('register.interestOther')}
@@ -506,8 +533,13 @@ export function RegisterFormBody({ onDone, onBack, lang = 'en' }) {
               {(shown('interestIds') || shown('customInterest')) && (
                 <span className="lf-err" role="alert">{shown('interestIds') || shown('customInterest')}</span>
               )}
-              <p className="lf-hint">{t('register.interestsHint')}</p>
+              <p className="lf-hint">
+                {t(categories.length ? 'register.interestsHint' : 'register.interestsFallbackHint')}
+              </p>
             </div>
+
+            <TextField id={`${id}-st`} name="address-line1" label={t('register.street')} icon="road" placeholder={t('register.ph.street')} autoComplete="address-line1" autoCapitalize="words" lang={lang} {...field('street')} />
+            <TextAreaField id={`${id}-de`} name="description" label={t('register.description')} placeholder={t('register.ph.description')} {...field('description')} />
 
             <div className="lf-step-actions">
               <FlairButton type="button" className="lf-submit lf-back" onClick={() => { setFormError(null); setStep(1); }} disabled={busy}>
