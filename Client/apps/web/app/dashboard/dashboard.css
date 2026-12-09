@@ -699,7 +699,8 @@ html:not([data-theme="light"]) .db-statLabel {
     color: var(--neon);
 }
 
-.db-pill_pending {
+.db-pill_pending,
+.db-pill_price_change {
     border-color: color-mix(in srgb, var(--warn) 45%, transparent);
     background: color-mix(in srgb, var(--warn) 10%, transparent);
     color: var(--dash-status-ink);

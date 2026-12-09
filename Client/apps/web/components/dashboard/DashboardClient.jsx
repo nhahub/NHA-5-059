@@ -768,6 +768,7 @@ function orderStatus(status) {
   if (status === 'rejected') return 'rejected';
   if (status === 'expired') return 'expired';
   if (status === 'cancelled') return 'cancelled';
+  if (status === 'price_change') return 'price_change';
   return 'pending';
 }
 
@@ -786,8 +787,9 @@ function orderFulfillmentOpen(order) {
 }
 
 function orderSection(status) {
-  if (status === 'pending') return 'requests';
+  if (status === 'pending' || status === 'price_change') return 'requests';
   if (status === 'accepted') return 'payment';
+  if (status === 'rejected' || status === 'cancelled' || status === 'expired') return 'rejected';
   return 'history';
 }
 
@@ -921,6 +923,7 @@ function buildSellerOrders(requests = [], auctions = []) {
       unitPrice,
       amount: orderAmount(request),
       status: String(request.status ?? '').toLowerCase(),
+      priceChangePending: Boolean(request.priceChangePending),
       deadline: request.deadline ?? request.paymentDeadline ?? request.responseDeadline ?? null,
       createdAt: request.createdAt ?? null,
       paidAt: request.paidAt ?? null,
@@ -994,6 +997,7 @@ const ORDER_TABS = [
   { key: 'requests', labelKey: 'ord.tab_requests', emptyKey: 'ord.empty_requests' },
   { key: 'payment', labelKey: 'ord.tab_awaiting', emptyKey: 'ord.empty_awaiting' },
   { key: 'history', labelKey: 'ord.tab_orders', emptyKey: 'ord.empty_orders' },
+  { key: 'rejected', labelKey: 'ord.tab_rejected', emptyKey: 'ord.empty_rejected' },
 ];
 
 const SO_TONE = {
@@ -1001,6 +1005,7 @@ const SO_TONE = {
   active: 'ok',
   processing: 'ok',
   pending: 'warn',
+  price_change: 'warn',
   rejected: 'bad',
   cancelled: 'bad',
   expired: 'bad',
@@ -1221,7 +1226,7 @@ function OrdersBoardView({ orders, mode, available, loading = false, notice, bus
   }, [orderParam, orders, mode, onPay]);
 
   const grouped = useMemo(() => {
-    const map = { requests: [], payment: [], history: [] };
+    const map = { requests: [], payment: [], history: [], rejected: [] };
     orders.forEach((order) => {
       map[orderSection(orderPaymentExpired(order, now) ? 'expired' : order.status)].push(order);
     });
@@ -1381,11 +1386,13 @@ function OrdersBoardView({ orders, mode, available, loading = false, notice, bus
                         {busyId === order.id ? t('bd.req.working') : t('orders.pay')}
                       </button>
                     )}
-                    {mode === 'seller' && order.kind === 'listing' && order.status === 'pending' && (
+                    {mode === 'seller' && order.kind === 'listing' && ['pending', 'price_change'].includes(order.status) && (
                       <>
-                        <button type="button" className="so-primary" disabled={busyId === order.id} onClick={() => onRespond?.(order, 'accept')}>
-                          {busyId === order.id ? t('bd.req.working') : t('bd.req.approve')}
-                        </button>
+                        {order.status !== 'price_change' && (
+                          <button type="button" className="so-primary" disabled={busyId === order.id} onClick={() => onRespond?.(order, 'accept')}>
+                            {busyId === order.id ? t('bd.req.working') : t('bd.req.approve')}
+                          </button>
+                        )}
                         <button type="button" className="so-danger" disabled={busyId === order.id} onClick={() => onRespond?.(order, 'reject')}>
                           {t('bd.req.reject')}
                         </button>
@@ -1757,7 +1764,7 @@ function IncomingRequests({ requests, total, available }) {
                 <Link href={`/listings/${request.listingId}`} className={"db-requestTitle"}>
                   {request.title}
                 </Link>
-                <StatusPill status="pending" />
+                <StatusPill status={request.status === 'price_change' ? 'price_change' : 'pending'} />
               </div>
               <dl className={"db-requestFacts"}>
                 <div>
@@ -1780,7 +1787,7 @@ function IncomingRequests({ requests, total, available }) {
                 </div>
               </dl>
               <div className={"db-requestActions"}>
-                {ACTIONS.map((entry) => (
+                {ACTIONS.filter((entry) => !(request.status === 'price_change' && entry.action === 'accept')).map((entry) => (
                   <button key={entry.action} type="button" className={`${"db-actionBtn"} ${entry.action === 'accept' ? "db-actionPrimary" : ''}`} disabled={busyId === request.id} onClick={() => respond(request, entry)}>
                     {busyId === request.id ? t('bd.req.working') : t(entry.labelKey)}
                   </button>
@@ -2682,12 +2689,11 @@ export default function DashboardClient({
   const [liveStats, setLiveStats] = useState(stats);
   const [savedAddresses, setSavedAddresses] = useState([]);
   const [statsReady, setStatsReady] = useState(() => Boolean(
-    stats && (
+    stats && stats.availability && Object.keys(stats.availability).length > 0 && (
       stats.buyerRequests?.length
       || stats.sellerRequests?.length
       || stats.myListings?.length
       || stats.myAuctions?.length
-      || stats.availability
     ),
   ));
 
@@ -2728,7 +2734,7 @@ export default function DashboardClient({
         .catch((err) => {
           if (live && err?.status === 401) router.replace('/login?next=/dashboard');
         });
-      getDashboardStats()
+      getDashboardStats({ fresh: true })
         .then((res) => {
           if (live && res?.data) setLiveStats(res.data);
         })
@@ -2758,7 +2764,7 @@ export default function DashboardClient({
 
   useEffect(() => {
     const onStatsRefresh = () => {
-      getDashboardStats()
+      getDashboardStats({ fresh: true })
         .then((res) => {
           if (res?.data) setLiveStats(res.data);
         })
@@ -2945,7 +2951,7 @@ export default function DashboardClient({
       const nextListings = (base.myListings ?? []).filter((item) => String(item.id) !== String(deletedId));
       return { ...base, myListings: nextListings };
     });
-    getDashboardStats()
+    getDashboardStats({ fresh: true })
       .then((res) => {
         if (res?.data) setLiveStats(res.data);
       })
@@ -2953,7 +2959,7 @@ export default function DashboardClient({
   };
 
   const handleListingsChanged = () => {
-    getDashboardStats()
+    getDashboardStats({ fresh: true })
       .then((res) => {
         if (res?.data) setLiveStats(res.data);
       })

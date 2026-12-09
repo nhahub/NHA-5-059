@@ -97,7 +97,13 @@ export default function ChatListClient({ onSelect, embedded = false, activeOrder
     );
   }
   if (state.error) return <p className={styles.error}>{state.error || t("chat.loadError")}</p>;
-  if (state.items.length === 0) return <p className={styles.empty}>{t("chat.empty")}</p>;
+  if (state.items.length === 0) {
+    return (
+      <div className={`${listClass} ${styles.waEmptyWrap}`}>
+        <p className={styles.waEmpty}>{t("chat.empty")}</p>
+      </div>
+    );
+  }
 
   return (
     <div className={listClass}>

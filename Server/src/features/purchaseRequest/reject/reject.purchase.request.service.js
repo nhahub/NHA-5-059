@@ -29,7 +29,7 @@ const rejectPurchaseRequestService = async ({
     if (!request) {
         throw generateError("Purchase request not found", 404);
     }
-    if (request.status !== "PENDING") {
+    if (!["PENDING", "PRICE_CHANGE_PENDING"].includes(request.status)) {
         throw generateError("Only pending purchase requests can be rejected", 400);
     }
     if (request.listing.companyId !== companyId) {

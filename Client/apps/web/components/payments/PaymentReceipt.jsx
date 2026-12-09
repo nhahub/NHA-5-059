@@ -17,6 +17,7 @@ const COPY = {
     subtotal: 'Subtotal',
     product: 'Product',
     shipping: 'Shipping',
+    fee: 'Platform fee',
     total: 'TOTAL',
     paid: 'PAID',
     cardLabel: 'Payment Card',
@@ -36,6 +37,7 @@ const COPY = {
     subtotal: 'الإجمالي الفرعي',
     product: 'المنتج',
     shipping: 'الشحن',
+    fee: 'رسوم المنصة',
     total: 'الإجمالي',
     paid: 'مدفوع',
     cardLabel: 'بطاقة الدفع',
@@ -276,7 +278,9 @@ export default function PaymentReceipt({
             <dl className={s.paperTotals}>
               <div className={s.paperRow}><dt>{t.product}</dt><dd dir="ltr">{breakdown.product}</dd></div>
               <div className={s.paperRow}><dt>{t.shipping}</dt><dd dir="ltr">{breakdown.shipping}</dd></div>
+              {breakdown.fee ? <div className={s.paperRow}><dt>{t.fee}</dt><dd dir="ltr">{breakdown.fee}</dd></div> : null}
               {breakdown.shippingHint ? <div className={s.paperHint}>{breakdown.shippingHint}</div> : null}
+              {breakdown.feeNote ? <div className={s.paperHint}>{breakdown.feeNote}</div> : null}
               <div className={`${s.paperRow} ${s.paperRowTotal}`}><dt>{t.total}</dt><dd dir="ltr">{amountText}</dd></div>
             </dl>
           ) : (

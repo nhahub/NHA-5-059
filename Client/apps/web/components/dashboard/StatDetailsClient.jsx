@@ -496,7 +496,7 @@ export default function StatDetailsClient({ metric }) {
     setLoading(true);
     setError('');
     try {
-      const response = await getDashboardStats();
+      const response = await getDashboardStats({ fresh: true });
       setStats(response?.data ?? null);
     } catch (err) {
       if (err?.status === 401) {

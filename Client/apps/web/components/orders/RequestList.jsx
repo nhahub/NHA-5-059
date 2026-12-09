@@ -207,11 +207,13 @@ export default function RequestList({ requests, view }) {
                 </FlairButton>
               </div>
             )}
-            {view === "seller" && request.status === "pending" && (
+            {view === "seller" && ["pending", "price_change"].includes(request.status) && (
               <div className={styles.actions}>
-                <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "accept")}>
-                  {t("orders.accept")}
-                </FlairButton>
+                {request.status === "pending" && (
+                  <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "accept")}>
+                    {t("orders.accept")}
+                  </FlairButton>
+                )}
 
                 <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "reject")}>
                   {t("orders.reject")}

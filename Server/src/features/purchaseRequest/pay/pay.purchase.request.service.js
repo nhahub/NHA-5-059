@@ -7,6 +7,8 @@ import {
 } from "../../auction/wallet.ledger.service.js";
 import { notifyCompanyMembers, notifyUser } from "../../notifications/user.notification.service.js";
 import { toDecimal } from "../../auction/money.js";
+import { buyerPlatformFee } from "../../auction/escrow.settlement.service.js";
+import { creditAvailableWallet } from "../../auction/wallet.ledger.service.js";
 import { computeShippingAmount, quoteOrderShipping, resolveDeliveryAddress } from "../../shipping/shipping.service.js";
 
 const ESCROW_PERIOD_MS = 7 * 24 * 60 * 60 * 1000;
@@ -122,22 +124,21 @@ const payPurchaseOrder = async ({
             return { expired: true };
         }
 
-        const { wallet: platformWallet } = await getPlatformWallet(tx);
-        let total = order.amount;
+        const { wallet: platformWallet, company: platformCompany } = await getPlatformWallet(tx);
+        const productAmount = order.amount.minus(order.shippingAmount);
+        let shippingPaid = toDecimal(0);
 
         if (order.listing.shippingResponsibility === "PLATFORM") {
             const delivery = await resolveDeliveryAddress(tx, { userId, addressId });
-            const productAmount = order.amount.minus(order.shippingAmount);
             const shipping = computeShippingAmount({
                 quantity: order.quantity,
                 unit: order.listing.unit,
                 destination: delivery.destination,
             });
-            total = productAmount.plus(shipping.amount);
+            shippingPaid = shipping.amount;
             await tx.order.update({
                 where: { id: order.id },
                 data: {
-                    amount: total,
                     shippingAmount: shipping.amount,
                     shippingBundles: shipping.bundles,
                     shippingBundlePrice: shipping.bundlePrice,
@@ -147,6 +148,10 @@ const payPurchaseOrder = async ({
                 },
             });
         }
+
+        const platformFee = buyerPlatformFee(productAmount);
+        const total = productAmount.plus(shippingPaid).plus(platformFee);
+        const escrowedAmount = total.minus(shippingPaid);
 
         const isLegacyReservation = order.purchaseRequest.inventoryReserved;
         const quantityConsumed = await tx.listing.updateMany({
@@ -183,7 +188,7 @@ const payPurchaseOrder = async ({
         });
         await changeLockedBalance(tx, {
             walletId: platformWallet.id,
-            amount: total,
+            amount: escrowedAmount,
             direction: "INCREASE",
             type: "ESCROW_LOCK",
             idempotencyKey: `fixed-price-order:${order.id}:platform-lock`,
@@ -191,6 +196,17 @@ const payPurchaseOrder = async ({
             actorUserId: user.id,
             orderId: order.id,
         });
+        if (shippingPaid.greaterThan(0)) {
+            await creditAvailableWallet(tx, {
+                companyId: platformCompany.id,
+                amount: shippingPaid,
+                type: "SHIPPING_FEE",
+                idempotencyKey: `fixed-price-order:${order.id}:shipping-direct`,
+                description: "Platform-collected shipping fee",
+                actorUserId: user.id,
+                orderId: order.id,
+            });
+        }
 
         await tx.purchaseRequest.update({
             where: { id: order.purchaseRequestId },
@@ -200,7 +216,9 @@ const payPurchaseOrder = async ({
             where: { id: order.id },
             data: {
                 status: "ESCROW",
-                escrowAmount: total,
+                amount: total,
+                platformFee,
+                escrowAmount: escrowedAmount,
                 paidAt: now,
                 escrowReleaseAt: new Date(now.getTime() + ESCROW_PERIOD_MS),
                 shippingStatus: order.listing.shippingResponsibility === "BUYER" ? "NOT_STARTED" : "PROCESSING",
@@ -357,14 +375,16 @@ const quotePurchaseOrderPayment = async ({
     }
 
     const productAmount = order.amount.minus(order.shippingAmount);
+    const platformFee = buyerPlatformFee(productAmount);
     if (order.listing.shippingResponsibility !== "PLATFORM") {
         return {
             productAmount,
+            platformFee,
             shippingAmount: toDecimal(0),
             bundles: 0,
             bundlePrice: toDecimal(0),
             weightKg: toDecimal(0),
-            total: order.amount,
+            total: productAmount.plus(platformFee),
             deliveryAddress: null,
             platformShips: false,
         };
@@ -379,11 +399,12 @@ const quotePurchaseOrderPayment = async ({
     });
     return {
         productAmount: quote.productAmount,
+        platformFee,
         shippingAmount: quote.shipping.amount,
         bundles: quote.shipping.bundles,
         bundlePrice: quote.shipping.bundlePrice,
         weightKg: quote.shipping.weightKg,
-        total: quote.total,
+        total: quote.productAmount.plus(quote.shipping.amount).plus(platformFee),
         deliveryAddress: quote.delivery.snapshot,
         platformShips: true,
     };

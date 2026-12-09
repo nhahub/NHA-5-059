@@ -452,6 +452,7 @@ export const OrderScalarFieldEnum = {
   deliveryAddressId: 'deliveryAddressId',
   deliveryAddress: 'deliveryAddress',
   shippingFee: 'shippingFee',
+  platformFee: 'platformFee',
   trackingToken: 'trackingToken',
   quantity: 'quantity',
   unitPrice: 'unitPrice',

@@ -1,0 +1,1 @@
+ALTER TABLE "WalletTransfer" ALTER COLUMN "id" DROP DEFAULT;

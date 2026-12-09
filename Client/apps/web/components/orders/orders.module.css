@@ -71,6 +71,11 @@
     color: #f5c451;
 }
 
+.status_price_change {
+    border-color: #e2b857;
+    color: #e2b857;
+}
+
 .status_accepted {
     border-color: var(--neon);
     color: var(--neon);

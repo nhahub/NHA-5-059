@@ -16,7 +16,8 @@ export async function GET(request) {
   const authHeader = bearerAuthHeader(request);
   const companyId = bearerCompanyId(request);
   const key = cacheKey(subject, companyId, authHeader);
-  const cached = cache.get(key);
+  const fresh = new URL(request.url).searchParams.get('fresh') === '1';
+  const cached = fresh ? null : cache.get(key);
   if (cached && cached.expiresAt > Date.now()) {
     return NextResponse.json({ data: cached.stats });
   }
