@@ -6,6 +6,7 @@ import FlairButton from '@bikia/ui/FlairButton';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { BlurFade } from './BlurFade';
 import TeamGallery from './TeamGallery';
+import AiTeamGallery from './AiTeamGallery';
 import s from './AboutPage.module.css';
 
 const TEAM_MEMBERS = [
@@ -13,6 +14,15 @@ const TEAM_MEMBERS = [
   { id: 'bassant', name: 'Bassant Farag', email: 'bassanttech@gmail.com', src: '/images/team/member-2.jpg', roleKey: 'aboutPage.member2Role' },
   { id: 'eslam', name: 'Eslam Najm', email: 'eslamnagm61@gmail.com', src: '/images/team/member-4.jpg', roleKey: 'aboutPage.member3Role' },
   { id: 'amr', name: 'Amr Khaled', email: 'amrkhaledhassan72@gmail.com', src: '/images/team/member-3.jpg', roleKey: 'aboutPage.member4Role' },
+];
+
+const AI_TEAM_MEMBERS = [
+  { id: 'waleed', name: 'Waleed Elagamy', email: 'waled224103644@nmu.edu.eg', src: '/images/team/ai-member-1.jpg', roleKey: 'aboutPage.aiRole' },
+  { id: 'mohamed-gomaa', name: 'Mohamed Gomaa Esmail Elhakim', email: 'midoelmagic699@gmail.com', src: '/images/team/ai-member-2.jpg', roleKey: 'aboutPage.aiRole' },
+  { id: 'ahmed-elbahwi', name: 'Ahmed El-Bahwi', email: 'ahmedalpahwy@gmail.com', src: '/images/team/ai-member-3.jpg', roleKey: 'aboutPage.aiRole' },
+  { id: 'kareem-azab', name: 'Kareem Mohamed Azab', email: 'kareemmohamedazp@gmail.com', src: '/images/team/ai-member-4.jpg', roleKey: 'aboutPage.aiRole' },
+  { id: 'amir-hamza', name: 'Amir Hamza Nageh', email: 'icemanmero999@gmail.com', src: '/images/team/ai-member-5.jpg', roleKey: 'aboutPage.aiRole' },
+  { id: 'mariam-medhat', name: 'Mariam Medhat Ali', email: 'mariamogail20@gmail.com', src: '/images/team/ai-member-6.jpg', roleKey: 'aboutPage.aiRole' },
 ];
 
 const GUIDE_STEPS = [
@@ -137,6 +147,15 @@ export default function AboutPageClient() {
     ctaLabel: mc.ctaLabel,
   }));
 
+  const aiTeamSlides = AI_TEAM_MEMBERS.map((member) => ({
+    id: member.id,
+    name: member.name,
+    email: member.email,
+    src: member.src,
+    role: t(member.roleKey),
+    ctaLabel: mc.ctaLabel,
+  }));
+
   return (
     <main className={s.page}>
       <section className={s.heroSection} aria-labelledby="about-hero-title">
@@ -164,6 +183,21 @@ export default function AboutPageClient() {
           <BlurFade delay={0.2} inView>
             <TeamGallery slides={teamSlides} onSelectMember={openModalFor} />
           </BlurFade>
+        </div>
+
+        <div className={s.aiTeamBlock} id="ai-team">
+          <BlurFade delay={0.1} inView>
+            <div className={s.aiSectionHead}>
+              <span className={s.aiEyebrow}>
+                <span className={s.aiPulseDot} aria-hidden />
+                {t('aboutPage.aiEyebrow')}
+              </span>
+              <h2 className={s.sectionTitle}>{t('aboutPage.aiTeamTitle')}</h2>
+              <p className={s.sectionSub}>{t('aboutPage.aiTeamSub')}</p>
+            </div>
+          </BlurFade>
+
+          <AiTeamGallery slides={aiTeamSlides} onSelectMember={openModalFor} />
         </div>
       </section>
 
