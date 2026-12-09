@@ -34,9 +34,9 @@
 .modeBadge {
   padding: 4px 11px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--neon, #68A854) 40%, var(--dash-line, var(--line)));
-  background: color-mix(in srgb, var(--neon, #68A854) 12%, transparent);
-  color: var(--neon, #68A854);
+  border: 1px solid color-mix(in srgb, var(--neon, #5484A8) 40%, var(--dash-line, var(--line)));
+  background: color-mix(in srgb, var(--neon, #5484A8) 12%, transparent);
+  color: var(--neon, #5484A8);
   font-size: 11.5px;
   font-weight: 700;
 }
@@ -60,9 +60,9 @@
 }
 
 .presetBtnActive {
-  border-color: var(--neon, #68A854);
-  background: color-mix(in srgb, var(--neon, #68A854) 14%, transparent);
-  color: var(--neon, #68A854);
+  border-color: var(--neon, #5484A8);
+  background: color-mix(in srgb, var(--neon, #5484A8) 14%, transparent);
+  color: var(--neon, #5484A8);
 }
 
 .formRow {
@@ -87,15 +87,15 @@
 }
 
 .amountInput:focus {
-  border-color: var(--neon, #68A854);
+  border-color: var(--neon, #5484A8);
 }
 
 .primaryBtn {
   padding: 10px 20px;
   border-radius: 11px;
   border: none;
-  background: var(--neon-fill, #68A854);
-  color: var(--neon-fill-ink, #0b0d0b);
+  background: var(--neon-fill, #5484A8);
+  color: var(--neon-fill-ink, #0B0C0D);
   font: inherit;
   font-size: 13.5px;
   font-weight: 700;
@@ -136,7 +136,7 @@
   position: fixed;
   inset: 0;
   z-index: 430;
-  background: rgba(6, 10, 8, 0.74);
+  background: rgba(6, 8, 10, 0.74);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: start center;
@@ -150,7 +150,7 @@
   width: min(400px, 100%);
   border-radius: 16px;
   border: 1px solid var(--dash-line, var(--line));
-  background: var(--card, #121614);
+  background: var(--card, #121416);
   color: var(--ink);
   box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.78);
   padding: 16px 18px;
@@ -171,7 +171,7 @@
 .checkoutAmount {
   font-size: 15px;
   font-weight: 800;
-  color: var(--neon, #68A854);
+  color: var(--neon, #5484A8);
   font-variant-numeric: tabular-nums;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .cardInput:focus {
-  border-color: var(--neon, #68A854);
+  border-color: var(--neon, #5484A8);
 }
 
 .cardInput {
@@ -226,7 +226,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 700;
-  color: var(--neon, #68A854);
+  color: var(--neon, #5484A8);
 }
 
 .noticeErr {
@@ -267,7 +267,7 @@
 .rowAmount {
   font-size: 14px;
   font-weight: 800;
-  color: var(--neon, #68A854);
+  color: var(--neon, #5484A8);
   font-variant-numeric: tabular-nums;
 }
 
@@ -294,14 +294,14 @@
   gap: 14px;   
   color: #fff;
   background:
-    radial-gradient(130% 100% at 10% -10%, rgba(129, 199, 102, 0.22), transparent 55%),
+    radial-gradient(130% 100% at 10% -10%, rgba(102, 157, 199, 0.22), transparent 55%),
     radial-gradient(120% 90% at 88% 0%, rgba(226, 190, 90, 0.1), transparent 50%),
-    linear-gradient(152deg, #0e3a20 0%, #0b2c18 48%, #05170d 78%, #030f08 100%);
+    linear-gradient(152deg, #0E273A 0%, #0B1E2C 48%, #050F17 78%, #030A0F 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 2px 4px rgba(0, 0, 0, 0.18),
-    0 22px 44px -16px rgba(6, 40, 20, 0.55);
+    0 22px 44px -16px rgba(6, 25, 40, 0.55);
 }
 
 .spxCard::after {
@@ -468,7 +468,7 @@
   margin-left: -10px;
   border-radius: 50%;
   border: 2px solid var(--dash-card-strong, var(--card));
-  background: color-mix(in srgb, var(--neon, #68A854) 22%, var(--dash-card-strong, var(--card)));
+  background: color-mix(in srgb, var(--neon, #5484A8) 22%, var(--dash-card-strong, var(--card)));
   color: var(--ink);
   font: inherit;
   font-size: 12px;
@@ -520,8 +520,8 @@
 }
 
 .ghostBtn:hover {
-  border-color: var(--neon, #68A854);
-  color: var(--neon, #68A854);
+  border-color: var(--neon, #5484A8);
+  color: var(--neon, #5484A8);
 }
 
 .recipientRow {
@@ -540,8 +540,8 @@
   gap: 2px;
   padding: 8px 11px;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--neon, #68A854) 45%, var(--dash-line, var(--line)));
-  background: color-mix(in srgb, var(--neon, #68A854) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--neon, #5484A8) 45%, var(--dash-line, var(--line)));
+  background: color-mix(in srgb, var(--neon, #5484A8) 10%, transparent);
 }
 
 .recipientConfirmLabel {

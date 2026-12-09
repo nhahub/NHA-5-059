@@ -319,8 +319,8 @@ export default function ListingWizard() {
                     marginTop: '14px',
                     padding: '22px 24px',
                     borderRadius: '18px',
-                    background: '#f8fbf9',
-                    border: '1px solid #cfe3d5',
+                    background: '#F8F9FB',
+                    border: '1px solid #CED8E4',
                     textAlign: proposalRtl ? 'right' : 'left',
                     display: 'flex',
                     flexDirection: 'column',
@@ -331,11 +331,11 @@ export default function ListingWizard() {
                     {isAr ? 'العرض التجاري الاحترافي المنشور' : 'Published B2B Listing Proposal'}
                   </div>
 
-                  <h3 style={{ margin: 0, fontSize: '1.22rem', color: '#14331f', lineHeight: 1.4 }}>
+                  <h3 style={{ margin: 0, fontSize: '1.22rem', color: '#142633', lineHeight: 1.4 }}>
                     {submitted.title}
                   </h3>
 
-                  <p style={{ margin: 0, whiteSpace: 'pre-line', lineHeight: 1.75, color: '#26382c', fontSize: '0.95rem' }}>
+                  <p style={{ margin: 0, whiteSpace: 'pre-line', lineHeight: 1.75, color: '#252E39', fontSize: '0.95rem' }}>
                     {submitted.description}
                   </p>
 
@@ -346,24 +346,24 @@ export default function ListingWizard() {
                       gap: '10px',
                       marginTop: '6px',
                       paddingTop: '12px',
-                      borderTop: '1px solid #d9e8de',
+                      borderTop: '1px solid #D8E0E9',
                       fontSize: '0.88rem',
                     }}
                   >
                     <div>
-                      <span style={{ color: '#5c7264', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'السعر' : 'Price'}</span>
+                      <span style={{ color: '#5B6673', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'السعر' : 'Price'}</span>
                       <strong>{Number(submitted.price).toLocaleString()} SPX / {submitted.unit}</strong>
                     </div>
                     <div>
-                      <span style={{ color: '#5c7264', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'الكمية المتاحة' : 'Quantity'}</span>
+                      <span style={{ color: '#5B6673', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'الكمية المتاحة' : 'Quantity'}</span>
                       <strong>{Number(submitted.totalQuantity).toLocaleString()} {submitted.unit}</strong>
                     </div>
                     <div>
-                      <span style={{ color: '#5c7264', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'الحالة' : 'Condition'}</span>
+                      <span style={{ color: '#5B6673', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'الحالة' : 'Condition'}</span>
                       <strong>{submitted.condition}</strong>
                     </div>
                     <div>
-                      <span style={{ color: '#5c7264', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'الموقع' : 'Location'}</span>
+                      <span style={{ color: '#5B6673', display: 'block', fontSize: '0.78rem' }}>{isAr ? 'الموقع' : 'Location'}</span>
                       <strong>{[submitted.city, submitted.governorate].filter(Boolean).join('، ')}</strong>
                     </div>
                   </div>

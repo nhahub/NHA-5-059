@@ -3,37 +3,39 @@
   inset: 0;
   z-index: 80;
   overflow-y: auto;
-  background: var(--bg, #0e1210);
+  background: var(--surface);
 }
 
 .btn {
   position: fixed;
-  inset-block-start: 86px;
-  inset-inline-end: 18px;
+  inset-block-start: calc(var(--nav-h, 64px) + 12px);
+  inset-inline-end: 16px;
   z-index: 90;
   display: grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  border: 1px solid var(--line, rgba(128, 128, 128, 0.25));
-  border-radius: 50%;
-  background: var(--card, rgba(20, 24, 22, 0.85));
-  color: var(--ink, #eef0ea);
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 8px;
+  background: var(--surface-low);
+  color: var(--on-surface-variant);
   cursor: pointer;
-  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
-  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  box-shadow: var(--card-shadow);
+  transition: border-color 120ms ease-out, color 120ms ease-out, background-color 120ms ease-out;
+}
+
+:global([data-theme="light"]) .btn {
+  background: var(--surface-lowest);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--neon, #68a854);
-  color: var(--neon, #8fe05e);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--neon, #68a854);
-  outline-offset: 3px;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .spin {
@@ -49,26 +51,26 @@
 .skNavItem {
   display: grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  border-radius: 12px;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 8px;
 }
 
 .skNavIcon {
   inline-size: 20px;
   block-size: 20px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .skStatIcon {
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 12px;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 8px;
 }
 
 .skChart {
   display: block;
   inline-size: 100%;
   block-size: 288px;
-  border-radius: 16px;
+  border-radius: 12px;
 }

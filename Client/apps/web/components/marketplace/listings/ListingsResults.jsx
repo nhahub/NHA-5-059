@@ -14,7 +14,7 @@ export default function ListingsResults({ results = [], filtered, filters = null
 
   const [parsed, setParsed] = useState(null);
   const [parsing, setParsing] = useState(false);
-  const [alertState, setAlertState] = useState('idle'); // idle | loading | done | auth | error
+  const [alertState, setAlertState] = useState('idle');
   const [alertMessage, setAlertMessage] = useState('');
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function ListingsResults({ results = [], filtered, filters = null
 
     if (!filtered || !query || results.length > 0) {
       setParsing(false);
-      return;
+      return undefined;
     }
 
     let cancelled = false;
@@ -98,25 +98,28 @@ export default function ListingsResults({ results = [], filtered, filters = null
   };
 
   if (results.length > 0) {
+    const cardLabels = {
+      favorite: t('listings.favorite'),
+      removeFavorite: t('listings.removeFavorite'),
+      noImage: t('listings.noImage'),
+      viewDetails: t('listings.viewDetails'),
+      quantity: t('listings.quantity'),
+      currency: 'SPX',
+    };
     return (
       <ul className={styles.grid}>
         {results.map((l) => (
-          <ListingCard
-            key={l.id}
-            listing={l}
-            labels={{
-              favorite: t('listings.favorite'),
-              removeFavorite: t('listings.removeFavorite'),
-              noImage: t('listings.noImage'),
-              viewDetails: t('listings.viewDetails'),
-              quantity: t('listings.quantity'),
-              currency: t('auc.unit.egp'),
-            }}
-          />
+          <ListingCard key={l.id} listing={l} labels={cardLabels} />
         ))}
       </ul>
     );
   }
+
+  const btnText = alertState === 'loading'
+    ? isAr ? 'جارٍ تسجيل التنبيه...' : 'Saving alert...'
+    : alertState === 'done'
+      ? isAr ? 'تم تفعيل التنبيه ✓' : 'Alert Activated ✓'
+      : isAr ? `نبّهني لما يتوفر "${materialLabel}"` : `Notify me when "${materialLabel}" is available`;
 
   return (
     <div className={styles.empty} role="status">
@@ -124,34 +127,16 @@ export default function ListingsResults({ results = [], filtered, filters = null
       <p>{filtered ? t('listings.emptyMatchText') : t('listings.emptyNoneText')}</p>
 
       {filtered && query && !parsing && materialLabel && (
-        <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-          <button
-            type="button"
-            onClick={handleNotifyMe}
-            disabled={alertState === 'loading' || alertState === 'done'}
-            style={{
-              padding: '10px 20px',
-              borderRadius: '999px',
-              border: 'none',
-              background: alertState === 'done' ? '#1f6f43' : '#2e7d32',
-              color: '#ffffff',
-              fontWeight: 600,
-              cursor: alertState === 'done' ? 'default' : 'pointer',
-              opacity: alertState === 'loading' ? 0.7 : 1,
-            }}
-          >
-            {alertState === 'loading'
-              ? isAr ? 'جارٍ تسجيل التنبيه...' : 'Saving alert...'
-              : alertState === 'done'
-                ? isAr ? 'تم تفعيل التنبيه ✓' : 'Alert Activated ✓'
-                : isAr ? `نبّهني لما يتوفر "${materialLabel}"` : `Notify me when "${materialLabel}" is available`}
+        <div className={styles.alertWrap}>
+          <button type="button" className={styles.alertBtn} onClick={handleNotifyMe} disabled={alertState === 'loading' || alertState === 'done'}>
+            {btnText}
           </button>
 
           {alertMessage && (
-            <p style={{ margin: 0, fontSize: '0.92rem', color: alertState === 'error' ? '#c62828' : '#1f6f43' }}>
+            <p className={alertState === 'error' ? styles.alertErr : styles.alertOk}>
               {alertMessage}{' '}
               {alertState === 'auth' && (
-                <Link href="/login" style={{ textDecoration: 'underline', fontWeight: 600 }}>
+                <Link href="/login" className={styles.clear}>
                   {isAr ? 'تسجيل الدخول' : 'Sign in'}
                 </Link>
               )}
@@ -161,7 +146,7 @@ export default function ListingsResults({ results = [], filtered, filters = null
       )}
 
       {filtered && (
-        <div style={{ marginTop: '12px' }}>
+        <div className={styles.emptyReset}>
           <Link href="/listings" className={styles.clear}>
             {t('listings.clear')}
           </Link>

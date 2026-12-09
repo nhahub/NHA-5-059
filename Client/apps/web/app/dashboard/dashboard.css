@@ -1,39 +1,45 @@
 ﻿/* start root */
 .db-root {
-    --dash-shadow: 0 1px 0 rgba(255, 255, 255, .035) inset, 0 12px 30px -20px rgba(0, 0, 0, .55);
-    --dash-shadow-hover: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 18px 36px -20px rgba(0, 0, 0, .6);
-    --dash-radius: 20px;
+    --dash-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 14px 32px -20px rgba(0, 0, 0, .65);
+    --dash-shadow-hover: 0 2px 6px rgba(0, 0, 0, .24), 0 20px 38px -20px rgba(0, 0, 0, .72);
+    --dash-radius: 16px;
     --dash-surface: var(--dash-card);
     --dash-surface-strong: var(--dash-card-strong);
     --dash-soft: var(--field-bg-soft);
-    --c-sales: #e0a94d;
-    --c-purchases: #b06a3c;
-    --c-orders: #e0a94d;
-    --warn: #f5c451;
-    --bad: #ff7f7f;
+    --c-sales: #6EB2DE;
+    --c-purchases: #6E9DB0;
+    --c-orders: #52C98A;
+    --warn: #EAB854;
+    --bad: #F28B7D;
     display: grid;
-    gap: clamp(22px, 2.6vw, 30px);
+    gap: clamp(20px, 2.4vw, 28px);
     container-type: inline-size;
     container-name: dash;
-    animation: dashIn .5s ease both;
+    animation: dashIn .4s ease both;
 }
 
 .db-stat,
 .db-section,
 .db-tile,
 .db-request {
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    box-shadow: var(--dash-shadow);
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.db-stat-val,
+.db-kpi-val {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
 }
 
 [data-theme="light"] .db-root {
-    --dash-shadow: 0 1px 2px rgba(20, 40, 20, .05), 0 14px 32px -22px rgba(20, 50, 25, .26);
-    --dash-shadow-hover: 0 1px 2px rgba(20, 40, 20, .06), 0 20px 38px -22px rgba(20, 50, 25, .32);
-    --c-sales: #b87e1b;
-    --c-purchases: #8a4f26;
-    --c-orders: #b87e1b;
-    --warn: #a9740d;
-    --bad: #c2371f;
+    --dash-shadow: 0 1px 2px rgba(0, 29, 57, .05), 0 12px 28px -18px rgba(0, 29, 57, .14);
+    --dash-shadow-hover: 0 2px 6px rgba(0, 29, 57, .08), 0 18px 34px -18px rgba(0, 29, 57, .20);
+    --c-sales: #001D39;
+    --c-purchases: #0A4174;
+    --c-orders: #006C4A;
+    --warn: #904D00;
+    --bad: #BA1A1A;
 }
 
 @keyframes dashIn {
@@ -992,9 +998,9 @@ html:not([data-theme="light"]) .db-statLabel {
     --dash-status-ink: var(--neon-soft);
     --neon-fill-ink: #000;
     --dashboard-bg-overlay: rgba(0, 0, 0, .38);
-    --lime-a: #cff77a;
-    --lime-b: #98e442;
-    --lime-ink: #0c2417;
+    --lime-a: #9CC8EC;
+    --lime-b: #6EB2DE;
+    --lime-ink: #0A0E14;
     --dock-accent: linear-gradient(180deg, var(--lime-a), var(--lime-b));
     --dock-ink: #fff;
     --dock-mut: #fff;
@@ -1153,8 +1159,8 @@ html:not([data-theme="light"]) .db-statLabel {
 }
 
 .db-item:hover {
-    background: color-mix(in srgb, var(--neon-soft, #8fe05e) 14%, transparent);
-    color: var(--neon-soft, #8fe05e);
+    background: color-mix(in srgb, var(--neon-soft, #5EA8E0) 14%, transparent);
+    color: var(--neon-soft, #5EA8E0);
 }
 
 .db-item:focus-visible {
@@ -1196,16 +1202,16 @@ html:not([data-theme="light"]) .db-statLabel {
 }
 
 .db-itemActive {
-    background: color-mix(in srgb, var(--neon, #68a854) 18%, transparent);
-    color: var(--neon-soft, #8fe05e);
+    background: color-mix(in srgb, var(--neon, #5484A8) 18%, transparent);
+    color: var(--neon-soft, #5EA8E0);
     box-shadow:
-        inset 0 0 0 1px color-mix(in srgb, var(--neon, #68a854) 52%, transparent),
-        0 0 18px color-mix(in srgb, var(--neon, #68a854) 14%, transparent);
+        inset 0 0 0 1px color-mix(in srgb, var(--neon, #5484A8) 52%, transparent),
+        0 0 18px color-mix(in srgb, var(--neon, #5484A8) 14%, transparent);
 }
 
 .db-itemActive:hover {
-    background: color-mix(in srgb, var(--neon, #68a854) 24%, transparent);
-    color: var(--neon-soft, #8fe05e);
+    background: color-mix(in srgb, var(--neon, #5484A8) 24%, transparent);
+    color: var(--neon-soft, #5EA8E0);
 }
 
 .db-divider {
@@ -1266,7 +1272,7 @@ html:not([data-theme="light"]) .db-statLabel {
     position: fixed;
     inset: 0;
     z-index: 150;
-    background: rgba(5, 10, 7, .55);
+    background: rgba(5, 8, 10, .55);
     backdrop-filter: blur(3px);
     opacity: 0;
     visibility: hidden;
@@ -1382,12 +1388,12 @@ html:not([data-theme="light"]) .db-statLabel {
  * MIT License, Copyright (c) Gidarx (Gidarx)
  */
 .bikia-stat-card {
-    --stat-accent: #e0a94d;
-    --stat-surface: #121518;
-    --stat-ink: #e5e7eb;
-    --stat-title: #f8fafc;
-    --stat-mut: #94a3b8;
-    --stat-line: rgba(255, 255, 255, .08);
+    --stat-accent: #6EB2DE;
+    --stat-surface: #161C26;
+    --stat-ink: #E2E8F0;
+    --stat-title: #F1F5F9;
+    --stat-mut: #94A3B8;
+    --stat-line: rgba(148, 163, 184, 0.18);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1803,7 +1809,7 @@ html:not([data-theme="light"]) .db-statLabel {
 
 .db-roleTab[aria-pressed="true"] {
     background: var(--neon);
-    color: #09120b;
+    color: #090E12;
 }
 
 .db-rolePane {

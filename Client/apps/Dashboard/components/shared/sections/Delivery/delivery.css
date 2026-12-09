@@ -99,7 +99,7 @@
 
 .dp-modeOn .dp-modeIcon {
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0c2417);
+    color: var(--neon-fill-ink, #0A0E14);
 }
 
 .dp-modeText {
@@ -262,7 +262,7 @@
 .dp-primary {
     border: 0;
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0c2417);
+    color: var(--neon-fill-ink, #0A0E14);
 }
 
 .dp-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -413,7 +413,7 @@
 
 .dp-filterOn {
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0c2417);
+    color: var(--neon-fill-ink, #0A0E14);
 }
 
 .dp-tableWrap {

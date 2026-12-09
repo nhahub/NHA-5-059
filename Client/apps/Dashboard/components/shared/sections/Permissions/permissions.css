@@ -117,7 +117,7 @@
 .permissions-select:focus-visible {
   border-color: var(--neon);
   background: var(--field-bg-focus);
-  box-shadow: 0 0 0 3px rgba(111, 207, 63, .22);
+  box-shadow: 0 0 0 3px rgba(110, 178, 222, .22);
 }
 
 .permissions-inviteButton {

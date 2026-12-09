@@ -39,6 +39,6 @@
   height: 20px;
   border-radius: 999px;
   background: var(--neon);
-  color: var(--neon-fill-ink, #0b0d0b);
+  color: var(--neon-fill-ink, #0B0C0D);
   font-size: 9px;
 }

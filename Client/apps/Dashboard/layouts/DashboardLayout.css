@@ -1,8 +1,8 @@
 ﻿.dashboard-layout {
-  --dashboard-overlay: rgba(0, 0, 0, 0.42);
-  --c-sales: #e0a94d;
-  --c-purchases: #b06a3c;
-  --c-orders: #e0a94d;
+  --dashboard-overlay: rgba(10, 14, 20, 0.86);
+  --c-sales: #6EB2DE;
+  --c-purchases: #6E9DB0;
+  --c-orders: #D9E9F7;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -16,14 +16,14 @@
 }
 
 .dashboard-layout[data-theme='light'] {
-  --dashboard-overlay: rgba(255, 255, 255, 0.48);
-  --c-sales: #b87e1b;
-  --c-purchases: #8a4f26;
-  --c-orders: #b87e1b;
+  --dashboard-overlay: rgba(248, 251, 254, 0.9);
+  --c-sales: #001D39;
+  --c-purchases: #0A4174;
+  --c-orders: #49769F;
 }
 
 .dashboard-layout[data-theme='dark'] {
-  --dashboard-overlay: rgba(0, 0, 0, 0.42);
+  --dashboard-overlay: rgba(10, 14, 20, 0.86);
 }
 
 .dashboard-content {
@@ -177,12 +177,12 @@
 }
 
 .bikia-stat-card {
-  --stat-accent: #e0a94d;
-  --stat-surface: #121518;
-  --stat-ink: #e5e7eb;
-  --stat-title: #f8fafc;
-  --stat-mut: #94a3b8;
-  --stat-line: rgba(255, 255, 255, 0.08);
+  --stat-accent: #6EB2DE;
+  --stat-surface: #161C26;
+  --stat-ink: #E2E8F0;
+  --stat-title: #F1F5F9;
+  --stat-mut: #94A3B8;
+  --stat-line: rgba(148, 163, 184, 0.18);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -197,18 +197,18 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.6);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 [data-theme='light'] .bikia-stat-card {
-  --stat-accent: #b87e1b;
-  --stat-surface: #ffffff;
-  --stat-ink: #1e293b;
-  --stat-title: #0f172a;
-  --stat-mut: #64748b;
-  --stat-line: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 14px 32px -20px rgba(15, 23, 42, 0.16);
+  --stat-accent: #0A4174;
+  --stat-surface: #FFFFFF;
+  --stat-ink: #0D1D29;
+  --stat-title: #001D39;
+  --stat-mut: #697988;
+  --stat-line: #DCE5ED;
+  box-shadow: 0 12px 28px -18px rgba(0, 29, 57, 0.14);
 }
 
 .bikia-stat-card:hover,
@@ -629,7 +629,7 @@
 }
 
 .bikia-donutLabel {
-  fill: var(--mut, #7d8fb3);
+  fill: var(--mut, #CBD5E1);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -658,7 +658,7 @@
   align-items: center;
   gap: 9px;
   font-size: 13px;
-  color: var(--mut, #7d8fb3);
+  color: var(--mut, #CBD5E1);
 }
 
 .bikia-donutLegend i {

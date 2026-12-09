@@ -7,8 +7,6 @@ import { getSessionUser } from '@/lib/auth/client';
 import { getMyPreviews, previewRequestToInspection } from '@/api/previews';
 import ListingActions from './ListingActions';
 import ListingGallery from './ListingGallery';
-import SpotCard from '@/components/marketplace/shared/SpotCard';
-import sharedStyles from '../listings.module.css';
 import styles from './ListingDetails.module.css';
 
 const SHIPPING_PARTIES = ['seller', 'buyer', 'platform'];
@@ -42,6 +40,15 @@ function buildDetails(t, listing) {
   return rows.filter(([, value]) => value);
 }
 
+function getInitials(name) {
+  return String(name || 'BK')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'BK';
+}
+
 export default function ListingDetails({ listing }) {
   const { t } = usePreferences();
   const [viewerInspection, setViewerInspection] = useState(null);
@@ -67,76 +74,152 @@ export default function ListingDetails({ listing }) {
   const galleryImages = Array.isArray(listing.images)
     ? listing.images.filter((image) => typeof image === 'string' && image.trim())
     : [];
-  const galleryLabels = { previous: t('listings.new.prev'), next: t('listings.new.next'), close: t('listings.close'), noImage: t('listings.noImage') };
+  const galleryLabels = {
+    previous: t('listings.new.prev'),
+    next: t('listings.new.next'),
+    close: t('listings.close'),
+    noImage: t('listings.noImage'),
+  };
+
+  const quantityMode = String(listing.quantityMode ?? listing.type ?? '').toUpperCase();
+  const statusLabel = listing.status ? String(listing.status).toUpperCase() : 'PUBLISHED';
+  const sellerName = listing.companyName || listing.company?.name || listing.sellerName || '';
+  const sellerLocation = [listing.city, listing.governorate, listing.country].filter(Boolean).join(', ') || listing.location;
 
   return (
     <main className={styles.page}>
-      <div className={styles.wrap}>
-        <Link href="/listings" className={styles.detailsBack}>
-          ← {t('listings.back')}
-        </Link>
-      </div>
+      <div className={styles.container}>
+        {/* Breadcrumb & Status Bar */}
+        <nav aria-label="Breadcrumb" className={styles.breadcrumbBar}>
+          <div className={styles.breadcrumbLeft}>
+            <Link href="/listings" className={styles.backBtn}>
+              ← {t('listings.back')}
+            </Link>
+            <span className={styles.breadcrumbPath}>
+              {[listing.category, listing.location].filter(Boolean).join(' / ')}
+            </span>
+          </div>
+          <div className={styles.badgeRow}>
+            <span className={styles.statusBadgeSuccess}>{statusLabel}</span>
+            {quantityMode && <span className={styles.statusBadgeInfo}>{quantityMode}</span>}
+          </div>
+        </nav>
 
-      <ListingGallery key={listing.id} images={galleryImages} title={listing.title} labels={galleryLabels} />
-
-      <div className={styles.wrap}>
-        {videos.map((video, index) => (
-          <video key={`${video}-${index}`} src={video} controls preload="metadata" className={styles.detailVideo} />
-        ))}
-
+        {/* Two-Column Detail Grid */}
         <div className={styles.layout}>
-          <SpotCard as="section" className={styles.infoCard} innerClassName={styles.infoInner} aria-label={listing.title}>
-            {listing.category && <span className={sharedStyles.cardCat}>{listing.category}</span>}
-            <h1 className={styles.infoTitle}>{listing.title}</h1>
-            <div className={sharedStyles.cardPrice}>
-              <b>{listing.price} SPX</b>
-              <span>/ {listing.unit}</span>
-            </div>
-            <ListingActions listing={listing} viewerInspection={viewerInspection} />
-          </SpotCard>
+          {/* Left Column */}
+          <div className={styles.leftCol}>
+            <ListingGallery
+              key={listing.id}
+              images={galleryImages}
+              videos={videos}
+              title={listing.title}
+              labels={galleryLabels}
+            />
 
-          <SpotCard as="section" className={styles.detailsCard}>
-            {listing.description && (
-              <div className={styles.detailSection}>
-                <h2>{t('listings.description')}</h2>
-                <p>{listing.description}</p>
+            {/* Title & Description */}
+            <section className={styles.card}>
+              <div className={styles.titleBlock}>
+                <h1 className={styles.title}>{listing.title}</h1>
+                <div className={styles.metaRow}>
+                  {sellerLocation && (
+                    <span className={styles.metaItem}>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      {sellerLocation}
+                    </span>
+                  )}
+                  {listing.createdAt && (
+                    <span className={styles.metaItem}>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                      {new Date(listing.createdAt).toLocaleDateString()}
+                    </span>
+                  )}
+                </div>
               </div>
-            )}
-            {listing.specification && (
-              <div className={styles.detailSection}>
-                <h2>{t('listings.new.f.specification')}</h2>
-                <p>{listing.specification}</p>
-              </div>
-            )}
-            {listing.quantityNotes && (
-              <div className={styles.detailSection}>
-                <h2>{t('listings.notes')}</h2>
-                <p>{listing.quantityNotes}</p>
-              </div>
-            )}
-            {listing.storageRequirements && (
-              <div className={styles.detailSection}>
-                <h2>{t('listings.edit.storageRequirements')}</h2>
-                <p>{listing.storageRequirements}</p>
-              </div>
-            )}
-            {listing.defects && (
-              <div className={styles.detailSection}>
-                <h2>{t('listings.edit.defects')}</h2>
-                <p>{listing.defects}</p>
-              </div>
-            )}
-            {details.length > 0 && (
-              <dl className={styles.detailFacts}>
-                {details.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
+              {listing.description && <p className={styles.descriptionText}>{listing.description}</p>}
+            </section>
+
+            {/* Technical Specifications */}
+            {(details.length > 0 || listing.specification || listing.storageRequirements || listing.defects || listing.quantityNotes) && (
+              <section className={styles.card}>
+                <h2 className={styles.sectionTitle}>{t('listings.new.f.specification')}</h2>
+
+                {details.length > 0 && (
+                  <dl className={styles.specsGrid}>
+                    {details.map(([label, value]) => (
+                      <div key={label} className={styles.specTile}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                {listing.specification && (
+                  <div className={styles.notesCallout}>
+                    <div className={styles.notesCalloutBody}>
+                      <span className={styles.notesCalloutTitle}>{t('listings.new.f.specification')}</span>
+                      <p className={styles.notesCalloutText}>{listing.specification}</p>
+                    </div>
                   </div>
-                ))}
-              </dl>
+                )}
+
+                {listing.storageRequirements && (
+                  <div className={styles.notesCallout}>
+                    <div className={styles.notesCalloutBody}>
+                      <span className={styles.notesCalloutTitle}>{t('listings.edit.storageRequirements')}</span>
+                      <p className={styles.notesCalloutText}>{listing.storageRequirements}</p>
+                    </div>
+                  </div>
+                )}
+
+                {listing.defects && (
+                  <div className={styles.notesCallout}>
+                    <div className={styles.notesCalloutBody}>
+                      <span className={styles.notesCalloutTitle}>{t('listings.edit.defects')}</span>
+                      <p className={styles.notesCalloutText}>{listing.defects}</p>
+                    </div>
+                  </div>
+                )}
+
+                {listing.quantityNotes && (
+                  <div className={styles.notesCallout}>
+                    <div className={styles.notesCalloutBody}>
+                      <span className={styles.notesCalloutTitle}>{t('listings.notes')}</span>
+                      <p className={styles.notesCalloutText}>{listing.quantityNotes}</p>
+                    </div>
+                  </div>
+                )}
+              </section>
             )}
-          </SpotCard>
+
+            {/* Seller Company Card */}
+            {sellerName && (
+              <section className={styles.sellerCard}>
+                <div className={styles.sellerLeft}>
+                  <div className={styles.sellerAvatar}>{getInitials(sellerName)}</div>
+                  <div>
+                    <div className={styles.sellerNameRow}>
+                      <h2 className={styles.sellerName}>{sellerName}</h2>
+                      <span className={styles.verifiedPill}>✓ Verified</span>
+                    </div>
+                    {sellerLocation && <p className={styles.sellerSub}>{sellerLocation}</p>}
+                  </div>
+                </div>
+              </section>
+            )}
+          </div>
+
+          {/* Right Column: Sticky Purchase Request Panel */}
+          <aside className={styles.stickyCol} aria-label={listing.title}>
+            <ListingActions listing={listing} viewerInspection={viewerInspection} />
+          </aside>
         </div>
       </div>
     </main>

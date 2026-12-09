@@ -6,7 +6,7 @@
 
 .loading,
 .muted {
-  color: var(--ink-soft, #7d8fb3);
+  color: var(--ink-soft, #CBD5E1);
   font-size: 13px;
 }
 
@@ -25,9 +25,9 @@
   height: 32px;
   padding-inline: 12px;
   border-radius: 999px;
-  border: 1px solid var(--neon, #6fcf3f);
-  background: rgba(111, 207, 63, 0.14);
-  color: var(--ink, #18324a);
+  border: 1px solid var(--neon, #6EB2DE);
+  background: rgba(110, 178, 222, 0.14);
+  color: var(--ink, #0F141C);
   font-size: 13px;
 }
 
@@ -64,8 +64,8 @@
 }
 
 .addBtn:hover:not(:disabled) {
-  border-color: var(--neon, #6fcf3f);
-  color: var(--neon, #6fcf3f);
+  border-color: var(--neon, #6EB2DE);
+  color: var(--neon, #6EB2DE);
 }
 
 .addBtn:disabled {
@@ -96,7 +96,7 @@
 }
 
 .pick:hover:not(:disabled) {
-  border-color: var(--neon, #6fcf3f);
+  border-color: var(--neon, #6EB2DE);
 }
 
 .otherRow {
@@ -118,7 +118,7 @@
 }
 
 .otherInput:focus {
-  border-color: var(--neon, #6fcf3f);
+  border-color: var(--neon, #6EB2DE);
 }
 
 .requests {
@@ -167,7 +167,7 @@
 }
 
 .requestNote {
-  color: var(--ink-soft, #7d8fb3);
+  color: var(--ink-soft, #CBD5E1);
   font-size: 12px;
 }
 

@@ -63,8 +63,8 @@
     min-block-size: 0;
     min-width: 0;
     background:
-        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--neon, #98e442) 5%, transparent) 0 2px, transparent 2px),
-        radial-gradient(circle at 75% 65%, color-mix(in srgb, var(--neon, #98e442) 4%, transparent) 0 2px, transparent 2px),
+        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--neon, #6EB2DE) 5%, transparent) 0 2px, transparent 2px),
+        radial-gradient(circle at 75% 65%, color-mix(in srgb, var(--neon, #6EB2DE) 4%, transparent) 0 2px, transparent 2px),
         color-mix(in srgb, var(--ink, #fff) 3%, var(--dash-card));
 }
 
@@ -89,8 +89,8 @@
 }
 
 .waRowActive {
-    background: color-mix(in srgb, var(--neon, #98e442) 14%, transparent);
-    border-color: color-mix(in srgb, var(--neon, #98e442) 40%, transparent);
+    background: color-mix(in srgb, var(--neon, #6EB2DE) 14%, transparent);
+    border-color: color-mix(in srgb, var(--neon, #6EB2DE) 40%, transparent);
 }
 
 @media (max-width: 860px) {
@@ -308,17 +308,17 @@
 }
 
 .waRow:hover {
-    background: color-mix(in srgb, var(--neon, #98e442) 7%, transparent);
+    background: color-mix(in srgb, var(--neon, #6EB2DE) 7%, transparent);
     border-color: var(--dash-line, rgba(255,255,255,.08));
 }
 
 .waRowUnread {
-    background: color-mix(in srgb, var(--neon, #98e442) 10%, transparent);
-    border-color: color-mix(in srgb, var(--neon, #98e442) 30%, transparent);
+    background: color-mix(in srgb, var(--neon, #6EB2DE) 10%, transparent);
+    border-color: color-mix(in srgb, var(--neon, #6EB2DE) 30%, transparent);
 }
 
 .waRowUnread:hover {
-    background: color-mix(in srgb, var(--neon, #98e442) 15%, transparent);
+    background: color-mix(in srgb, var(--neon, #6EB2DE) 15%, transparent);
 }
 
 .waNameUnread {
@@ -353,8 +353,8 @@
     inline-size: 48px;
     block-size: 48px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--neon, #98e442), color-mix(in srgb, var(--neon, #98e442) 55%, #000));
-    color: #0c2417;
+    background: linear-gradient(135deg, var(--neon, #6EB2DE), color-mix(in srgb, var(--neon, #6EB2DE) 55%, #000));
+    color: #0A0E14;
     font-weight: 800;
     font-size: 17px;
 }
@@ -478,7 +478,7 @@
 .waSkeletonLine {
     display: block;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--dash-card) 25%, color-mix(in srgb, var(--neon, #98e442) 8%, var(--dash-card)) 50%, var(--dash-card) 75%);
+    background: linear-gradient(90deg, var(--dash-card) 25%, color-mix(in srgb, var(--neon, #6EB2DE) 8%, var(--dash-card)) 50%, var(--dash-card) 75%);
     background-size: 200% 100%;
     animation: waShimmer 1.4s infinite;
 }
@@ -513,8 +513,8 @@
     padding: 14px 10px;
     border-radius: 18px;
     background:
-        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--neon, #98e442) 5%, transparent) 0 2px, transparent 2px),
-        radial-gradient(circle at 75% 65%, color-mix(in srgb, var(--neon, #98e442) 4%, transparent) 0 2px, transparent 2px),
+        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--neon, #6EB2DE) 5%, transparent) 0 2px, transparent 2px),
+        radial-gradient(circle at 75% 65%, color-mix(in srgb, var(--neon, #6EB2DE) 4%, transparent) 0 2px, transparent 2px),
         color-mix(in srgb, var(--ink, #fff) 3%, var(--dash-card));
 }
 
@@ -533,8 +533,8 @@
 
 .waMsgMine {
     justify-self: end;
-    background: color-mix(in srgb, var(--neon, #98e442) 20%, var(--dash-card));
-    border-color: color-mix(in srgb, var(--neon, #98e442) 35%, transparent);
+    background: color-mix(in srgb, var(--neon, #6EB2DE) 20%, var(--dash-card));
+    border-color: color-mix(in srgb, var(--neon, #6EB2DE) 35%, transparent);
     border-start-end-radius: 4px;
 }
 

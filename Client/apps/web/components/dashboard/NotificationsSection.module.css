@@ -33,7 +33,7 @@
 }
 
 .unreadCount {
-  color: var(--neon, #c8ff00);
+  color: var(--neon, #248CDB);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -56,7 +56,7 @@
   padding: 0.7rem 0.9rem;
   border: 0;
   border-bottom: 2px solid transparent;
-  background: color-mix(in srgb, var(--neon, #c8ff00) 0%, transparent);
+  background: color-mix(in srgb, var(--neon, #248CDB) 0%, transparent);
   color: var(--muted, #929a95);
   cursor: pointer;
   white-space: nowrap;
@@ -73,7 +73,7 @@
   inset-block-end: -2px;
   height: 2px;
   border-radius: 2px;
-  background: var(--neon, #c8ff00);
+  background: var(--neon, #248CDB);
   content: "";
   transform: scaleX(0);
   transform-origin: center;
@@ -82,18 +82,18 @@
 
 .filter:hover {
   color: var(--text, inherit);
-  background: color-mix(in srgb, var(--neon, #c8ff00) 5%, transparent);
+  background: color-mix(in srgb, var(--neon, #248CDB) 5%, transparent);
 }
 
 .filter:focus-visible,
 .filterActive:focus-visible {
-  outline: 2px solid var(--neon, #c8ff00);
+  outline: 2px solid var(--neon, #248CDB);
   outline-offset: -2px;
 }
 
 .filterActive {
-  background: color-mix(in srgb, var(--neon, #c8ff00) 9%, transparent);
-  color: var(--neon, #c8ff00);
+  background: color-mix(in srgb, var(--neon, #248CDB) 9%, transparent);
+  color: var(--neon, #248CDB);
 }
 
 .filterActive::after {
@@ -134,17 +134,17 @@
 }
 
 .item[data-unread] {
-  border-inline-start: 3px solid var(--neon, #c8ff00);
-  background: color-mix(in srgb, var(--neon, #c8ff00) 4%, var(--dash-card, var(--card, transparent)));
+  border-inline-start: 3px solid var(--neon, #248CDB);
+  background: color-mix(in srgb, var(--neon, #248CDB) 4%, var(--dash-card, var(--card, transparent)));
 }
 
 .item[data-unread]:hover {
-  background: color-mix(in srgb, var(--neon, #c8ff00) 7%, var(--dash-card, var(--card, transparent)));
+  background: color-mix(in srgb, var(--neon, #248CDB) 7%, var(--dash-card, var(--card, transparent)));
 }
 
 .itemMain:focus-visible {
   border-radius: 0.5rem;
-  outline: 2px solid var(--neon, #c8ff00);
+  outline: 2px solid var(--neon, #248CDB);
   outline-offset: 3px;
 }
 
@@ -191,8 +191,8 @@
   flex: none;
   border-radius: 999px;
   padding: 0.2rem 0.55rem;
-  background: color-mix(in srgb, var(--neon, #c8ff00) 15%, transparent);
-  color: var(--neon, #c8ff00);
+  background: color-mix(in srgb, var(--neon, #248CDB) 15%, transparent);
+  color: var(--neon, #248CDB);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -239,7 +239,7 @@
 .secondaryButton:focus-visible,
 .error button:focus-visible,
 .state button:focus-visible {
-  outline: 2px solid var(--neon, #c8ff00);
+  outline: 2px solid var(--neon, #248CDB);
   outline-offset: 2px;
 }
 
@@ -284,8 +284,8 @@
 }
 
 .secondaryButton {
-  border-color: var(--neon, #c8ff00);
-  color: var(--neon, #c8ff00);
+  border-color: var(--neon, #248CDB);
+  color: var(--neon, #248CDB);
   white-space: nowrap;
 }
 
@@ -350,7 +350,7 @@
 }
 
 .root :global(.so-backdrop) {
-  background: rgba(5, 10, 8, 0.54);
+  background: rgba(5, 8, 10, 0.54);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   animation: notifications-backdrop-in 0.18s ease-out both;
@@ -358,7 +358,7 @@
 
 .root :global(.so-modal) {
   border-radius: 1.35rem;
-  background: color-mix(in srgb, var(--card, #121614) 92%, transparent);
+  background: color-mix(in srgb, var(--card, #121416) 92%, transparent);
   box-shadow: 0 28px 72px -28px rgba(0, 0, 0, 0.62);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
   backdrop-filter: blur(18px) saturate(135%);
@@ -392,7 +392,7 @@
 
 :global([data-theme="light"]) .root :global(.so-modal) {
   background: color-mix(in srgb, #fff 94%, transparent);
-  box-shadow: 0 28px 72px -28px rgba(25, 39, 30, 0.32);
+  box-shadow: 0 28px 72px -28px rgba(24, 31, 40, 0.32);
 }
 
 :global([data-theme="light"]) .item {
@@ -451,7 +451,7 @@
 @media (hover: hover) {
   .item:hover {
     transform: translateY(-1px);
-    border-color: color-mix(in srgb, var(--neon, #c8ff00) 32%, var(--border, transparent));
+    border-color: color-mix(in srgb, var(--neon, #248CDB) 32%, var(--border, transparent));
     box-shadow: 0 9px 22px rgba(0, 0, 0, 0.1);
   }
 }

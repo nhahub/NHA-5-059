@@ -12,8 +12,9 @@ async function getViewerIds() {
     const part = token?.split('.')[1];
     if (!part) return { userId: null, companyId: null };
     const payload = JSON.parse(Buffer.from(part, 'base64url').toString('utf8'));
+    const uid = payload?.userId != null ? String(payload.userId) : payload?.sub != null ? String(payload.sub) : null;
     return {
-      userId: payload?.userId != null ? String(payload.userId) : payload?.sub != null ? String(payload.sub) : null,
+      userId: uid,
       companyId: payload?.companyId != null ? String(payload.companyId) : null,
     };
   } catch {
@@ -44,20 +45,13 @@ export default async function ListingsPage({ params }) {
     return Number.isFinite(val) && val > max ? Math.ceil(val) : max;
   }, 0);
   const ceiling = !rawMaxParam && !rawMinParam
-    ? (displayedMax || options.priceMax || 0)
+    ? displayedMax || options.priceMax || 0
     : Math.max(options.priceMax || 0, displayedMax);
   const f = parseFilters(params, ceiling);
 
   return (
-    <main className={`${styles.page} ${styles.pageFlush}`}>
-      <ListingsExplorer
-        initialResults={results}
-        initialFilters={f}
-        ceiling={ceiling}
-        options={options}
-        viewer={viewer}
-        locale={lang}
-      />
+    <main className={styles.page}>
+      <ListingsExplorer initialResults={results} initialFilters={f} ceiling={ceiling} options={options} viewer={viewer} locale={lang} />
     </main>
   );
 }

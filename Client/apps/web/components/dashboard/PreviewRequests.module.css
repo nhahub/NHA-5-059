@@ -18,12 +18,12 @@
   --btn-ink: var(--neon-fill-ink);
   --btn-line: var(--neon-fill);
   border-color: var(--neon-fill);
-  box-shadow: 0 6px 18px var(--dash-glow, rgba(104, 168, 84, 0.25));
+  box-shadow: 0 6px 18px var(--dash-glow, rgba(84, 132, 168, 0.25));
 }
 
 .filterBtnActive:hover {
   border-color: var(--neon-fill);
-  box-shadow: 0 6px 18px var(--dash-glow, rgba(104, 168, 84, 0.25));
+  box-shadow: 0 6px 18px var(--dash-glow, rgba(84, 132, 168, 0.25));
 }
 
 /* end preview filters */

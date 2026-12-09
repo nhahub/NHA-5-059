@@ -116,7 +116,7 @@
 .primary {
     border-color: transparent;
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0c2417);
+    color: var(--neon-fill-ink, #0A0E14);
 }
 
 .danger {

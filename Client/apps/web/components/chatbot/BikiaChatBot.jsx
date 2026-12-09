@@ -72,7 +72,7 @@ function renderInline(line, onNavigate) {
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={i} style={{ fontWeight: 700, color: '#14331f' }}>
+        <strong key={i} style={{ fontWeight: 700, color: '#142633' }}>
           {part.slice(2, -2)}
         </strong>
       );
@@ -430,8 +430,8 @@ export default function BikiaChatBot() {
                                   padding: '6px 13px',
                                   borderRadius: '999px',
                                   border: '1px solid rgba(31, 111, 67, 0.35)',
-                                  background: btnHref ? '#eef7f1' : '#ffffff',
-                                  color: '#175432',
+                                  background: btnHref ? '#EEF3F7' : '#ffffff',
+                                  color: '#173A54',
                                   fontSize: '0.8rem',
                                   fontWeight: 600,
                                   cursor: 'pointer',
@@ -477,7 +477,7 @@ export default function BikiaChatBot() {
                       padding: '6px 12px',
                       overflowX: 'auto',
                       borderTop: '1px solid rgba(31, 111, 67, 0.12)',
-                      background: '#f5faf6',
+                      background: '#F5F8FA',
                     }}
                   >
                     {attachedMedia.map((m) => (
@@ -490,9 +490,9 @@ export default function BikiaChatBot() {
                           padding: '2px 6px',
                           borderRadius: '8px',
                           background: '#ffffff',
-                          border: '1px solid #cfe3d5',
+                          border: '1px solid #CED8E4',
                           fontSize: '0.75rem',
-                          color: '#175432',
+                          color: '#173A54',
                           flexShrink: 0,
                         }}
                       >

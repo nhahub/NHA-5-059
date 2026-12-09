@@ -1,31 +1,16 @@
 'use client';
-import { useRef } from 'react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import styles from './Navbar.module.css';
-const OPTIONS = [
-  ['ar', 'AR', 'nav.langAr'],
-  ['en', 'EN', 'nav.langEn'],
-];
 
 export default function LanguageSwitch() {
   const { lang, setLang, t } = usePreferences();
-  const refs = useRef({});
-  const onKeyDown = (e) => {
-    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
-    if (!keys.includes(e.key)) return;
-    e.preventDefault();
-    const next = lang === 'en' ? 'ar' : 'en';
-    setLang(next);
-    refs.current[next]?.focus();
-  };
+  const next = lang === 'en' ? 'ar' : 'en';
+  const label = lang === 'en' ? 'AR' : 'EN';
+  const aria = lang === 'en' ? t('nav.langAr') : t('nav.langEn');
+
   return (
-    <div className={styles.langSwitch} role="radiogroup" aria-label={t('nav.language')} data-lang={lang} onKeyDown={onKeyDown}>
-      <span className={styles.langThumb} aria-hidden />
-      {OPTIONS.map(([code, label, name]) => (
-        <button key={code} ref={(el) => { refs.current[code] = el; }} type="button" role="radio" aria-checked={lang === code} aria-label={t(name)} tabIndex={lang === code ? 0 : -1} lang={code} className={styles.langBtn} onClick={() => setLang(code)}>
-          {label}
-        </button>
-      ))}
-    </div>
+    <button type="button" className={styles.langToggle} aria-label={aria} onClick={() => setLang(next)}>
+      <span>{label}</span>
+    </button>
   );
 }

@@ -23,54 +23,47 @@
 .askPill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--neon, #68A854) 38%, var(--dash-line, rgba(255, 255, 255, 0.14)));
-  background: var(--dash-card-strong, rgba(18, 22, 20, 0.92));
-  color: var(--ink-strong, #ffffff);
-  box-shadow:
-    0 16px 36px -14px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-low);
+  color: var(--on-surface);
+  box-shadow: var(--card-shadow-hover);
   font: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
 }
 
 :global([data-theme='light']) .askPill {
-  background: var(--dash-card-strong, rgba(255, 255, 255, 0.96));
-  color: var(--ink-strong, #0f180f);
-  border-color: color-mix(in srgb, var(--neon, #3d7d25) 34%, var(--dash-line, rgba(20, 32, 20, 0.14)));
-  box-shadow:
-    0 14px 32px -14px rgba(20, 32, 20, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .askPill:hover {
-  transform: translateY(-2px);
-  border-color: var(--neon, #68A854);
-  box-shadow:
-    0 20px 42px -14px rgba(0, 0, 0, 0.72),
-    0 0 0 1px color-mix(in srgb, var(--neon, #68A854) 32%, transparent);
+  border-color: var(--primary);
+  background: var(--surface-container);
+}
+
+:global([data-theme='light']) .askPill:hover {
+  background: var(--surface-low);
 }
 
 .askDot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--neon, #68A854);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--neon, #68A854) 65%, transparent);
-  animation: pulseAsk 2.2s infinite;
+  background: var(--primary);
 }
 
 @keyframes pulseAsk {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--neon, #68A854) 65%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--neon, #5484A8) 65%, transparent);
   }
   70% {
     box-shadow: 0 0 0 8px transparent;
@@ -147,7 +140,7 @@
   width: 34px;
   height: 26px;
   border-radius: 9px 9px 7px 7px;
-  background: linear-gradient(160deg, var(--lime-a, #cff77a), var(--lime-b, #98e442));
+  background: linear-gradient(160deg, var(--lime-a, #9CC8EC), var(--lime-b, #6EB2DE));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,14 +153,14 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #0c2417;
+  background: #0A0E14;
 }
 
 .robotBody {
   width: 26px;
   height: 18px;
   border-radius: 7px;
-  background: linear-gradient(160deg, #2a332c, #161d18);
+  background: linear-gradient(160deg, #2A2E33, #16191D);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -185,7 +178,7 @@
   width: 5px;
   height: 15px;
   border-radius: 3px;
-  background: #2a332c;
+  background: #2A2E33;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transform-origin: top center;
   animation: armSwing 0.32s ease-in-out infinite alternate;
@@ -214,7 +207,7 @@
   width: 6px;
   height: 13px;
   border-radius: 3px;
-  background: #2a332c;
+  background: #2A2E33;
   border: 1px solid rgba(255, 255, 255, 0.1);
   transform-origin: top center;
   animation: legSwing 0.32s ease-in-out infinite alternate;
@@ -311,22 +304,22 @@
 }
 
 .foldDevice {
-  --ff-bezel: var(--panel-a, #131713);
+  --ff-bezel: var(--panel-a, #131517);
   --ff-bezel-edge: var(--dash-line, rgba(255, 255, 255, 0.12));
-  --ff-screen: var(--bg, #0b0d0b);
-  --ff-screen-2: var(--card, #121614);
+  --ff-screen: var(--bg, #0B0C0D);
+  --ff-screen-2: var(--card, #121416);
   --ff-border: var(--line, rgba(255, 255, 255, 0.09));
-  --ff-ink: var(--ink, #eef0ea);
+  --ff-ink: var(--ink, #EAEDF0);
   --ff-mut: var(--mut, #9aa39a);
-  --ff-accent: var(--neon-fill, #68A854);
-  --ff-accent-ink: var(--neon-fill-ink, #0b0d0b);
+  --ff-accent: var(--neon-fill, #5484A8);
+  --ff-accent-ink: var(--neon-fill-ink, #0B0C0D);
   --ff-bubble-bot: rgba(255, 255, 255, 0.06);
 
   width: min(640px, calc(100vw - 28px));
   height: min(500px, calc(100vh - 96px));
   padding: 10px;
   border-radius: 28px;
-  background: linear-gradient(145deg, #1b221c 0%, #0e120f 55%, #161c17 100%);
+  background: linear-gradient(145deg, #1B1E22 0%, #0E1012 55%, #16191C 100%);
   border: 1.5px solid var(--ff-bezel-edge);
   box-shadow:
     0 32px 72px -18px rgba(0, 0, 0, 0.78),
@@ -344,20 +337,20 @@
 }
 
 :global([data-theme='light']) .foldDevice {
-  --ff-bezel: #dfe6da;
-  --ff-bezel-edge: var(--dash-line, rgba(20, 32, 20, 0.16));
+  --ff-bezel: #D9E0E7;
+  --ff-bezel-edge: var(--dash-line, rgba(19, 26, 33, 0.16));
   --ff-screen: #ffffff;
-  --ff-screen-2: var(--panel-b, #eef2ea);
-  --ff-border: var(--line, rgba(20, 32, 20, 0.12));
-  --ff-ink: var(--ink, #142014);
-  --ff-mut: var(--mut, #556255);
-  --ff-accent: var(--neon, #3d7d25);
+  --ff-screen-2: var(--panel-b, #EAEEF2);
+  --ff-border: var(--line, rgba(19, 26, 33, 0.12));
+  --ff-ink: var(--ink, #0F141C);
+  --ff-mut: var(--mut, #545B63);
+  --ff-accent: var(--neon, #25577D);
   --ff-accent-ink: #ffffff;
-  --ff-bubble-bot: rgba(20, 32, 20, 0.055);
+  --ff-bubble-bot: rgba(19, 26, 33, 0.055);
 
-  background: linear-gradient(145deg, #e7ede3 0%, #d4ded0 55%, #e2e8de 100%);
+  background: linear-gradient(145deg, #E3E8EE 0%, #CFD6DF 55%, #DEE3E8 100%);
   box-shadow:
-    0 30px 65px -20px rgba(20, 32, 20, 0.28),
+    0 30px 65px -20px rgba(19, 26, 33, 0.28),
     inset 0 1px 1px rgba(255, 255, 255, 0.85);
 }
 
@@ -466,8 +459,8 @@
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--neon, #68A854) 16%, transparent);
-  color: var(--neon, #68A854);
+  background: color-mix(in srgb, var(--neon, #5484A8) 16%, transparent);
+  color: var(--neon, #5484A8);
   display: grid;
   place-items: center;
   flex-shrink: 0;

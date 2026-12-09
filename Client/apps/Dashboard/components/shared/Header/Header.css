@@ -415,7 +415,7 @@ html[data-theme='light'] .seller-settings-info dt {
 
 .role-badge[data-role='SELLER'],
 .role-badge[data-role='SELLER_BUYER'] {
-  --role-color: #8fe05e;
+  --role-color: #5EA8E0;
 }
 
 .role-badge[data-role='BUYER'] {

@@ -58,16 +58,12 @@ export default function SiteTour() {
 
   useEffect(() => {
     if (shouldSkip) return undefined;
-    try {
-      if (window.localStorage.getItem(STORAGE_KEY) === '1') return undefined;
-    } catch {
-      return undefined;
-    }
-    const timer = window.setTimeout(() => {
+    const onStart = () => {
       setStepIndex(0);
       setOpen(true);
-    }, 2400);
-    return () => window.clearTimeout(timer);
+    };
+    window.addEventListener('bikia:start-tour', onStart);
+    return () => window.removeEventListener('bikia:start-tour', onStart);
   }, [shouldSkip]);
 
   useEffect(() => {
@@ -124,10 +120,7 @@ export default function SiteTour() {
     <div className={styles.overlay} dir={DIRS[locale]} lang={locale} role="dialog" aria-modal="true" aria-label={titleText}>
       {!rect && <div className={styles.backdrop} onClick={finish} />}
       {rect && (
-        <div
-          className={styles.spotlight}
-          style={{ top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`, height: `${rect.height}px` }}
-        />
+        <div className={styles.spotlight} style={{ top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`, height: `${rect.height}px` }} />
       )}
       <div className={styles.card} style={cardStyle}>
         <div className={styles.head}>
@@ -148,11 +141,7 @@ export default function SiteTour() {
                 {t('tour.back')}
               </button>
             )}
-            <button
-              type="button"
-              className={styles.btnPrimary}
-              onClick={() => (isLast ? finish() : setStepIndex((i) => i + 1))}
-            >
+            <button type="button" className={styles.btnPrimary} onClick={() => (isLast ? finish() : setStepIndex((i) => i + 1))}>
               {isLast ? t('tour.done') : t('tour.next')}
             </button>
           </div>

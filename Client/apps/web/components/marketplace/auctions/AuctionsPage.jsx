@@ -16,12 +16,18 @@ import RefreshGate from '@/components/shared/RefreshGate';
 import styles from './auctions.module.css';
 
 const FILTER_STATES = ['live', 'upcoming', 'ended'];
-const SORT_KEY = { ending: 'auc.sort.ending', newest: 'auc.sort.newest', 'price-asc': 'auc.sort.priceAsc', 'price-desc': 'auc.sort.priceDesc' };
+const SORT_KEY = {
+  ending: 'auc.sort.ending',
+  newest: 'auc.sort.newest',
+  'price-asc': 'auc.sort.priceAsc',
+  'price-desc': 'auc.sort.priceDesc',
+};
 
 function getViewerIds() {
   const user = getSessionUser();
+  const uid = user?.userId != null ? String(user.userId) : user?.sub != null ? String(user.sub) : null;
   return {
-    userId: user?.userId != null ? String(user.userId) : user?.sub != null ? String(user.sub) : null,
+    userId: uid,
     companyId: user?.companyId != null ? String(user.companyId) : null,
   };
 }
@@ -51,7 +57,9 @@ export default function AuctionsPage({ filters }) {
   const publicAuctions = useMemo(() => {
     if (!auctions) return [];
     return auctions.filter((auction) => {
-      if (viewer.companyId && auction.sellerCompanyId && String(auction.sellerCompanyId) === viewer.companyId) return false;
+      if (viewer.companyId && auction.sellerCompanyId && String(auction.sellerCompanyId) === viewer.companyId) {
+        return false;
+      }
       if (viewer.userId && auction.creatorId && String(auction.creatorId) === viewer.userId) return false;
       return true;
     });
@@ -63,20 +71,8 @@ export default function AuctionsPage({ filters }) {
   return (
     <main className={styles.page}>
       <header className={styles.head}>
-        <div>
-          <h1 className={styles.title}>
-            {t('auctions.title')
-              .split(' ')
-              .map((word, i) =>
-                i === 0 ? (
-                  word + ' '
-                ) : (
-                  <span key={i} className={styles.highlight}>
-                    {word}
-                  </span>
-                ),
-              )}
-          </h1>
+        <div className={styles.headText}>
+          <h1 className={styles.title}>{t('auctions.title')}</h1>
           <p className={styles.sub}>{t('auctions.sub')}</p>
         </div>
         <CreateAuctionButton className={styles.createBtn} />
@@ -96,11 +92,12 @@ export default function AuctionsPage({ filters }) {
                 </option>
               ))}
             </select>
-            <svg className={styles.caret} viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg className={styles.caret} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
         </div>
+
         <div className={styles.fGroup}>
           <label className={styles.fLabel} htmlFor="auc-category">
             {t('auc.filter.category')}
@@ -114,11 +111,12 @@ export default function AuctionsPage({ filters }) {
                 </option>
               ))}
             </select>
-            <svg className={styles.caret} viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg className={styles.caret} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
         </div>
+
         <div className={styles.fGroup}>
           <label className={styles.fLabel} htmlFor="auc-sort">
             {t('auc.filter.sort')}
@@ -131,18 +129,21 @@ export default function AuctionsPage({ filters }) {
                 </option>
               ))}
             </select>
-            <svg className={styles.caret} viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg className={styles.caret} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
         </div>
+
         <div className={styles.toolbarActions}>
           <FlairButton type="submit" className={styles.applyBtn}>
             {t('auc.filter.apply')}
           </FlairButton>
-          <Link href="/auctions" className={styles.clear}>
-            {t('auc.filter.clear')}
-          </Link>
+          {filtered && (
+            <Link href="/auctions" className={styles.clear}>
+              {t('auc.filter.clear')}
+            </Link>
+          )}
         </div>
       </NavForm>
 

@@ -306,7 +306,7 @@ textarea.input {
 
 .switchOn i {
     inset-inline-start: 23px;
-    background: var(--neon-fill-ink, #0c2417);
+    background: var(--neon-fill-ink, #0A0E14);
 }
 
 .methods {
@@ -395,7 +395,7 @@ textarea.input {
 .primary {
     border: 0;
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0c2417);
+    color: var(--neon-fill-ink, #0A0E14);
 }
 
 .ghost {

@@ -1,7 +1,7 @@
 export const CATEGORIES = ['metals', 'plastics', 'paper', 'glass', 'leather', 'wood', 'others'];
 export const CONDITIONS = ['new', 'used', 'scrap'];
 export const LISTING_TYPES = ['fixed', 'dynamic'];
-export const SORTS = ['newest', 'price-asc', 'price-desc'];
+export const SORTS = ['newest', 'price-asc', 'price-desc', 'qty-desc'];
 export const DEFAULT_SORT = 'newest';
 export const PRICE_MIN = 0;
 export const PRICE_MAX = 500000;

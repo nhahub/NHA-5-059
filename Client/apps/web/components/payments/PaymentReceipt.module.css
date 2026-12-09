@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 450;
-  background: rgba(8, 12, 9, 0.6);
+  background: rgba(8, 10, 12, 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: grid;
@@ -42,7 +42,7 @@
   --btn-padding: 0;
   --btn-radius: 50%;
   --btn-bg: rgba(255, 255, 255, 0.08);
-  --btn-ink: #e8f0e9;
+  --btn-ink: #E8ECF0;
   --btn-line: rgba(255, 255, 255, 0.25);
   --btn-font: inherit;
   width: 38px;
@@ -85,8 +85,8 @@
   margin-bottom: -24px;
   color: #fff;
   background:
-    radial-gradient(120% 100% at 85% -10%, rgba(129, 199, 102, 0.35), transparent 55%),
-    linear-gradient(150deg, #14532d 0%, #0f3d22 45%, #071f12 100%);
+    radial-gradient(120% 100% at 85% -10%, rgba(102, 157, 199, 0.35), transparent 55%),
+    linear-gradient(150deg, #14532d 0%, #0F293D 45%, #07151F 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -371,7 +371,7 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.06);
-  color: #e8f0e9;
+  color: #E8ECF0;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -387,8 +387,8 @@
   padding: 10px 24px;
   border-radius: 999px;
   border: none;
-  background: var(--neon-fill, #68A854);
-  color: var(--neon-fill-ink, #0b0d0b);
+  background: var(--neon-fill, #5484A8);
+  color: var(--neon-fill-ink, #0B0C0D);
   font: inherit;
   font-size: 13px;
   font-weight: 800;

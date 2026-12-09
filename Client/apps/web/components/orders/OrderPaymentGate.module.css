@@ -32,7 +32,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 1.6;
-  color: var(--mut, rgba(232, 240, 233, 0.75));
+  color: var(--mut, rgba(232, 236, 240, 0.75));
   text-align: center;
 }
 
@@ -47,14 +47,14 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
-  color: var(--ink, #e8f0e9);
+  color: var(--ink, #E8ECF0);
 }
 
 .agree input {
   width: 18px;
   height: 18px;
   margin-top: 2px;
-  accent-color: #68a854;
+  accent-color: #5484A8;
   flex: none;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .walletLink {
-  color: var(--neon, #68a854);
+  color: var(--neon, #5484A8);
   font-weight: 800;
   text-decoration: underline;
 }

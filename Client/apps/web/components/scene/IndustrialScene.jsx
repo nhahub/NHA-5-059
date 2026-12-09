@@ -91,7 +91,7 @@ function paintMetal(base, seed, bump) {
   }
   if (!bump) {
     for (let i = 0; i < 70; i++) {
-      g.fillStyle = R() > 0.5 ? 'rgba(20,24,12,.10)' : 'rgba(150,150,110,.07)';
+      g.fillStyle = R() > 0.5 ? 'rgba(12, 19, 24,.10)' : 'rgba(150,150,110,.07)';
       g.beginPath();
       g.arc(R() * 512, R() * 512, 20 + R() * 70, 0, 7);
       g.fill();
@@ -289,13 +289,13 @@ function ShippingContainer({
 
   const T = useMemo(() => {
     const mk = (rx, ry) => {
-      const map = paintMetal('#4a6338', 3, false);
+      const map = paintMetal('#364C65', 3, false);
       const bump = paintMetal('#fff', 3, true);
       map.repeat.set(rx, ry);
       bump.repeat.set(rx, ry);
       return new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 2.2, metalness: 0.45, roughness: 0.62 });
     };
-    const innerMap = paintMetal('#4a6338', 3, false);
+    const innerMap = paintMetal('#364C65', 3, false);
     const innerBump = paintMetal('#fff', 3, true);
     innerMap.repeat.set(0.8, 0.8);
     innerBump.repeat.set(0.8, 0.8);
@@ -311,8 +311,8 @@ function ShippingContainer({
         side: THREE.BackSide,
       }),
       neon: new THREE.MeshStandardMaterial({
-        color: '#0d1608',
-        emissive: new THREE.Color('#6FCF3F'),
+        color: '#081016',
+        emissive: new THREE.Color('#6EB2DE'),
         emissiveIntensity: 2.6,
         roughness: 0.4,
         metalness: 0,
@@ -374,7 +374,7 @@ function ShippingContainer({
       <group position={[0, 1.24, 2.9]}>
         <mesh geometry={unitCyl} material={T.neon} rotation-z={Math.PI / 2} scale={[0.06, 1.3, 0.06]} />
       </group>
-      <pointLight ref={glow} position={[0, 0.85, 2.6]} color="#6FCF3F" intensity={1.8} distance={7} decay={2} />
+      <pointLight ref={glow} position={[0, 0.85, 2.6]} color="#6EB2DE" intensity={1.8} distance={7} decay={2} />
       {corners.map((c, i) => (
         <Bx key={i} p={c} s={[0.24, 0.24, 0.24]} m={darkSteel} />
       ))}

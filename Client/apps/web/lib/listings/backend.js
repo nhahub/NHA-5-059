@@ -14,14 +14,23 @@ function baseCategories() {
 export async function getFilterOptions() {
   const remote = await getRemoteFilterOptions();
   const categories = [...(remote.categories ?? [])];
-  const conditions = [...(remote.conditions ?? [])];
+  const conditions = [];
+  const seenCond = new Set();
 
-  for (const base of baseCategories()) {
-    if (!categories.some((category) => category.id === base.id)) categories.push(base);
+  for (const raw of [...(remote.conditions ?? []), ...CONDITIONS]) {
+    const norm = String(raw ?? '').trim();
+    const key = norm.toLowerCase();
+    if (!key || seenCond.has(key)) continue;
+    seenCond.add(key);
+    conditions.push(CONDITIONS.includes(key) ? key : norm);
   }
 
-  for (const condition of CONDITIONS) {
-    if (!conditions.includes(condition)) conditions.push(condition);
+  for (const base of baseCategories()) {
+    const baseName = String(base.name ?? '').trim().toLowerCase();
+    const exists = categories.some(
+      (c) => c.id === base.id || String(c.name ?? '').trim().toLowerCase() === baseName,
+    );
+    if (!exists) categories.push(base);
   }
 
   return { ...remote, categories, conditions };

@@ -113,9 +113,9 @@
 }
 
 .wad-tone-good {
-  border-color: color-mix(in srgb, #5fb83a 55%, transparent);
-  background: color-mix(in srgb, #5fb83a 16%, transparent);
-  color: #5fb83a;
+  border-color: color-mix(in srgb, #3A81B8 55%, transparent);
+  background: color-mix(in srgb, #3A81B8 16%, transparent);
+  color: #3A81B8;
 }
 
 .wad-tone-warn {
@@ -419,8 +419,8 @@
 .wad-shell .db-rail,
 .wad-shell .db-drawer {
   --ink-strong: #fff;
-  --lime-a: #cff77a;
-  --lime-b: #98e442;
+  --lime-a: #9CC8EC;
+  --lime-b: #6EB2DE;
   --dock-ink: #fff;
   --dock-mut: #fff;
   --dock-w: 76px;
@@ -430,7 +430,7 @@
 .wad-shell[data-theme='light'] .db-rail,
 .wad-shell[data-theme='light'] .db-drawer {
   --ink-strong: #000;
-  --neon-soft: #2f6f1c;
+  --neon-soft: #1C4B6F;
 }
 
 .wad-shell .db-rail {
@@ -622,7 +622,7 @@ a.wad-btn {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(4, 8, 6, 0.6);
+  background: rgba(4, 6, 8, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -631,8 +631,8 @@ a.wad-btn {
   width: min(760px, 100%);
   max-height: 80vh;
   overflow: auto;
-  background: var(--dash-card, var(--card, #1b211d));
-  color: var(--ink, #eef0ea);
+  background: var(--dash-card, var(--card, #1B1E21));
+  color: var(--ink, #EAEDF0);
   border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
   border-radius: 18px;
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);

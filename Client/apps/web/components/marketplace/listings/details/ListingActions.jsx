@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import FlairButton from '@bikia/ui/FlairButton';
 import { deleteListing } from '@/api/listings';
 import { ensureAccessToken } from '@/api/client';
 import { createPurchaseRequest } from '@/api/purchaseRequests';
@@ -51,36 +51,19 @@ export default function ListingActions({ listing, viewerInspection }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  const [buyOpen, setBuyOpen] = useState(false);
   const [buyState, setBuyState] = useState('idle');
   const [buyError, setBuyError] = useState('');
+
   const isFixed = String(listing.quantityMode ?? listing.type ?? '').toLowerCase() === 'fixed';
   const availableQuantity = toNumber(listing.quantity);
   const minimumOrder = isFixed && availableQuantity > 0 ? availableQuantity : toNumber(listing.minimumOrder) || 1;
+  const unitPrice = toNumber(listing.price);
   const [quantity, setQuantity] = useState(String(minimumOrder));
   const [note, setNote] = useState('');
   const requestedQuantity = clampQuantity(quantity, minimumOrder, availableQuantity);
-  const estimatedTotal = toNumber(listing.price) * requestedQuantity;
-
-  const closeBuy = useCallback(() => {
-    if (buyState === 'sending') return;
-    setBuyOpen(false);
-  }, [buyState]);
+  const estimatedTotal = unitPrice * requestedQuantity;
 
   const unverified = verification.status === 'done' && !verification.verified;
-
-  const openBuy = () => {
-    if (!gate || !gate.requireLogin('buy')) return;
-    if (unverified) {
-      vgate?.requireVerification();
-      return;
-    }
-    setQuantity(String(minimumOrder));
-    setNote('');
-    setBuyError('');
-    setBuyState('idle');
-    setBuyOpen(true);
-  };
 
   const requestInspection = async () => {
     try {
@@ -92,7 +75,8 @@ export default function ListingActions({ listing, viewerInspection }) {
       router.refresh();
       return { ok: true, inspection: payload?.data };
     } catch (err) {
-      const code = err?.data?.code ??
+      const code =
+        err?.data?.code ??
         (String(err?.message ?? '').includes('SPX') ? 'insufficientBalance' : 'unavailableService');
       return { ok: false, code };
     }
@@ -100,6 +84,11 @@ export default function ListingActions({ listing, viewerInspection }) {
 
   const confirmBuy = async (event) => {
     event.preventDefault();
+    if (!gate || !gate.requireLogin('buy')) return;
+    if (unverified) {
+      vgate?.requireVerification();
+      return;
+    }
     setBuyState('sending');
     setBuyError('');
     try {
@@ -112,11 +101,13 @@ export default function ListingActions({ listing, viewerInspection }) {
       setBuyState('sent');
     } catch (err) {
       if (err?.data?.code === 'auth' || err?.status === 401) {
-        setBuyOpen(false);
         gate?.requireLogin?.('buy');
+        setBuyState('idle');
         return;
       }
-      setBuyError(err?.data?.code ? t(`orders.err.${err.data.code}`) : err?.message || t('orders.err.unavailableService'));
+      setBuyError(
+        err?.data?.code ? t(`orders.err.${err.data.code}`) : err?.message || t('orders.err.unavailableService')
+      );
       setBuyState('idle');
     }
   };
@@ -142,7 +133,7 @@ export default function ListingActions({ listing, viewerInspection }) {
   const canManage = canViewerManageListing(viewer, listing);
   const isSold = String(listing.status ?? '').toUpperCase() === 'SOLD';
 
-  const confirmDelete = async () => {
+  const confirmDelete = useCallback(async () => {
     if (deleting) return;
     setDeleting(true);
     setDeleteError('');
@@ -157,111 +148,197 @@ export default function ListingActions({ listing, viewerInspection }) {
     } finally {
       setDeleting(false);
     }
-  };
+  }, [deleting, listing.id, router, t]);
 
   useEffect(() => {
-    if (!buyOpen && !deleteOpen) return undefined;
+    if (!deleteOpen) return undefined;
     const onKey = (event) => {
-      if (event.key === 'Escape') {
-        if (buyOpen) closeBuy();
-        else if (!deleting) setDeleteOpen(false);
-      }
+      if (event.key === 'Escape' && !deleting) setDeleteOpen(false);
     };
-    const body = document.body.style;
-    const overflow = body.overflow;
-    body.overflow = 'hidden';
     document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      body.overflow = overflow;
-    };
-  }, [buyOpen, deleteOpen, deleting, closeBuy]);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [deleteOpen, deleting]);
 
-  if (canManage) {
-    return (
-      <div className={styles.actionRow}>
-        <FlairButton href={`/listings/${encodeURIComponent(listing.id)}/edit`} className={styles.buyBtn}>
-          {t('listings.manage.edit')}
-        </FlairButton>
-        <FlairButton type="button" className={styles.deleteBtn} onClick={() => { setDeleteError(''); setDeleteOpen(true); }}>
-          {t('listings.manage.delete')}
-        </FlairButton>
-        {deleteOpen && createPortal(
-          <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="delete-listing-title" onMouseDown={(event) => { if (event.target === event.currentTarget && !deleting) setDeleteOpen(false); }}>
-            <div className={styles.buyPanel}>
-              <h2 id="delete-listing-title">{t('listings.manage.deleteTitle')}</h2>
-              <p className={styles.buyDone}>{t('listings.manage.deleteText')}</p>
-              {deleteError && <p className={styles.buyError}>{deleteError}</p>}
-              <div className={styles.buyActions}>
-                <FlairButton type="button" className={styles.deleteBtn} disabled={deleting} onClick={confirmDelete}>
-                  {deleting ? t('listings.manage.deleting') : t('listings.manage.confirmDelete')}
-                </FlairButton>
-                <FlairButton type="button" className={styles.inspectBtn} disabled={deleting} onClick={() => setDeleteOpen(false)}>
-                  {t('listings.manage.keep')}
-                </FlairButton>
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
-      </div>
-    );
-  }
-
-  if (isSold) {
-    return (
-      <div className={styles.actionRow}>
-        <span className={styles.status}>{t('listings.manage.status.SOLD')}</span>
-      </div>
-    );
-  }
+  const step = availableQuantity > 0 && availableQuantity < 5 ? 0.5 : 1;
+  const stepQty = (delta) => {
+    const next = clampQuantity(requestedQuantity + delta, minimumOrder, availableQuantity);
+    setQuantity(String(next));
+  };
 
   return (
-    <div className={styles.actionRow}>
-      <InspectionAction title={listing.title} inspection={viewerInspection} onRequest={requestInspection} />
-      <span title={unverified ? t('listings.lockedVerification') : undefined} className={styles.buyWrap}>
-        <FlairButton type="button" className={styles.buyBtn} onClick={openBuy} disabled={unverified}>
-          {t('listings.buy')}
-        </FlairButton>
-      </span>
-      {buyOpen && createPortal(
-        <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="buy-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeBuy(); }}>
-          <form className={styles.buyPanel} onSubmit={confirmBuy}>
-            <h2 id="buy-title">{t('listings.buy.title')}</h2>
-            <p className={styles.buyItem}>{listing.title}</p>
-            {buyState === 'sent' ? (
-              <p className={styles.buyDone} role="status">
-                {t('orders.requestSent')}
-              </p>
-            ) : (
-              <>
-                <label className={styles.buyField}>
-                  <span>{t('listings.buy.qty')}</span>
-                  <input type="number" min={minimumOrder} max={availableQuantity || undefined} step="any" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
-                </label>
-                <label className={styles.buyField}>
-                  <span>{t('orders.noteLabel')}</span>
-                  <textarea maxLength="500" rows="3" placeholder={t('orders.notePlaceholder')} value={note} onChange={(event) => setNote(event.target.value)} />
-                </label>
-                <p className={styles.buyTotal}>
-                  {t('listings.buy.total')}: <b>{estimatedTotal.toLocaleString('en-US', { maximumFractionDigits: 2 })} {t('auc.unit.egp')}</b>
-                </p>
-                {buyError && <p className={styles.buyError}>{buyError}</p>}
-              </>
+    <div className={styles.panelCard}>
+      {/* Pricing Header */}
+      <div className={styles.pricingHeader}>
+        <div>
+          <span className={styles.priceLabel}>
+            {isFixed ? t('listings.new.qm.fixed') : t('listings.new.qm.dynamic')}
+          </span>
+          <div className={styles.priceMain}>
+            <span className={styles.priceNumber}>{unitPrice.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+            <span className={styles.priceUnit}>SPX / {listing.unit}</span>
+          </div>
+        </div>
+        <div className={styles.stockCol}>
+          <span className={styles.priceLabel}>{t('listings.quantity')}</span>
+          <div className={styles.stockVal}>
+            {listing.quantity} {listing.unit}
+          </div>
+        </div>
+      </div>
+
+      {canManage ? (
+        <div className={styles.actionStack}>
+          <Link href={`/listings/${encodeURIComponent(listing.id)}/edit`} className={styles.primaryBtn}>
+            {t('listings.manage.edit')}
+          </Link>
+          <button
+            type="button"
+            className={styles.dangerBtn}
+            onClick={() => {
+              setDeleteError('');
+              setDeleteOpen(true);
+            }}
+          >
+            {t('listings.manage.delete')}
+          </button>
+          {deleteOpen &&
+            createPortal(
+              <div
+                className={styles.overlay}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="delete-listing-title"
+                onMouseDown={(event) => {
+                  if (event.target === event.currentTarget && !deleting) setDeleteOpen(false);
+                }}
+              >
+                <div className={styles.modalPanel}>
+                  <h2 id="delete-listing-title" className={styles.sectionTitle}>
+                    {t('listings.manage.deleteTitle')}
+                  </h2>
+                  <p className={styles.notesCalloutText}>{t('listings.manage.deleteText')}</p>
+                  {deleteError && <p className={styles.feedbackError}>{deleteError}</p>}
+                  <div className={styles.actionStack}>
+                    <button type="button" className={styles.dangerBtn} disabled={deleting} onClick={confirmDelete}>
+                      {deleting ? t('listings.manage.deleting') : t('listings.manage.confirmDelete')}
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.secondaryBtn}
+                      disabled={deleting}
+                      onClick={() => setDeleteOpen(false)}
+                    >
+                      {t('listings.manage.keep')}
+                    </button>
+                  </div>
+                </div>
+              </div>,
+              document.body
             )}
-            <div className={styles.buyActions}>
-              {buyState !== 'sent' && (
-                <FlairButton type="submit" className={styles.buyBtn} disabled={buyState === 'sending'}>
-                  {buyState === 'sending' ? t('orders.sending') : t('listings.buy.send')}
-                </FlairButton>
-              )}
-              <FlairButton type="button" className={styles.inspectBtn} disabled={buyState === 'sending'} onClick={closeBuy}>
-                {buyState === 'sent' ? t('listings.close') : t('listings.buy.cancel')}
-              </FlairButton>
+        </div>
+      ) : isSold ? (
+        <div className={styles.feedbackSuccess}>{t('listings.manage.status.SOLD')}</div>
+      ) : (
+        <form onSubmit={confirmBuy} className={styles.actionStack}>
+          {/* Quantity Selector */}
+          <div className={styles.qtyWrap}>
+            <div className={styles.qtyHeader}>
+              <label htmlFor="listing-qty-input" className={styles.qtyLabel}>
+                {t('listings.buy.qty')} ({listing.unit})
+              </label>
+              <span className={styles.moqText}>
+                MOQ: {minimumOrder} {listing.unit}
+              </span>
             </div>
-          </form>
-        </div>,
-        document.body,
+            <div className={styles.qtyControls}>
+              <button
+                type="button"
+                className={styles.qtyBtn}
+                disabled={isFixed || requestedQuantity <= minimumOrder || buyState === 'sent'}
+                onClick={() => stepQty(-step)}
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+              <input
+                id="listing-qty-input"
+                type="number"
+                min={minimumOrder}
+                max={availableQuantity || undefined}
+                step="any"
+                disabled={isFixed || buyState === 'sent'}
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
+                className={styles.qtyInput}
+              />
+              <button
+                type="button"
+                className={styles.qtyBtn}
+                disabled={isFixed || (availableQuantity > 0 && requestedQuantity >= availableQuantity) || buyState === 'sent'}
+                onClick={() => stepQty(step)}
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          {/* Cost Breakdown */}
+          <div className={styles.breakdownBox}>
+            <div className={styles.breakdownRow}>
+              <span>{t('listings.quantity')}</span>
+              <span className={styles.breakdownMono}>
+                {requestedQuantity} {listing.unit}
+              </span>
+            </div>
+            <div className={styles.breakdownTotal}>
+              <span>{t('listings.buy.total')}</span>
+              <span className={styles.breakdownTotalVal}>
+                {estimatedTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SPX
+              </span>
+            </div>
+          </div>
+
+          {/* Note to Seller */}
+          <label className={styles.noteField}>
+            <span className={styles.qtyLabel}>{t('orders.noteLabel')}</span>
+            <textarea
+              maxLength={500}
+              rows={2}
+              disabled={buyState === 'sent'}
+              placeholder={t('orders.notePlaceholder')}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              className={styles.noteTextarea}
+            />
+          </label>
+
+          {buyState === 'sent' && (
+            <div className={styles.feedbackSuccess} role="status">
+              {t('orders.requestSent')}
+            </div>
+          )}
+          {buyError && <p className={styles.feedbackError}>{buyError}</p>}
+
+          <span title={unverified ? t('listings.lockedVerification') : undefined}>
+            <button
+              type="submit"
+              className={styles.primaryBtn}
+              disabled={unverified || buyState === 'sending' || buyState === 'sent'}
+            >
+              {buyState === 'sending' ? t('orders.sending') : t('listings.buy')}
+            </button>
+          </span>
+
+          <InspectionAction title={listing.title} inspection={viewerInspection} onRequest={requestInspection} />
+
+          <div className={styles.trustFooter}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2, color: 'var(--neon)' }}>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>{t('aboutPage.step4Desc')}</span>
+          </div>
+        </form>
       )}
     </div>
   );

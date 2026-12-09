@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { searchImageUrl, uploadSearchImage } from '@/api/listings';
 import styles from './filter.module.css';
 
-export default function CameraSearch({ labels, image = '' }) {
+export default function CameraSearch({ labels, image = '', showText = false }) {
   const [imageId, setImageId] = useState(image || '');
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -44,6 +44,12 @@ export default function CameraSearch({ labels, image = '' }) {
     setStream(null);
   };
 
+  const triggerSubmit = () => {
+    setTimeout(() => {
+      wrapRef.current?.closest('form')?.requestSubmit();
+    }, 30);
+  };
+
   const openCamera = async () => {
     setMenuOpen(false);
     setOpen(true);
@@ -77,11 +83,15 @@ export default function CameraSearch({ labels, image = '' }) {
     canvas.width = Math.round(video.videoWidth * scale);
     canvas.height = Math.round(video.videoHeight * scale);
     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const file = new File([blob], 'search.jpg', { type: 'image/jpeg' });
-      setPhoto({ file, preview: URL.createObjectURL(blob) });
-    }, 'image/jpeg', 0.85);
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'search.jpg', { type: 'image/jpeg' });
+        setPhoto({ file, preview: URL.createObjectURL(blob) });
+      },
+      'image/jpeg',
+      0.85,
+    );
   };
 
   const retake = () => {
@@ -99,6 +109,7 @@ export default function CameraSearch({ labels, image = '' }) {
       if (!id) throw new Error('Upload failed');
       setImageId(id);
       closeCamera();
+      triggerSubmit();
     } catch (err) {
       setError(err?.message || labels.uploading);
     } finally {
@@ -115,7 +126,10 @@ export default function CameraSearch({ labels, image = '' }) {
     try {
       const res = await uploadSearchImage(file);
       const id = res?.data?.id;
-      if (id) setImageId(id);
+      if (id) {
+        setImageId(id);
+        triggerSubmit();
+      }
     } catch (err) {
       setError(err?.message || labels.uploading);
     } finally {
@@ -123,85 +137,58 @@ export default function CameraSearch({ labels, image = '' }) {
     }
   };
 
+  const clearImage = () => {
+    setImageId('');
+    triggerSubmit();
+  };
+
   return (
     <>
       <input type="hidden" name="image" value={imageId} />
       {imageId && (
         <span className={styles.imgChip}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={searchImageUrl(imageId)} alt="" />
-          <button
-            type="button"
-            className={styles.imgChipRemove}
-            onClick={() => setImageId('')}
-            aria-label={labels.removePhoto}
-          >
+          <button type="button" className={styles.imgChipRemove} onClick={clearImage} aria-label={labels.removePhoto}>
             ×
           </button>
         </span>
       )}
       <span className={styles.camWrap} ref={wrapRef}>
-      <button
-        type="button"
-        className={styles.camBtn}
-        onClick={() => setMenuOpen((v) => !v)}
-        aria-label={labels.camera}
-        title={labels.camera}
-        aria-expanded={menuOpen}
-      >
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
-          <circle cx="12" cy="13.5" r="3.2" />
-        </svg>
-      </button>
+        <button type="button" className={showText ? styles.uploadChipBtn : styles.camBtn} onClick={() => setMenuOpen((v) => !v)} aria-label={labels.camera} title={labels.camera} aria-expanded={menuOpen}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+            <circle cx="12" cy="13.5" r="3.2" />
+          </svg>
+          {showText && <span>{busy ? labels.uploading : labels.camera}</span>}
+        </button>
 
-      {menuOpen && (
-        <div className={styles.camMenu} role="menu">
-          <button
-            type="button"
-            role="menuitem"
-            className={styles.camMenuItem}
-            onClick={() => {
-              setMenuOpen(false);
-              fileRef.current?.click();
-            }}
-          >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <circle cx="9" cy="10" r="1.6" />
-              <path d="m4 18 5-5 3 3 4-4 4 4" />
-            </svg>
-            <span>{labels.fromGallery}</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            className={styles.camMenuItem}
-            onClick={openCamera}
-          >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
-              <circle cx="12" cy="13.5" r="3.2" />
-            </svg>
-            <span>{labels.takePhoto}</span>
-          </button>
-        </div>
-      )}
+        {menuOpen && (
+          <div className={styles.camMenu} role="menu">
+            <button type="button" role="menuitem" className={styles.camMenuItem} onClick={() => { setMenuOpen(false); fileRef.current?.click(); }}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <circle cx="9" cy="10" r="1.6" />
+                <path d="m4 18 5-5 3 3 4-4 4 4" />
+              </svg>
+              <span>{labels.fromGallery}</span>
+            </button>
+            <button type="button" role="menuitem" className={styles.camMenuItem} onClick={openCamera}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+                <circle cx="12" cy="13.5" r="3.2" />
+              </svg>
+              <span>{labels.takePhoto}</span>
+            </button>
+          </div>
+        )}
       </span>
 
-      <input
-        ref={fileRef}
-        type="file"
-        accept="image/*"
-        hidden
-        onChange={onFilePicked}
-      />
+      <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFilePicked} />
 
       {open && (
         <div className={styles.camOverlay} onClick={closeCamera} role="dialog" aria-modal="true">
           <div className={styles.camCard} onClick={(e) => e.stopPropagation()}>
             {photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={photo.preview} alt="" className={styles.camPreview} />
             ) : (
               <video ref={videoRef} autoPlay playsInline muted className={styles.camVideo} />
@@ -227,7 +214,11 @@ export default function CameraSearch({ labels, image = '' }) {
                 </>
               )}
             </div>
-            {error && <p className={styles.camError} role="alert">{error}</p>}
+            {error && (
+              <p className={styles.camError} role="alert">
+                {error}
+              </p>
+            )}
           </div>
         </div>
       )}
