@@ -117,7 +117,10 @@ export default function ListingCard({ listing, labels }) {
           </div>
 
           <FavoriteButton listing={listing} label={labels.favorite} removeLabel={labels.removeFavorite} />
-          <span className={styles.cardStatus}>{t('listings.status.published')}</span>
+          <span className={styles.cardStatus}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            {t('listings.status.published')}
+          </span>
         </div>
 
         <div className={styles.cardBody}>
@@ -165,7 +168,10 @@ export default function ListingCard({ listing, labels }) {
           <span className={styles.cardFootMeta}>{footMeta || condition}</span>
           {listing.href && (
             <Link href={listing.href} className={styles.ctaBtn} onClick={() => logAction('listings.viewDetails', { id: String(listing.id), title: listing.title })}>
-              {t('listings.cta.request')}
+              <span>{t('listings.cta.request')}</span>
+              <svg className={styles.ctaArrow} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </Link>
           )}
         </footer>

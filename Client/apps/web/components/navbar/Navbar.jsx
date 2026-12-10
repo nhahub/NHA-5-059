@@ -4,7 +4,6 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ensureAccessToken, getAccessToken } from '@/api/client';
 import { getSession } from '@/api/auth';
-import { getWalletSummary } from '@/api/payments';
 import { getSessionUser, submitLogout } from '@/lib/auth/client';
 import BikiaLogo from '@/components/brand/BikiaLogo';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
@@ -16,29 +15,20 @@ import { NotificationsBody, NotificationsMenu, PROFILE_ITEMS, ProfileMenu, Profi
 import { formatNotificationDate, getNotificationHref, isSupportNotification } from './notification-view';
 import { getUnreadNotificationTargets } from './notification-targets';
 import ThemeToggle from './ThemeToggle';
-import SupportChatWidget from '@/components/support/SupportChatWidget';
 import { useChatUnread } from '@/components/chat/useChatUnread';
 import styles from './Navbar.module.css';
 
 const AUTH_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email'];
 
-const PUBLIC_ITEMS = [
+const NAV_ITEMS = [
   { id: 'home', href: '/', labelKey: 'nav.home', fallback: 'Home', icon: 'home' },
   { id: 'listings', href: '/listings', labelKey: 'nav.listings', fallback: 'Marketplace', icon: 'listings' },
   { id: 'auctions', href: '/auctions', labelKey: 'nav.auctions', fallback: 'Auctions', icon: 'auctions' },
   { id: 'about', href: '/about', labelKey: 'nav.about', fallback: 'About', icon: 'about' },
 ];
 
-const MEMBER_ITEMS = [
-  { id: 'dashboard', href: '/dashboard?section=home', section: 'home', labelKey: 'nav.dashboard', fallback: 'Dashboard', icon: 'dashboard' },
-  { id: 'orders', href: '/dashboard?section=orders', section: 'orders', labelKey: 'ord.title', fallback: 'Orders', icon: 'package' },
-  { id: 'wallet', href: '/dashboard?section=wallet', section: 'wallet', labelKey: 'wallet.title', fallback: 'Wallet', icon: 'money' },
-];
-
 function resolveLabel(t, item, lang) {
   if (item.id === 'listings') return lang === 'ar' ? 'السوق' : 'Marketplace';
-  if (item.id === 'orders') return lang === 'ar' ? 'الطلبات' : 'Orders';
-  if (item.id === 'wallet') return lang === 'ar' ? 'المحفظة' : 'Wallet';
   const val = t(item.labelKey);
   return val && val !== item.labelKey ? val : item.fallback;
 }
@@ -60,27 +50,16 @@ function resolveNavbarRole(roles = []) {
 export default function Navbar({ authenticated: initialAuthenticated = false, userName = '', role = '' }) {
   const [clientAuthed, setClientAuthed] = useState(false);
   const [sessionUser, setSessionUser] = useState(null);
-  const [spxBalance, setSpxBalance] = useState(null);
   const notifications = useUserNotificationsState();
 
   useEffect(() => {
     let alive = true;
-    const loadBalance = () => {
-      getWalletSummary()
-        .then((res) => {
-          if (!alive) return;
-          const bal = res?.data?.availableBalance;
-          if (bal != null && Number.isFinite(Number(bal))) setSpxBalance(Number(bal));
-        })
-        .catch(() => {});
-    };
     const sync = async () => {
       const token = (await ensureAccessToken()) || getAccessToken();
       if (!alive) return;
       setClientAuthed(Boolean(token));
       if (!token) {
         setSessionUser(null);
-        setSpxBalance(null);
         return;
       }
       const jwtUser = getSessionUser();
@@ -93,27 +72,23 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
           if (!alive) return;
           const user = res?.data?.user ?? res?.data ?? null;
           if (!user) return;
-          const resolved = resolveNavbarRole(user.roles) || jwtRole;
           setSessionUser({
             name: user.name ?? '',
             companyName: user.company?.name ?? user.companyName ?? '',
-            role: resolved,
+            role: resolveNavbarRole(user.roles) || jwtRole,
             avatarUrl: user.avatarUrl ?? '',
           });
-          if (resolved !== 'SUPPORT') loadBalance();
         })
         .catch(() => {});
     };
     sync();
     window.addEventListener('bikia-auth-change', sync);
     window.addEventListener('bikia:profile-updated', sync);
-    window.addEventListener('bikia:data-refresh', loadBalance);
     window.addEventListener('storage', sync);
     return () => {
       alive = false;
       window.removeEventListener('bikia-auth-change', sync);
       window.removeEventListener('bikia:profile-updated', sync);
-      window.removeEventListener('bikia:data-refresh', loadBalance);
       window.removeEventListener('storage', sync);
     };
   }, []);
@@ -178,7 +153,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
         burgerRef.current?.focus();
       }
     };
-    const mq = window.matchMedia('(min-width: 1024px)');
+    const mq = window.matchMedia('(min-width: 900px)');
     const onMq = () => {
       if (mq.matches) setOpen(false);
     };
@@ -210,12 +185,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
     };
   }, [menu]);
 
-  const navItems = authenticated && !isSupportOnly
-    ? [PUBLIC_ITEMS[0], PUBLIC_ITEMS[1], PUBLIC_ITEMS[2], ...MEMBER_ITEMS, PUBLIC_ITEMS[3]]
-    : PUBLIC_ITEMS;
-
   const isActive = (item) => {
-    if (item.section) return pathname.startsWith('/dashboard') && activeSection === item.section;
     if (item.id === 'home') return pathname === '/';
     if (item.id === 'about') return pathname === '/about' || pathname.startsWith('/about/');
     return pathname === `/${item.id}` || pathname.startsWith(`/${item.id}/`);
@@ -224,10 +194,6 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
   const close = () => setOpen(false);
 
   if (AUTH_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))) return null;
-
-  const formattedSpx = spxBalance != null
-    ? `${spxBalance.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SPX`
-    : 'SPX';
 
   const notifAria = notifications.unreadCount
     ? `${t('nav.notifications')}: ${notifications.unreadCount} ${t('ntf.unread')}`
@@ -244,7 +210,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
 
             <nav className={styles.nav} aria-label={t('nav.main')}>
               <ul>
-                {navItems.map((it) => {
+                {NAV_ITEMS.map((it) => {
                   const active = isActive(it);
                   return (
                     <li key={it.id}>
@@ -260,13 +226,6 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
           </div>
 
           <div className={styles.actions}>
-            {authenticated && !isSupportOnly && (
-              <Link href="/dashboard?section=wallet" className={styles.walletPill} title={lang === 'ar' ? 'محفظة SPX' : 'SPX Wallet'}>
-                <Icon name="money" size={16} className={styles.walletIcon} />
-                <span className={styles.walletAmount}>{formattedSpx}</span>
-              </Link>
-            )}
-
             <span data-tour="nav-controls" className={styles.controlsCluster}>
               <LanguageSwitch />
               <ThemeToggle />
@@ -278,34 +237,22 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
               </div>
             )}
 
-            {isSupportOnly && authenticated && (
-              <div className={styles.wideOnly} data-tour="nav-account">
-                <Link href="/dashboard" className={styles.iconBtn} aria-label={t('dash.title') || 'Dashboard'}>
-                  <Icon name="headset" size={18} />
-                </Link>
-              </div>
+            {authenticated && !isSupportOnly && (
+              <Link href="/dashboard/chats" className={`${styles.iconBtn} ${styles.smUp}`} aria-label={t('chat.title')}>
+                <Icon name="chat" size={18} />
+                {chatUnread > 0 && <span className={styles.numBadge}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
+              </Link>
             )}
 
-            {!isSupportOnly && (
-              <>
-                {authenticated && (
-                  <Link href="/dashboard/chats" className={`${styles.iconBtn} ${styles.smUp}`} aria-label={t('chat.title')}>
-                    <Icon name="chat" size={18} />
-                    {chatUnread > 0 && <span className={styles.numBadge}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
-                  </Link>
-                )}
-                <SupportChatWidget className={styles.iconBtn} />
-                <div className={styles.wideOnly} data-tour="nav-account">
-                  {authenticated ? (
-                    <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} companyName={resolvedCompanyName} role={resolvedRole} avatarUrl={resolvedAvatar} />
-                  ) : (
-                    <Link href="/login" className={styles.loginBtn}>
-                      {t('nav.login') || 'Sign in'}
-                    </Link>
-                  )}
-                </div>
-              </>
-            )}
+            <div className={styles.wideOnly} data-tour="nav-account">
+              {authenticated ? (
+                <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} companyName={resolvedCompanyName} role={resolvedRole} avatarUrl={resolvedAvatar} />
+              ) : (
+                <Link href="/login" className={styles.loginBtn}>
+                  {t('nav.login') || 'Sign in'}
+                </Link>
+              )}
+            </div>
 
             <button ref={burgerRef} type="button" className={`${styles.iconBtn} ${styles.burger}`} aria-expanded={open} aria-controls="site-menu" aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')} onClick={() => setOpen((v) => !v)}>
               <span />
@@ -318,7 +265,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
         <div id="site-menu" className={styles.sheet} data-open={open || undefined}>
           <nav aria-label={t('nav.main')}>
             <ul>
-              {navItems.map((it) => {
+              {NAV_ITEMS.map((it) => {
                 const active = isActive(it);
                 return (
                   <li key={it.id}>

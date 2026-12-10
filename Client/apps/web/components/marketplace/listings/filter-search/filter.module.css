@@ -95,12 +95,22 @@
     --btn-hover-bg: var(--surface-low);
 }
 
-/* Left Filter Sidebar */
+/* Left Filter Sidebar: CLOSED by default on all screens; opens when #filters-toggle is checked */
 .sidebar {
     position: sticky;
     top: calc(var(--nav-h, 64px) + 16px);
     align-self: start;
     min-width: 0;
+}
+
+:global(body:has(#filters-toggle:not(:checked))) .sidebar {
+    display: none;
+}
+
+:global(body:has(#filters-toggle:checked)) .toggleBtn {
+    --btn-bg: var(--primary-container);
+    --btn-ink: var(--on-primary-container);
+    --btn-line: var(--primary);
 }
 
 .filterCollapse {
@@ -281,13 +291,17 @@
     position: relative;
 }
 
-.selectWrap select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: none;
+.selectField {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
     padding-inline-end: 34px;
     cursor: pointer;
+}
+
+.selectField::-ms-expand {
+    display: none;
 }
 
 .selectWrap option {
@@ -684,21 +698,9 @@
     font-size: 12px;
 }
 
-/* Desktop vs Mobile Sidebar Toggle */
-@media (min-width: 1024px) {
-    .toggleBtn,
-    .closeFilters {
-        display: none;
-    }
-}
-
 @media (max-width: 1023px) {
     .sidebar {
         position: static;
-    }
-
-    :global(body:has(#filters-toggle:not(:checked))) .sidebar {
-        display: none;
     }
 }
 

@@ -8,9 +8,9 @@
 
 .btn {
   position: fixed;
-  inset-block-start: calc(var(--nav-h, 64px) + 12px);
-  inset-inline-end: 16px;
-  z-index: 90;
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  inset-inline-end: 96px;
+  z-index: 350;
   display: grid;
   place-items: center;
   inline-size: 36px;

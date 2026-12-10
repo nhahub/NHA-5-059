@@ -134,6 +134,7 @@ export function MaterialsSection() {
               <Link href={hrefFor(m.name)} className={styles.matCard}>
                 <img className={styles.matImg} src={m.image} width="800" height="600" alt="" loading="lazy" decoding="async" />
                 <span className={styles.matShade} aria-hidden="true" />
+                <span className={styles.matIndex} aria-hidden="true">0{i + 1}</span>
                 <span className={styles.matBody}>
                   <span className={styles.matTitle}>{t(`h.mat.${m.id}.title`)}</span>
                   <span className={styles.matText}>{t(`h.mat.${m.id}.text`)}</span>

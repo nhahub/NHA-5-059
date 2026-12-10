@@ -7,7 +7,6 @@ import {
   DEFAULT_SORT,
   PRICE_MAX,
   PRICE_MIN,
-  SORTS,
   isFiltered,
   normalizeListing,
   parseFilters,
@@ -30,12 +29,19 @@ import styles from './listings.module.css';
 
 const PAGE_SIZE = 12;
 
+function canonicalCatKey(name = '') {
+  const n = String(name ?? '').trim().toLowerCase();
+  if (n === 'plastics') return 'plastic';
+  if (n === 'metals') return 'metal';
+  return n;
+}
+
 function dedupeCategories(list = []) {
   const seen = new Set();
   const out = [];
   for (const cat of list) {
     if (!cat || cat.parentCategoryId) continue;
-    const key = String(cat.name ?? cat.id ?? '').trim().toLowerCase();
+    const key = canonicalCatKey(cat.name ?? cat.id ?? '');
     if (!key || seen.has(key)) continue;
     seen.add(key);
     out.push(cat);
@@ -183,9 +189,8 @@ export default function ListingsExplorer(props) {
       const categories = [...(Array.isArray(data.categories) ? data.categories : [])];
       for (const id of CATEGORIES) {
         const nm = listingCategoryName(id);
-        const exists = categories.some(
-          (c) => c.id === id || String(c.name ?? '').trim().toLowerCase() === nm.toLowerCase(),
-        );
+        const key = canonicalCatKey(nm);
+        const exists = categories.some((c) => c.id === id || canonicalCatKey(c.name) === key);
         if (!exists) categories.push({ id, name: nm });
       }
       const seenCond = new Set();
@@ -208,7 +213,8 @@ export default function ListingsExplorer(props) {
     if (mounted.current) return;
     mounted.current = true;
     (async () => {
-      const [items, optsData] = await Promise.all([loadResults(f), fetchOptions()]);
+      const load = loadResults(f, { silent: initialResults.length > 0 });
+      const [items, optsData] = await Promise.all([load, fetchOptions()]);
       if (ceiling > 0) return;
       const displayedMax = (items ?? []).reduce((max, item) => {
         const val = Number(item.priceValue ?? String(item.price ?? '0').replace(/,/g, ''));
@@ -217,7 +223,7 @@ export default function ListingsExplorer(props) {
       const next = Math.max(Number(optsData?.priceMax) || 0, displayedMax);
       setCeilingState(next > 0 ? next : PRICE_MAX);
     })();
-  }, [ceiling, fetchOptions, loadResults, f]);
+  }, [ceiling, fetchOptions, initialResults.length, loadResults, f]);
 
   useEffect(() => {
     const onRefresh = () => loadResults(f);
@@ -313,10 +319,6 @@ export default function ListingsExplorer(props) {
     activeFilters.push({ label: t(`listings.sort.${f.sort}`), onClear: clearPatch({ sort: DEFAULT_SORT }) });
   }
 
-  const applyCategory = (category) => {
-    applyFilters({ ...f, category }, { remountPanel: true, logName: 'listings.category' });
-  };
-
   const resetAll = () => {
     setVerifiedOnly(false);
     applyFilters(parseFilters({}, bound), { push: false, remountPanel: true });
@@ -324,9 +326,6 @@ export default function ListingsExplorer(props) {
 
   const totalCount = visibleAll.length;
   const shownCount = pageItems.length;
-  const allLabel = f.category === '' && totalCount > 0
-    ? `${t('listings.allMats')} (${num(totalCount)})`
-    : t('listings.allMats');
 
   return (
     <div className={styles.workspace}>
@@ -345,37 +344,12 @@ export default function ListingsExplorer(props) {
         </div>
 
         <div className={styles.searchCard}>
-          <div className={styles.searchBar}>
-            <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
-            <div className={styles.sortWrap}>
-              <select className={styles.sortSelect} value={f.sort} aria-label={t('listings.filter.sort')} onChange={(event) => applyFilters({ ...f, sort: event.target.value }, { logName: 'listings.sort' })}>
-                {SORTS.map((sort) => (
-                  <option key={sort} value={sort}>
-                    {t(`listings.sort.${sort}`)}
-                  </option>
-                ))}
-              </select>
-              <svg className={styles.sortCaret} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </div>
-          </div>
-
-          <div className={styles.pills} role="tablist" aria-label={t('listings.category')}>
-            <button type="button" role="tab" aria-selected={f.category === ''} className={`${styles.pill} ${f.category === '' ? styles.pillActive : ''}`} onClick={() => applyCategory('')}>
-              {allLabel}
-            </button>
-            {topCategories.map((category) => (
-              <button key={category.id} type="button" role="tab" aria-selected={f.category === category.id} className={`${styles.pill} ${f.category === category.id ? styles.pillActive : ''}`} onClick={() => applyCategory(f.category === category.id ? '' : category.id)}>
-                {category.name}
-              </button>
-            ))}
-          </div>
+          <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
         </div>
       </section>
 
       <div className={styles.mainGrid}>
-        <FilterPanel key={panelEpoch} f={f} options={opts ?? { categories: [], conditions: [], priceMax: 0 }} ceiling={ceilingState} verifiedOnly={verifiedOnly} onVerifiedOnlyChange={setVerifiedOnly} onApply={onFormSubmit('listings.filters')} onQuickPatch={(patch) => applyFilters({ ...f, ...patch }, { remountPanel: false, logName: 'listings.filters' })} onReset={resetAll} />
+        <FilterPanel key={panelEpoch} f={f} categories={topCategories} options={opts ?? { categories: [], conditions: [], priceMax: 0 }} ceiling={ceilingState} verifiedOnly={verifiedOnly} onVerifiedOnlyChange={setVerifiedOnly} onApply={onFormSubmit('listings.filters')} onQuickPatch={(patch) => applyFilters({ ...f, ...patch }, { remountPanel: false, logName: 'listings.filters' })} onReset={resetAll} />
 
         <section className={styles.results} aria-busy={loading} aria-label={t('listings.title')}>
           <div className={styles.statusBar}>

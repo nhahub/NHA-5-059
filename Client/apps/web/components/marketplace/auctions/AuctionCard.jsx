@@ -85,11 +85,15 @@ export default function AuctionCard({ auction, state, endsOn }) {
 
         <div className={styles.topBadges}>
           <span className={`${styles.auctionPill} ${styles[state] || ''}`}>
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10" />
-              <path d="m9 7 8 8" />
-              <path d="m21 11-8-8" />
-            </svg>
+            {state === 'live' || state === 'ending' ? (
+              <span className={styles.livePulse} aria-hidden="true" />
+            ) : (
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10" />
+                <path d="m9 7 8 8" />
+                <path d="m21 11-8-8" />
+              </svg>
+            )}
             <span>{t(`auc.state.${state}`)}</span>
           </span>
           <span className={styles.fixedPill}>FIXED</span>
@@ -145,10 +149,13 @@ export default function AuctionCard({ auction, state, endsOn }) {
 
       <footer className={styles.cardFooter}>
         <span className={styles.footMeta}>
-          {auction.category ? `${auction.category} · ` : ''}{bidsText} · {t('auc.minBid')} {money(nextBid(auction))}
+          {bidsText} · {isAr ? 'الحد' : 'Min'} {money(nextBid(auction))} SPX
         </span>
         <Link href={href} className={styles.ctaBtn}>
-          {ctaLabel}
+          <span>{ctaLabel}</span>
+          <svg className={styles.ctaArrow} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </Link>
       </footer>
     </article>

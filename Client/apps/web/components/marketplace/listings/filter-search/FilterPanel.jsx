@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { CONDITIONS, LISTING_TYPES } from '@bikia/catalog/listings';
+import { CONDITIONS, LISTING_TYPES, SORTS } from '@bikia/catalog/listings';
 import { governoratesFor } from '@bikia/i18n/dictionaries';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import PriceRange from './PriceRange';
@@ -26,7 +26,17 @@ function conditionLabel(t, condition) {
 }
 
 export default function FilterPanel(props) {
-  const { f, options, ceiling, onApply, onQuickPatch, onReset, verifiedOnly = false, onVerifiedOnlyChange } = props;
+  const {
+    f,
+    categories = [],
+    options,
+    ceiling,
+    onApply,
+    onQuickPatch,
+    onReset,
+    verifiedOnly = false,
+    onVerifiedOnlyChange,
+  } = props;
   const { t, lang } = usePreferences();
   const isAr = lang === 'ar';
   const govNames = governoratesFor(lang);
@@ -68,10 +78,39 @@ export default function FilterPanel(props) {
           <form className={styles.filters} onSubmit={onApply}>
             {f.q && <input type="hidden" name="q" value={f.q} />}
             {f.image && <input type="hidden" name="image" value={f.image} />}
-            {f.category && <input type="hidden" name="category" value={f.category} />}
-            {f.sort && <input type="hidden" name="sort" value={f.sort} />}
 
             <div className={styles.fGroup}>
+              <label className={styles.fLabel} htmlFor="f-sort">
+                {t('listings.filter.sort')}
+              </label>
+              <div className={styles.selectWrap}>
+                <select id="f-sort" name="sort" className={styles.field} defaultValue={f.sort} onChange={(e) => onQuickPatch?.({ sort: e.target.value })}>
+                  {SORTS.map((sort) => (
+                    <option key={sort} value={sort}>
+                      {t(`listings.sort.${sort}`)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={`${styles.fGroup} ${styles.fSection}`}>
+              <label className={styles.fLabel} htmlFor="f-cat">
+                {t('listings.category')}
+              </label>
+              <div className={styles.selectWrap}>
+                <select id="f-cat" name="category" className={styles.field} defaultValue={f.category} onChange={(e) => onQuickPatch?.({ category: e.target.value })}>
+                  <option value="">{t('listings.allMats')}</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={`${styles.fGroup} ${styles.fSection}`}>
               <h3 className={styles.fLabel}>{isAr ? 'طريقة البيع' : 'Sales Method'}</h3>
               <div className={styles.salesSwitch}>
                 <span className={styles.salesItemActive}>{isAr ? 'بيع مباشر (سعر ثابت)' : 'Fixed Price Listings'}</span>
@@ -124,9 +163,6 @@ export default function FilterPanel(props) {
                     </option>
                   ))}
                 </select>
-                <svg className={styles.caret} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
               </div>
             </div>
 
