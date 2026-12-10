@@ -1,8 +1,8 @@
 ﻿.page {
   width: 100%;
-  max-width: 1160px;
+  max-width: var(--shell-max, 1360px);
   margin: 0 auto;
-  padding: 104px 20px 64px;
+  padding: calc(var(--nav-h, 64px) + 28px) var(--page-margin, 24px) 56px;
   display: grid;
   gap: 56px;
 }
@@ -139,7 +139,7 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.34s ease;
+  transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 0.34s ease;
   pointer-events: none;
   z-index: 2;
 }
@@ -565,7 +565,7 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.34s ease;
+  transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 0.34s ease;
   pointer-events: none;
   z-index: 2;
 }
@@ -848,7 +848,7 @@
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .ctaPrimary:hover {

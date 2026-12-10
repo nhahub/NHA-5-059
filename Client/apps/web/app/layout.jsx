@@ -11,7 +11,6 @@ import BootSplash from '@/components/loading/BootSplash';
 import SiteTour from '@/components/onboarding/SiteTour';
 import BikiaChatBot from '@/components/chatbot/BikiaChatBot';
 import SupportChatWidget from '@/components/support/SupportChatWidget';
-import RefreshButton from '@/components/shared/RefreshButton';
 import FlairHover from '@/components/shared/FlairHover';
 import HomeFooter from '@/components/home/HomeFooter';
 import SiteFooter from '@/components/shared/SiteFooter';
@@ -64,9 +63,6 @@ export default async function RootLayout({ children }) {
                 <SiteTour />
                 <SupportChatWidget className="support-fab" />
                 <BikiaChatBot />
-                <Suspense fallback={null}>
-                  <RefreshButton />
-                </Suspense>
                 <FlairHover />
               </VerificationGateProvider>
             </LoginGateProvider>

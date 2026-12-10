@@ -1165,7 +1165,7 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: opacity .18s ease, transform .15s ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity .18s ease, transform .15s ease;
 }
 
 .db-btnPrimary:hover {

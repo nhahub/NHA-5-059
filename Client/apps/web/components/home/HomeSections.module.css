@@ -175,7 +175,7 @@
     height: 2px;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 200ms ease;
 }
 
 :global([data-theme="light"]) .statCard {
@@ -434,7 +434,7 @@
     z-index: 4;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     opacity: 0;
-    transition: opacity 220ms ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 220ms ease;
 }
 
 :global([data-theme="light"]) .listCard {
@@ -1124,6 +1124,201 @@
     .footBar {
         flex-direction: column;
     }
+}
+
+/* Live activity stats section — reference palette: light blue-gray + navy + golden orange + mint */
+.section[aria-labelledby="stats-title"] {
+    background: #F3F7FA;
+}
+
+.section[aria-labelledby="stats-title"] .head {
+    margin-bottom: 48px;
+}
+
+.section[aria-labelledby="stats-title"] .eyebrow {
+    color: #285579;
+}
+
+.section[aria-labelledby="stats-title"] .title {
+    color: #10243A;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+    .section[aria-labelledby="stats-title"] .statGrid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1023px) {
+    .section[aria-labelledby="stats-title"] .statGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .section[aria-labelledby="stats-title"] .statGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.section[aria-labelledby="stats-title"] .statCard {
+    min-height: 250px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border-color: #E5E9EE;
+    box-shadow: 0 1px 2px rgba(16, 36, 58, 0.04), 0 14px 30px -20px rgba(16, 36, 58, 0.18);
+}
+
+.section[aria-labelledby="stats-title"] .statCard::before,
+.section[aria-labelledby="stats-title"] .statCard::after {
+    display: none;
+}
+
+.section[aria-labelledby="stats-title"] .statCard:hover {
+    transform: none;
+    border-color: #E5E9EE;
+    box-shadow: 0 1px 2px rgba(16, 36, 58, 0.04), 0 14px 30px -20px rgba(16, 36, 58, 0.18);
+}
+
+.section[aria-labelledby="stats-title"] .statIcon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: #DCE5ED;
+    color: #285579;
+}
+
+.section[aria-labelledby="stats-title"] .statCard strong {
+    color: #10243A;
+    font-size: 30px;
+}
+
+.section[aria-labelledby="stats-title"] .statCard strong span {
+    color: #718096;
+}
+
+.section[aria-labelledby="stats-title"] .statLabel {
+    color: #718096;
+    font-size: 13px;
+}
+
+.section[aria-labelledby="stats-title"] .miniChart {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.section[aria-labelledby="stats-title"] .miniBars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 48px;
+    border-bottom: 1px solid #C8D5DE;
+}
+
+.section[aria-labelledby="stats-title"] .miniSeg {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 32%;
+    border-radius: 3px 3px 0 0;
+    background: #C8D5DE;
+}
+
+.section[aria-labelledby="stats-title"] .miniPeak {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 88%;
+    border-radius: 3px 3px 0 0;
+    background: #E2AE4B;
+}
+
+.section[aria-labelledby="stats-title"] .miniMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section[aria-labelledby="stats-title"] .miniNew {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #DCEFE4;
+    color: #36865A;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+}
+
+.section[aria-labelledby="stats-title"] .miniPeriod {
+    color: #718096;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+/* Dark mode — same navy / blue-gray / orange / mint identity */
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] {
+    background: #0C1424;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .eyebrow {
+    color: #7FA8CC;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .title {
+    color: #EDF3F9;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statCard {
+    background: #121B2E;
+    border-color: rgba(200, 213, 222, 0.14);
+    box-shadow: 0 1px 2px rgba(3, 8, 18, 0.4), 0 14px 30px -18px rgba(3, 8, 18, 0.7);
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statCard:hover {
+    border-color: rgba(200, 213, 222, 0.14);
+    box-shadow: 0 1px 2px rgba(3, 8, 18, 0.4), 0 14px 30px -18px rgba(3, 8, 18, 0.7);
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statIcon {
+    background: rgba(220, 229, 237, 0.12);
+    color: #9CC3E6;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statCard strong {
+    color: #F2F6FA;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statCard strong span {
+    color: #8FA3B8;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statLabel {
+    color: #8FA3B8;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .miniBars {
+    border-bottom-color: rgba(200, 213, 222, 0.4);
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .miniSeg {
+    background: #33445C;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .miniPeak {
+    background: #E2AE4B;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .miniNew {
+    background: rgba(54, 134, 90, 0.22);
+    color: #7FD0A4;
+}
+
+:global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .miniPeriod {
+    color: #8FA3B8;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 ﻿.ux-root {
-  --ok: #7fd36a;
+  --ok: #E2AE4B;
   --warn: #f5c451;
   --bad: #ff7f7f;
   --info: #6cb4e8;
@@ -8,7 +8,7 @@
   color: var(--ink);
 }
 [data-theme="light"] .ux-root {
-  --ok: #2f7d1d;
+  --ok: #B45309;
   --warn: #a9740d;
   --bad: #c2371f;
   --info: #1f6ea8;

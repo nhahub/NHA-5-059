@@ -468,7 +468,7 @@ function DashIcon({ name, size = 20, className, strokeWidth = 1.8 }) {
 function DashboardShell({ children, activeSection, onNavigate, role, profile }) {
   const { t } = usePreferences();
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
 

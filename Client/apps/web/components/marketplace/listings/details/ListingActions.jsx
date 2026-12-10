@@ -248,7 +248,7 @@ export default function ListingActions({ listing, viewerInspection }) {
                 {t('listings.buy.qty')} ({listing.unit})
               </label>
               <span className={styles.moqText}>
-                MOQ: {minimumOrder} {listing.unit}
+                {t('listings.new.f.minQty')}: {minimumOrder} {listing.unit}
               </span>
             </div>
             <div className={styles.qtyControls}>

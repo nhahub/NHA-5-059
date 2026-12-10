@@ -162,10 +162,11 @@
   display: grid;
   grid-template-columns: minmax(210px, 270px) minmax(0, 780px);
   align-items: start;
+  justify-content: center;
   gap: 90px;
-  max-width: 1240px;
+  max-width: var(--shell-max, 1360px);
   margin: 0 auto;
-  padding: 86px 64px 128px;
+  padding: calc(var(--nav-h, 64px) + 22px) var(--page-margin, 24px) 96px;
 }
 
 .sidebar {

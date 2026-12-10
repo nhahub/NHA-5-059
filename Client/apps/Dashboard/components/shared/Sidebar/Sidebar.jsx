@@ -92,7 +92,7 @@ export default function Sidebar({
   t,
   language = "en",
 }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const groups = visibleDashboardGroups(role);

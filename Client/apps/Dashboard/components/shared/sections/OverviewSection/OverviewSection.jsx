@@ -129,11 +129,11 @@ function OverviewPerformanceChart({ stats, t, language }) {
 
   const seriesList = useMemo(() => {
     if (metric === 'orders') {
-      return [{ key: 'orders', label: t('bd.orders'), color: '#b06a3c' }];
+      return [{ key: 'orders', label: t('bd.orders'), color: '#C68416' }];
     }
     return [
-      { key: 'sales', label: t('bd.sales'), color: '#d9a84e' },
-      { key: 'purchases', label: t('bd.purchases'), color: '#b06a3c' },
+      { key: 'sales', label: t('bd.sales'), color: '#E2AE4B' },
+      { key: 'purchases', label: t('bd.purchases'), color: '#C68416' },
     ];
   }, [metric, t]);
 
@@ -181,24 +181,26 @@ function OverviewPerformanceChart({ stats, t, language }) {
           <p>{t('bd.chart.sub')}</p>
         </div>
         {available && (
-          <div className="bikia-ov-controls">
-            <div className="bikia-ov-seg" role="group" aria-label={t('bd.chart.metric')}>
-              {[
-                ['overview', t('bd.chart.overview')],
-                ['orders', t('bd.orders')],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className="bikia-ov-segBtn"
-                  aria-pressed={metric === key}
-                  onClick={() => setMetric(key)}
-                >
-                  {label}
-                </button>
-              ))}
+          <>
+            <div className="bikia-ov-controls">
+              <div className="bikia-ov-seg" role="group" aria-label={t('bd.chart.metric')}>
+                {[
+                  ['overview', t('bd.chart.overview')],
+                  ['orders', t('bd.orders')],
+                ].map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className="bikia-ov-segBtn"
+                    aria-pressed={metric === key}
+                    onClick={() => setMetric(key)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="bikia-ov-seg" role="group" aria-label={t('bd.chart.range')}>
+            <div className="bikia-ov-seg bikia-ov-segRange" role="group" aria-label={t('bd.chart.range')}>
               {['monthly', 'weekly'].map((key) => (
                 <button
                   key={key}
@@ -211,7 +213,7 @@ function OverviewPerformanceChart({ stats, t, language }) {
                 </button>
               ))}
             </div>
-          </div>
+          </>
         )}
       </div>
 
@@ -281,9 +283,9 @@ const DONUT_SIZE = 190;
 const DONUT_CENTER = DONUT_SIZE / 2;
 
 const DONUT_SEGMENTS = [
-  { key: 'pending', statuses: ['pending'], color: '#d9a84e', labelKey: 'bd.status.pending' },
-  { key: 'processing', statuses: ['accepted'], color: '#6ba7e8', labelKey: 'bd.status.processing' },
-  { key: 'completed', statuses: ['paid'], color: '#4cae7f', labelKey: 'bd.status.completed' },
+  { key: 'pending', statuses: ['pending'], color: '#E2AE4B', labelKey: 'bd.status.pending' },
+  { key: 'processing', statuses: ['accepted'], color: '#6EB2DE', labelKey: 'bd.status.processing' },
+  { key: 'completed', statuses: ['paid'], color: '#E2AE4B', labelKey: 'bd.status.completed' },
   { key: 'rejected', statuses: ['rejected'], color: '#e0655f', labelKey: 'bd.status.rejected' },
   { key: 'cancelled', statuses: ['cancelled', 'expired'], color: '#9aa5b8', labelKey: 'bd.status.cancelled' },
 ];

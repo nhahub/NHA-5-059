@@ -38,14 +38,14 @@
     inset: 0;
     z-index: -2;
     background:
-        linear-gradient(95deg, rgba(0, 20, 41, 0.95) 0%, rgba(0, 29, 57, 0.86) 52%, rgba(8, 20, 33, 0.62) 100%),
-        linear-gradient(180deg, rgba(0, 20, 41, 0.68) 0%, rgba(0, 29, 57, 0.35) 45%, rgba(8, 20, 33, 0.94) 100%);
+        linear-gradient(95deg, rgba(0, 20, 41, 0.5) 0%, rgba(0, 29, 57, 0.42) 52%, rgba(8, 20, 33, 0.26) 100%),
+        linear-gradient(180deg, rgba(0, 20, 41, 0.34) 0%, rgba(0, 29, 57, 0.14) 45%, rgba(8, 20, 33, 0.62) 100%);
 }
 
 :global([dir="rtl"]) .shade {
     background:
-        linear-gradient(265deg, rgba(0, 20, 41, 0.95) 0%, rgba(0, 29, 57, 0.86) 52%, rgba(8, 20, 33, 0.62) 100%),
-        linear-gradient(180deg, rgba(0, 20, 41, 0.68) 0%, rgba(0, 29, 57, 0.35) 45%, rgba(8, 20, 33, 0.94) 100%);
+        linear-gradient(265deg, rgba(0, 20, 41, 0.5) 0%, rgba(0, 29, 57, 0.42) 52%, rgba(8, 20, 33, 0.26) 100%),
+        linear-gradient(180deg, rgba(0, 20, 41, 0.34) 0%, rgba(0, 29, 57, 0.14) 45%, rgba(8, 20, 33, 0.62) 100%);
 }
 
 .gridOverlay {
@@ -106,8 +106,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #68DBA9;
-    box-shadow: 0 0 8px rgba(104, 219, 169, 0.85);
+    background: #E2AE4B;
+    box-shadow: 0 0 8px rgba(226, 174, 75, 0.85);
 }
 
 .title {

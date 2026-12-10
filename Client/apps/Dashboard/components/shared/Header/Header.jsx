@@ -45,10 +45,10 @@ export default function Header({ title, subtitle }) {
 
 export function DashboardSection({ title, subtitle, children }) {
   return (
-    <>
+    <div className="dashboard-section">
       <Header title={title} subtitle={subtitle} />
       {children}
-    </>
+    </div>
   );
 }
 

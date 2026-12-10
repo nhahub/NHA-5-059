@@ -135,7 +135,10 @@ export default function AuctionCard({ auction, state, endsOn }) {
 
       <footer className={styles.cardFooter}>
         <span className={styles.footMeta}>
-          {bidsText} · {isAr ? 'الحد' : 'Min'} {money(nextBid(auction))} SPX
+          <span className={styles.footLine}>{bidsText}</span>
+          <span className={styles.footLine}>
+            {isAr ? 'الحد' : 'Min'} {money(nextBid(auction))} SPX
+          </span>
         </span>
         <Link href={href} className={styles.ctaBtn}>
           <span>{ctaLabel}</span>

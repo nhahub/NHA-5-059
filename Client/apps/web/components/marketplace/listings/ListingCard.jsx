@@ -73,10 +73,9 @@ export default function ListingCard({ listing, labels }) {
   const typeKey = String(listing.type ?? '').toLowerCase() === 'dynamic' ? 'dynamic' : 'fixed';
   const isDynamic = typeKey === 'dynamic';
   const condition = conditionLabel(t, listing.condition);
-  const moq = isDynamic && listing.minimumOrderQuantity != null
-    ? `${t('listings.card.moq')} ${listing.minimumOrderQuantity} ${listing.unit ?? ''}`.trim()
+  const minOrder = isDynamic && listing.minimumOrderQuantity != null
+    ? `${t('listings.card.minOrder')} ${listing.minimumOrderQuantity} ${listing.unit ?? ''}`.trim()
     : '';
-  const footMeta = [condition, moq].filter(Boolean).join(' · ');
   const qty = listing.quantity ?? listing.availableQuantity ?? 0;
   const fixedSaleLabel = isAr ? 'سعر ثابت' : 'Fixed Price';
   const typeBadge = isDynamic ? 'DYNAMIC' : 'FIXED';
@@ -150,7 +149,10 @@ export default function ListingCard({ listing, labels }) {
         </div>
 
         <footer className={styles.cardFooter}>
-          <span className={styles.cardFootMeta}>{footMeta || condition}</span>
+          <span className={styles.cardFootMeta}>
+            {condition}
+            {minOrder && <span className={styles.cardFootSub}>{minOrder}</span>}
+          </span>
           {listing.href && (
             <FlairButton href={listing.href} className={styles.ctaBtn} onClick={() => logAction('listings.viewDetails', { id: String(listing.id), title: listing.title })}>
               {t('listings.viewDetails')}

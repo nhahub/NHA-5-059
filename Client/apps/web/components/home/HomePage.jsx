@@ -1,9 +1,13 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
+import { normalizeListing } from '@bikia/catalog/listings';
 import { getLang, getT } from '@/lib/i18n/server';
+import { callBackend } from '@/lib/backend/client';
+import { getHomeStats } from '@/lib/home/stats';
 import {
   AuctionsSection,
   FeaturedSection,
+  StatsSection,
 } from './HomeLiveSections';
 import {
   BuyerSellerSection,
@@ -14,7 +18,15 @@ import {
 import styles from './HomePage.module.css';
 
 export default async function HomePage() {
-  const [t, lang] = await Promise.all([getT(), getLang()]);
+  const [t, lang, homeStats, listingsRes] = await Promise.all([
+    getT(),
+    getLang(),
+    getHomeStats(),
+    callBackend('/listings', { timeout: 5000 }),
+  ]);
+  const featuredListings = (Array.isArray(listingsRes?.data?.data) ? listingsRes.data.data : [])
+    .map(normalizeListing)
+    .slice(0, 6);
   const isAr = lang === 'ar';
 
   return (
@@ -64,13 +76,14 @@ export default async function HomePage() {
             </div>
             <div className={styles.trustItem}>
               <span className={styles.trustLabel}>{isAr ? 'نماذج تداول مرنة' : 'Flexible Lot Models'}</span>
-              <strong className={styles.trustValue}>{isAr ? 'بيع مباشر · تجزئة MOQ · مزادات' : 'Fixed · Dynamic MOQ · Live Auctions'}</strong>
+              <strong className={styles.trustValue}>{isAr ? 'بيع مباشر · تسعير مرن · مزادات' : 'Fixed · Dynamic Pricing · Live Auctions'}</strong>
             </div>
           </div>
         </div>
       </section>
 
-      <Suspense fallback={null}><FeaturedSection /></Suspense>
+      <Suspense fallback={null}><StatsSection initialStats={homeStats} /></Suspense>
+      <Suspense fallback={null}><FeaturedSection initialListings={featuredListings} /></Suspense>
       <Suspense fallback={null}><HowSection /></Suspense>
       <Suspense fallback={null}><BuyerSellerSection /></Suspense>
       <Suspense fallback={null}><WhySection /></Suspense>

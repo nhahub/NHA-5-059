@@ -51,7 +51,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
   useEffect(() => {
     let alive = true;
     const sync = async () => {
-      const token = (await ensureAccessToken()) || getAccessToken();
+      const token = (await ensureAccessToken().catch(() => null)) || getAccessToken();
       if (!alive) return;
       setClientAuthed(Boolean(token));
       if (!token) {
@@ -124,13 +124,12 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(null);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const burgerRef = useRef(null);
   const chatUnread = useChatUnread(authenticated);
 
   const clearOnTop = CLEAR_ON_TOP_ROUTES.includes(pathname);
 
-  const surface = clearOnTop ? (scrolled ? 'glass' : 'clear') : 'solid';
+  const surface = clearOnTop ? 'clear' : 'solid';
 
   const { pages: unreadPages } = getUnreadNotificationTargets(notifications.items);
   const notificationsMenuProps = {
@@ -156,7 +155,6 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
 
   useEffect(() => {
     if (!clearOnTop) {
-      setScrolled(false);
       document.querySelector('header')?.style.removeProperty('--bar-fade');
       return undefined;
     }
@@ -165,9 +163,9 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
       raf = 0;
       const hero = document.querySelector('section[class*="hero"]');
       const threshold = hero ? hero.offsetHeight : Math.min(window.innerHeight, 900);
-      setScrolled(window.scrollY >= threshold);
       const from = threshold * 0.55;
-      const fade = Math.min(1, Math.max(0, (window.scrollY - from) / (threshold * 0.45 || 1))).toFixed(3);
+      const t = Math.min(1, Math.max(0, (window.scrollY - from) / (threshold * 0.45 || 1)));
+      const fade = (t * t).toFixed(3);
       const bar = document.querySelector('header');
       if (bar && bar.style.getPropertyValue('--bar-fade') !== fade) bar.style.setProperty('--bar-fade', fade);
     };
@@ -307,6 +305,17 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
                 </div>
               </>
             )}
+            <button
+              ref={burgerRef}
+              type="button"
+              className={styles.burger}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={t('nav.menu') || 'Menu'}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span /><span /><span />
+            </button>
           </div>
         </div>
 

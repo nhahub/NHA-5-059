@@ -201,7 +201,7 @@ export default function SupportOverview({ t, language = 'en', onOpenTicket, onNa
   const barItems = [
     { key: 'open', label: s('ov.kpi.open'), value: openCount, color: 'var(--accent2)' },
     { key: 'progress', label: s('ov.kpi.progress'), value: progressCount, color: 'var(--neon)' },
-    { key: 'resolved', label: s('ov.kpi.resolved'), value: resolvedCount, color: 'var(--success, #22A06B)' },
+    { key: 'resolved', label: s('ov.kpi.resolved'), value: resolvedCount, color: 'var(--accent2)' },
     { key: 'disputes', label: s('ov.kpi.disputes'), value: disputesCount, color: 'var(--err, #e05a5a)' },
     { key: 'previews', label: s('ov.kpi.previews'), value: previewsCount, color: 'var(--muted-teal, #4E8EA2)' },
   ];

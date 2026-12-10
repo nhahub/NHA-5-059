@@ -40,13 +40,13 @@
 
 .panel {
     position: fixed;
-    right: 16px;
-    bottom: 84px;
+    inset-inline-end: calc(16px + 52px);
+    bottom: 16px;
     z-index: 80;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    inline-size: min(380px, calc(100vw - 32px));
-    block-size: min(560px, calc(100vh - 120px));
+    inline-size: min(380px, calc(100vw - 84px));
+    block-size: min(540px, calc(100dvh - var(--nav-h, 64px) - 32px));
     border: 1px solid #292F36;
     border-radius: 20px;
     background: #0F1215;
@@ -332,8 +332,8 @@
 @media (max-width: 560px) {
     .panel {
         inset-inline: 10px;
-        inset-block-end: 10px;
+        inset-block-end: calc(var(--nav-h, 64px) + 10px);
         inline-size: auto;
-        block-size: min(70vh, 560px);
+        block-size: min(62dvh, calc(100dvh - var(--nav-h, 64px) - 24px));
     }
 }

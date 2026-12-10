@@ -60,10 +60,6 @@
     margin-bottom: 28px;
 }
 
-.auth-logoWrap .brand-mark {
-    filter: var(--logo-filter);
-}
-
 .auth-headline {
     margin: 0;
     font-size: clamp(32px, 3.6vw, 48px);
@@ -207,10 +203,6 @@
 
 .hero-brand {
     margin-bottom: 30px
-}
-
-.hero-brand .brand-mark {
-    filter: var(--logo-filter)
 }
 
 .hero h1 {

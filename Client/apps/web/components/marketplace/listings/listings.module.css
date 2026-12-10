@@ -1,4 +1,4 @@
-﻿/* start b2b marketplace browse & listings */
+/* start b2b marketplace browse & listings */
 .page {
     min-height: 100dvh;
     max-width: var(--shell-max, 1360px);
@@ -39,7 +39,7 @@
     margin: 0;
     font-family: "Wix Madefor Display", "IBM Plex Sans Arabic", sans-serif;
     font-size: 32px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.4px;
     color: var(--on-surface);
@@ -47,6 +47,10 @@
 
 .highlight {
     color: var(--primary);
+}
+
+:global([data-theme="light"]) .highlight {
+    color: #285579;
 }
 
 .sub {
@@ -66,8 +70,11 @@
 
 /* Clean Search Bar Strip */
 .searchCard {
+    display: flex;
+    align-items: center;
+    min-height: 76px;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--surface-low);
     border: 1px solid var(--outline-variant);
 }
@@ -80,13 +87,14 @@
 .mainGrid {
     display: grid;
     grid-template-columns: 0fr minmax(0, 1fr);
-    gap: 24px;
+    column-gap: 0;
     align-items: start;
-    transition: grid-template-columns 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: grid-template-columns 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :global(body:has(#filters-toggle:checked)) .mainGrid {
     grid-template-columns: 272px minmax(0, 1fr);
+    column-gap: 24px;
 }
 
 .results {
@@ -94,6 +102,10 @@
     flex-direction: column;
     gap: 16px;
     min-width: 0;
+}
+
+.results .grid {
+    margin-top: 12px;
 }
 
 /* Results Status Bar */
@@ -200,7 +212,7 @@
     z-index: 4;
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     opacity: 0;
-    transition: opacity 220ms ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 220ms ease;
 }
 
 .cardContent:hover {
@@ -363,8 +375,8 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #68DBA9;
-    box-shadow: 0 0 8px rgba(104, 219, 169, 0.85);
+    background: #E2AE4B;
+    box-shadow: 0 0 8px rgba(226, 174, 75, 0.85);
 }
 
 /* Card Body */
@@ -511,6 +523,11 @@
     font-size: 12px;
     line-height: 16px;
     font-variant-numeric: tabular-nums;
+}
+
+.cardFootSub {
+    display: block;
+    margin-top: 2px;
 }
 
 .ctaBtn {
@@ -687,6 +704,15 @@
     border-top: 1px solid var(--outline-variant);
 }
 
+.pagerCenter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+}
+
 .pagerPages {
     display: flex;
     flex-wrap: wrap;
@@ -790,8 +816,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .mainGrid,
     :global(body:has(#filters-toggle:checked)) .mainGrid {
         grid-template-columns: 1fr;
+        transition: none;
     }
 }
 
@@ -811,3 +839,95 @@
     }
 }
 /* end b2b marketplace browse & listings */
+
+
+/* start create-wizard fields (Create Listing / Create Auction) */
+.fGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.fLabel {
+    padding-inline: 2px;
+    color: var(--on-surface-variant);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+fieldset.fGroup {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+}
+
+.field {
+    width: 100%;
+    height: 44px;
+    padding-inline: 14px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 12px;
+    background: var(--surface-low, var(--surface));
+    color: var(--on-surface);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.field::placeholder {
+    color: var(--on-surface-variant);
+    opacity: .6;
+}
+
+.field:hover {
+    border-color: var(--outline);
+}
+
+.field:focus {
+    outline: 0;
+    border-color: var(--neon);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 16%, transparent);
+}
+
+.field[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+textarea.field {
+    height: auto;
+    min-height: 110px;
+    padding-block: 12px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+select.field {
+    padding-inline-end: 38px;
+    cursor: pointer;
+}
+
+.selectWrap {
+    position: relative;
+    display: block;
+}
+
+.caret {
+    position: absolute;
+    inset-inline-end: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    color: var(--on-surface-variant);
+    pointer-events: none;
+    transition: color .18s ease, transform .18s ease;
+}
+
+.selectWrap[data-open="true"] .caret {
+    color: var(--neon);
+    transform: translateY(-50%) rotate(180deg);
+}
+/* end create-wizard fields */

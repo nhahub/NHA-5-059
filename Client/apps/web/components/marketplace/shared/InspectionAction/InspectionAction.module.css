@@ -7,15 +7,21 @@
 
 .button {
     --btn-radius: 999px;
-    --btn-padding: 0 24px;
-    --btn-font: 15px;
-    --btn-weight: 800;
-    --btn-line: var(--neon);
+    --btn-padding: 12px 24px;
+    --btn-font: 14px;
+    --btn-weight: 600;
+    --btn-line: var(--line);
     --btn-ink: var(--ink);
-    --btn-bg: transparent;
+    --btn-bg: var(--card);
+    --btn-accent: var(--ink);
     width: 100%;
-    height: 50px;
     margin-top: 0;
+}
+
+.button:hover:not(:disabled) {
+    --btn-hover-bg: var(--field-bg-soft);
+    --btn-hover-ink: var(--ink);
+    --btn-hover-line: var(--line);
 }
 
 .active {

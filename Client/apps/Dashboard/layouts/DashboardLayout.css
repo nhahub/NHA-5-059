@@ -22,8 +22,17 @@
   padding: 30px;
 }
 
+.dashboard-section {
+  display: flow-root;
+}
+
 .dashboard-page-header {
+  position: sticky;
+  top: calc(var(--nav-h, 64px) + 8px);
+  z-index: 30;
   margin-bottom: 24px;
+  padding-block: 12px;
+  background: var(--dash-bg, var(--bg, #0B0F14));
 }
 
 .dashboard-page-header h1 {
@@ -205,7 +214,7 @@
 
 .bikia-stat-card[data-tone='blue'],
 .bikia-stat-card[data-tone='slate'] {
-  --stat-accent: var(--neon);
+  --stat-accent: var(--accent2, #E2AE4B);
 }
 
 .bikia-stat-card:hover,
@@ -471,6 +480,10 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--field-bg-soft);
+}
+
+.bikia-ov-segRange {
+  margin-left: auto;
 }
 
 .bikia-ov-segBtn {

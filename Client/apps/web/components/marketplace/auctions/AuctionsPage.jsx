@@ -72,7 +72,19 @@ export default function AuctionsPage({ filters }) {
     <main className={styles.page}>
       <header className={styles.head}>
         <div className={styles.headText}>
-          <h1 className={styles.title}>{t('auctions.title')}</h1>
+          <h1 className={styles.title}>
+            {t('auctions.title')
+              .split(' ')
+              .map((word, index) =>
+                index === 0 ? (
+                  word + ' '
+                ) : (
+                  <span key={index} className={styles.highlight}>
+                    {word}
+                  </span>
+                ),
+              )}
+          </h1>
           <p className={styles.sub}>{t('auctions.sub')}</p>
         </div>
         <CreateAuctionButton className={styles.createBtn} />
@@ -147,9 +159,9 @@ export default function AuctionsPage({ filters }) {
         </div>
       </NavForm>
 
-      <RefreshGate fallback={<AuctionSkeletons count={6} />}>
+      <RefreshGate fallback={<div className={styles.section}><AuctionSkeletons count={6} /></div>}>
         {auctions === null ? (
-          <AuctionSkeletons count={6} />
+          <div className={styles.section}><AuctionSkeletons count={6} /></div>
         ) : (
           <AuctionResults filters={filters} t={t} lang={lang} filtered={filtered} viewer={viewer} all={publicAuctions} />
         )}

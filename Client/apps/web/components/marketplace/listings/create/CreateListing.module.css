@@ -2,9 +2,14 @@
    everything here uses the site's theme tokens and works in LTR and RTL. */
 
 .wizard {
-    max-width: 860px;
+    max-width: 920px;
     margin-inline: auto;
     scroll-margin-top: calc(72px + 16px);
+
+    /* site accent tokens, scoped to the create wizards (progress dots, success icon, badges) */
+    --accent: var(--neon);
+    --accent-ink: var(--neon-fill-ink);
+    --accent-text: var(--neon-soft);
 }
 
 /* start progress */
@@ -79,19 +84,20 @@
 .dot {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border: 1px solid var(--field-line);
     border-radius: 50%;
     background: var(--card);
     color: var(--ink);
     font-size: 14px;
     font-weight: 800;
-    transition: border-color .2s ease, background .2s ease;
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 
 .stepBtn:not(:disabled):hover .dot {
     border-color: var(--neon);
+    transform: translateY(-1px);
 }
 
 .current .dot {
@@ -117,28 +123,30 @@
 /* start card */
 .card {
     margin-top: 24px;
-    padding: 28px;
+    padding: 32px;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 22px;
     background: var(--card);
     box-shadow: var(--card-shadow);
 }
 
 .stepOf {
     margin: 0;
-    color: var(--mut);
-    font-size: 13px;
-    font-weight: 700;
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 800;
 }
 
 .stepTitle {
-    margin: 4px 0 0;
-    font-size: 26px;
+    margin: 6px 0 0;
+    font-size: 28px;
+    letter-spacing: -.3px;
     color: var(--ink-strong);
 }
 
 .stepSub {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
+    max-width: 62ch;
     color: var(--mut);
 }
 
@@ -164,6 +172,24 @@
     padding-block: 10px;
     resize: vertical;
     line-height: 1.5;
+}
+
+/* native number inputs (e.g. auction duration) get the same field metrics */
+.wizard input[type="number"] {
+    height: 44px;
+    padding-inline: 14px;
+    border-radius: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.wizard input[type="number"]:hover {
+    border-color: var(--outline);
+}
+
+.wizard input[type="number"]:focus {
+    outline: 0;
+    border-color: var(--neon);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 16%, transparent);
 }
 
 .wizard [aria-invalid="true"]:not(:focus) {
@@ -211,17 +237,18 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 14px 16px;
     border: 1px solid var(--field-line);
     border-radius: 14px;
     background: var(--field-bg-soft);
     color: var(--ink);
     cursor: pointer;
-    transition: border-color .2s ease, background .2s ease;
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .15s ease;
 }
 
 .choice:hover {
     border-color: var(--field-line-hover);
+    transform: translateY(-1px);
 }
 
 .choice:has(input:checked) {
@@ -271,15 +298,16 @@
     position: relative;
     display: grid;
     justify-items: center;
-    gap: 4px;
-    padding: 22px 16px;
-    border: 1px dashed var(--field-line);
-    border-radius: 16px;
+    gap: 6px;
+    padding: 30px 18px;
+    border: 1.5px dashed var(--field-line);
+    border-radius: 18px;
+    background: var(--field-bg-soft);
     color: var(--ink);
     font-weight: 700;
     text-align: center;
     cursor: pointer;
-    transition: border-color .2s ease, background .2s ease;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
 
 .drop small {
@@ -287,13 +315,17 @@
     font-weight: 500;
 }
 
-.drop:hover,
-.dropOver {
+.drop:hover {
     border-color: var(--neon);
+    background: color-mix(in srgb, var(--neon) 6%, var(--field-bg-soft));
+    transform: translateY(-1px);
 }
 
 .dropOver {
-    background: color-mix(in srgb, var(--neon) 8%, transparent);
+    border-color: var(--neon);
+    border-style: solid;
+    background: color-mix(in srgb, var(--neon) 10%, var(--field-bg-soft));
+    transform: translateY(-1px);
 }
 
 .drop:has(input:focus-visible) {
@@ -325,7 +357,7 @@
     position: relative;
     aspect-ratio: 1;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--field-bg-soft);
 }
@@ -335,6 +367,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.thumb:hover img {
+    transform: scale(1.06);
 }
 
 .remove {
@@ -348,14 +385,16 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: rgba(0, 0, 0, .7);
+    background: rgba(0, 0, 0, .72);
     color: #fff;
     cursor: pointer;
-    transition: background .2s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+    transition: background .2s ease, transform .2s ease;
 }
 
 .remove:hover {
     background: var(--err);
+    transform: scale(1.08);
 }
 
 .remove:focus-visible {
@@ -372,7 +411,7 @@
 .videoBox video {
     width: 100%;
     max-height: 320px;
-    border-radius: 14px;
+    border-radius: 16px;
     background: #000;
 }
 
@@ -401,6 +440,7 @@
 }
 
 .linkBtn:hover {
+    --lb-ink: var(--ink-strong);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -418,10 +458,16 @@
 }
 
 .sec {
-    padding: 16px;
+    padding: 18px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 18px;
     background: var(--field-bg-soft);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.sec:hover {
+    border-color: var(--field-line-hover);
+    box-shadow: var(--card-shadow);
 }
 
 .secHead {
@@ -477,24 +523,30 @@
     justify-content: space-between;
     gap: 12px;
     margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
 }
 
-/* same variables as the search button on the Listings page */
+/* primary CTA: solid site accent (--neon), pill shape */
 .primary {
     --btn-radius: 999px;
-    --btn-padding: 0 24px;
+    --btn-padding: 0 26px;
     --btn-font: 15px;
     --btn-weight: 800;
-    --btn-line: var(--neon);
-    --btn-bg: transparent;
-    height: 46px;
+    height: 48px;
+    box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--neon) 55%, transparent);
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+.primary:hover:not(:disabled) {
+    box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--neon) 65%, transparent);
 }
 
 .prev {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 46px;
+    min-height: 48px;
     padding: 0 18px;
     border: 1px solid var(--field-line);
     border-radius: 999px;
@@ -505,11 +557,14 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: border-color .2s ease;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .15s ease;
 }
 
 .prev:hover {
     border-color: var(--neon);
+    background: color-mix(in srgb, var(--neon) 7%, var(--card));
+    color: var(--ink-strong);
+    transform: translateY(-1px);
 }
 
 .prev:focus-visible {
@@ -526,14 +581,17 @@
     --btn-line: var(--field-line);
     --btn-bg: var(--card);
     --btn-ink: var(--ink);
-    height: 46px;
+    --btn-hover-bg: color-mix(in srgb, var(--neon) 8%, var(--card));
+    --btn-hover-line: var(--neon);
+    --btn-hover-ink: var(--ink-strong);
+    height: 48px;
 }
 
 .draft {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 46px;
+    min-height: 48px;
     padding: 0 18px;
     border: 1px dashed var(--field-line);
     border-radius: 999px;
@@ -543,12 +601,14 @@
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    transition: border-color .2s ease, color .2s ease;
+    transition: border-color .2s ease, color .2s ease, background-color .2s ease, transform .15s ease;
 }
 
 .draft:hover:not(:disabled) {
     border-color: var(--neon);
+    background: color-mix(in srgb, var(--neon) 6%, transparent);
     color: var(--ink-strong);
+    transform: translateY(-1px);
 }
 
 .draft:focus-visible {
@@ -620,11 +680,12 @@
 .successIcon {
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: var(--accent);
     color: var(--accent-ink);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .badgeRow {
@@ -655,14 +716,31 @@
 
 /* start responsive */
 @media (max-width: 640px) {
+    .card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .stepTitle {
+        font-size: 24px;
+    }
+
     .grid2,
     .dl {
         grid-template-columns: 1fr;
     }
 
+    .thumbs {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    }
+
     /* five labels do not fit a phone: keep the numbered dots, name only the current step above */
     .stepName {
         display: none;
+    }
+
+    .steps {
+        gap: 4px;
     }
 
     .actions {
@@ -709,11 +787,11 @@
     display: inline-flex;
     align-items: center;
     flex: none;
-    height: 42px;
+    height: 44px;
     padding-inline: 14px;
-    border: 1px solid var(--field-line);
+    border: 1px solid var(--outline-variant);
     border-radius: 12px;
-    background: var(--field-bg-soft);
+    background: var(--surface-low, var(--field-bg-soft));
     color: var(--ink-strong);
     font-size: 14px;
     font-weight: 700;
@@ -793,7 +871,7 @@
     border: 1px solid var(--field-line);
     border-radius: 14px;
     background: var(--menu-bg);
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .5);
+    box-shadow: 0 24px 48px -20px rgba(3, 10, 20, .45);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -834,8 +912,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 9px 10px;
-    border-radius: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
     color: var(--ink);
     font-size: 15px;
     cursor: pointer;
@@ -915,9 +993,108 @@
     margin: 0;
     padding: 12px 16px;
     border-radius: 12px;
-    border: 1px solid rgba(83, 189, 235, 0.35);
-    background: rgba(83, 189, 235, 0.08);
+    border: 1px solid color-mix(in srgb, var(--neon) 35%, transparent);
+    background: color-mix(in srgb, var(--neon) 8%, transparent);
     color: var(--ink, #e8edf5);
     font-size: 13.5px;
     line-height: 1.6;
 }
+
+/* start flair-button overrides */
+/* globals.css forces an accent outline (!important) on every <button>. Inside the wizard we
+   restore full control: the repeated class wins the specificity war, and state colours are
+   driven by custom properties so hover/focus/current rules keep working. */
+
+.stepBtn.stepBtn.stepBtn.stepBtn.stepBtn.stepBtn.stepBtn.stepBtn.stepBtn.stepBtn {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--step-ink, var(--mut)) !important;
+}
+
+.stepBtn:not(:disabled):hover {
+    --step-ink: var(--ink);
+}
+
+.current .stepBtn {
+    --step-ink: var(--ink-strong);
+}
+
+.selBtn.selBtn.selBtn.selBtn.selBtn.selBtn.selBtn.selBtn.selBtn.selBtn {
+    border: 1px solid var(--sf-line, var(--outline-variant)) !important;
+    border-radius: 12px !important;
+    background: var(--sf-bg, var(--surface-low, var(--surface))) !important;
+    color: var(--sf-ink, var(--on-surface)) !important;
+}
+
+.selBtn:focus-visible,
+.sel[data-open="true"] .selBtn {
+    --sf-line: var(--neon);
+    --sf-bg: color-mix(in srgb, var(--neon) 6%, var(--surface-low, var(--surface)));
+}
+
+.selBtn:hover:not(:focus-visible) {
+    --sf-line: var(--field-line-hover);
+}
+
+.selEmpty {
+    --sf-ink: var(--ph);
+}
+
+.remove.remove.remove.remove.remove.remove.remove.remove.remove.remove {
+    border: 0 !important;
+    background: rgba(0, 0, 0, .72) !important;
+    color: #fff !important;
+}
+
+.remove.remove.remove.remove.remove.remove.remove.remove.remove.remove:hover {
+    background: var(--err) !important;
+}
+
+.linkBtn.linkBtn.linkBtn.linkBtn.linkBtn.linkBtn.linkBtn.linkBtn.linkBtn.linkBtn {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--lb-ink, var(--neon)) !important;
+}
+
+.primary.primary.primary.primary.primary.primary.primary.primary.primary.primary {
+    border: 1px solid color-mix(in srgb, var(--neon) 78%, #000) !important;
+    background: var(--neon) !important;
+    color: var(--neon-fill-ink) !important;
+}
+
+.primary.primary.primary.primary.primary.primary.primary.primary.primary.primary:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--neon) 68%, #000) !important;
+    background: color-mix(in srgb, var(--neon) 88%, #fff) !important;
+    color: var(--neon-fill-ink) !important;
+}
+
+.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair {
+    border: 1px solid var(--field-line) !important;
+    border-radius: 999px !important;
+    background: var(--card) !important;
+    color: var(--ink) !important;
+}
+
+.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair.prevFlair:hover:not(:disabled) {
+    border-color: var(--neon) !important;
+    background: color-mix(in srgb, var(--neon) 8%, var(--card)) !important;
+    color: var(--ink-strong) !important;
+}
+
+.draft.draft.draft.draft.draft.draft.draft.draft.draft.draft {
+    border: 1px dashed var(--field-line) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--ink-soft) !important;
+}
+
+.draft.draft.draft.draft.draft.draft.draft.draft.draft.draft:hover:not(:disabled) {
+    border-color: var(--neon) !important;
+    border-style: solid !important;
+    background: color-mix(in srgb, var(--neon) 7%, transparent) !important;
+    color: var(--ink-strong) !important;
+}
+/* end flair-button overrides */

@@ -52,9 +52,18 @@ pre {
     flex-direction: column;
 }
 
+/* Breathing room on inner pages — home hero keeps its exact 100svh */
+.page-host:not(:has(> [class*="home"])) {
+    padding-block: 20px;
+}
+
 html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+html::-webkit-scrollbar {
+    display: none;
 }
 
 ::-webkit-scrollbar {
@@ -117,30 +126,15 @@ html[lang="ar"] * {
     display: block;
     width: 96px;
     aspect-ratio: 860 / 450;
-    background: url("/images/bikia-onecolor.svg") center / contain no-repeat;
-    filter: brightness(0.6) saturate(1.05)
 }
 
-html[lang="ar"] .brand-mark {
-    aspect-ratio: 2 / 1;
-    zoom: 1.15;
-    background: none
-}
-
-html[lang="ar"] .brand-mark::before {
+.brand-mark::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: url("/images/bikia-ar-dark.png") center / contain no-repeat;
-    pointer-events: none
-}
-
-html[lang="ar"] .brand-run {
-    display: none
-}
-
-html[lang="ar"] .brand-run-ar {
-    display: block
+    background: url("/images/bikia-onecolor.svg") center / contain no-repeat;
+    filter: brightness(0.78) saturate(1.05);
+    pointer-events: none;
 }
 
 /* end brand */
@@ -390,6 +384,26 @@ html[lang="ar"] .brand-run-ar {
 }
 
 /* end global flair buttons */
+
+/* start global control transitions */
+@media (prefers-reduced-motion: no-preference) {
+    *,
+    *::before,
+    *::after {
+        transition-property:
+            background-color,
+            background,
+            border-color,
+            color,
+            opacity,
+            box-shadow,
+            transform,
+            filter;
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+    }
+}
+/* end global control transitions */
 
 /* start button accent tokens (web only) */
 :root,

@@ -38,9 +38,9 @@ function Head({ eyebrow, title, sub, id, children }) {
   );
 }
 
-export function StatsSection() {
+export function StatsSection({ initialStats }) {
   const { t } = usePreferences();
-  const [stats, setStats] = useState(null);
+  const [stats, setStats] = useState(initialStats ?? null);
 
   useEffect(() => {
     let live = true;
@@ -68,9 +68,9 @@ export function StatsSection() {
                 <span className={styles.statIcon}>
                   <HomeIcon name={s.icon} size={20} />
                 </span>
-                <CountUp value={s.value} />
+                <CountUp value={s.value} unit={s.unit ? t(`h.stats.unit.${s.unit}`) : undefined} />
                 <span className={styles.statLabel}>{t(`h.stats.${s.id}`)}</span>
-                <StatChart series={s.series} trend={s.trend} t={t} />
+                <StatChart series={s.series} t={t} />
               </Reveal>
             ))}
           </ul>
@@ -156,10 +156,10 @@ export function MaterialsSection() {
   );
 }
 
-export function FeaturedSection() {
+export function FeaturedSection({ initialListings }) {
   const { t, lang } = usePreferences();
   const isAr = lang === 'ar';
-  const [listings, setListings] = useState(null);
+  const [listings, setListings] = useState(initialListings ?? null);
 
   useEffect(() => {
     let live = true;

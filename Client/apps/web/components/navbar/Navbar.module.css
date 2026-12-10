@@ -56,6 +56,20 @@
     background: var(--surface-lowest);
 }
 
+/* start clear-on-hero surface: transparent -> blur -> brand blue, driven by --bar-fade (0..1) */
+.bar[data-surface="clear"] {
+    --dock-ink: color-mix(in srgb, #E6F2FF calc((1 - var(--bar-fade, 0)) * 100%), var(--on-primary));
+    --dock-mut: color-mix(in srgb, #B5CEE3 calc((1 - var(--bar-fade, 0)) * 100%), color-mix(in srgb, var(--on-primary) 72%, transparent));
+    --accent: color-mix(in srgb, #7BBDE8 calc((1 - var(--bar-fade, 0)) * 100%), var(--on-primary));
+    --dock-accent: color-mix(in srgb, #7BBDE8 calc((1 - var(--bar-fade, 0)) * 100%), var(--on-primary));
+
+    background: color-mix(in srgb, var(--primary) calc(var(--bar-fade, 0) * 100%), transparent);
+    border-block-end-color: color-mix(in srgb, var(--primary) calc(var(--bar-fade, 0) * 100%), transparent);
+    -webkit-backdrop-filter: blur(calc(var(--bar-fade, 0) * 14px)) saturate(1.15);
+    backdrop-filter: blur(calc(var(--bar-fade, 0) * 14px)) saturate(1.15);
+}
+/* end clear-on-hero surface */
+
 .row {
     max-width: var(--shell-max, 1360px);
     width: 100%;
@@ -385,7 +399,10 @@
     letter-spacing: 0.1px;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--dur-state, 120ms) var(--ease-state, ease-out);
+    transition:
+        background-color var(--dur-state, 120ms) var(--ease-state, ease-out),
+        color var(--dur-state, 120ms) var(--ease-state, ease-out),
+        border-color var(--dur-state, 120ms) var(--ease-state, ease-out);
 }
 
 .loginBtn:hover {
@@ -1133,7 +1150,7 @@
 .end { gap: 16px; }
 .bubble:focus-visible,
 .langBtn:focus-visible,
-.bubble svg { transition: filter .35s ease; }
+.bubble svg { transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, filter .35s ease; }
 .bubble {
     --btn-bg: var(--tint-soft);
     --btn-line: var(--tint-line);

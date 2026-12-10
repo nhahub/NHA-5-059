@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { getSessionUser } from "@/lib/auth/client";
 import { ensureAccessToken } from "@/api/client";
@@ -17,6 +18,7 @@ import { MiniChatSkeleton } from "@/components/shared/Skeletons";
 const POLL_MS = 10000;
 const WIDGET_SUBJECT = "Support chat";
 const OPEN_STATUSES = new Set(["OPEN", "IN_PROGRESS", "WAITING_FOR_USER"]);
+const HIDE_ROUTES = ["/login", "/register", "/forgot-password", "/reset-password"];
 
 const toBubble = (message, meId) => ({
   id: message.id,
@@ -27,6 +29,8 @@ const toBubble = (message, meId) => ({
 
 export default function SupportChatWidget({ className = "", orderId = null, label = "" }) {
   const { t, lang } = usePreferences();
+  const pathname = usePathname();
+  const hidden = HIDE_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [authed, setAuthed] = useState(false);
@@ -304,7 +308,7 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
 
   return (
     <>
-      {authed && (
+      {authed && !hidden && (
       <FlairButton type="button" className={label ? `${styles.navBtnLabel} ${className}`.trim() : (className || styles.navBtn)} onClick={toggleWidget} aria-expanded={open} aria-label={t("support.widget.chat")}>
         {label || (
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -315,7 +319,7 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
       </FlairButton>
       )}
 
-      {open && typeof document !== "undefined" && createPortal(
+      {open && !hidden && typeof document !== "undefined" && createPortal(
         <div className={styles.panel} role="dialog" aria-label={t("support.widget.title")}>
           <div className={styles.head}>
             <span className={styles.headAvatar} aria-hidden="true">B</span>

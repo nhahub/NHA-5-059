@@ -6,9 +6,9 @@
 
 .pageWrap {
     width: 100%;
-    max-width: 1120px;
+    max-width: var(--shell-max, 1360px);
     margin: 0 auto;
-    padding: 92px 20px 48px;
+    padding: calc(var(--nav-h, 64px) + 28px) var(--page-margin, 24px) 56px;
     display: grid;
     gap: 16px;
 }
@@ -196,7 +196,7 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .primaryBtn:hover:not(:disabled) {
@@ -880,7 +880,7 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: transform 0.1s ease, outline 0.1s ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, transform 0.1s ease, outline 0.1s ease;
 }
 
 .heatmapCell:hover:not(:disabled) {

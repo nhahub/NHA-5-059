@@ -88,7 +88,7 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: filter .15s ease, transform .15s ease;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, filter .15s ease, transform .15s ease;
 }
 
 .ln-action:hover {

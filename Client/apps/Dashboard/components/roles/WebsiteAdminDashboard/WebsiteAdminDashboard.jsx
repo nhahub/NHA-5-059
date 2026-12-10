@@ -245,7 +245,7 @@ function AdminDockShell({
   children,
 }) {
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
   const drawerRef = useRef(null);
@@ -1022,7 +1022,7 @@ function Overview({ onNavigate }) {
     { key: "users", label: "Users", value: usersCount, color: "var(--neon)" },
     { key: "companies", label: "Companies", value: companiesCount, color: "var(--muted-teal, #4E8EA2)" },
     { key: "listings", label: "Listings", value: listingsCount, color: "var(--accent2)" },
-    { key: "orders", label: "Orders", value: ordersCount, color: "var(--success, #22A06B)" },
+    { key: "orders", label: "Orders", value: ordersCount, color: "var(--accent2)" },
     { key: "auctions", label: "Active auctions", value: auctionsCount, color: "var(--warn, #F5C451)" },
   ];
   const barMax = Math.max(1, ...barItems.map((b) => b.value));
@@ -1031,7 +1031,7 @@ function Overview({ onNavigate }) {
     { key: "activeUsers", label: "Active users", value: activeUsersCount, color: "var(--neon)" },
     { key: "companies", label: "Companies", value: companiesCount, color: "var(--muted-teal, #4E8EA2)" },
     { key: "listings", label: "Listings", value: listingsCount, color: "var(--accent2)" },
-    { key: "orders", label: "Orders", value: ordersCount, color: "var(--success, #22A06B)" },
+    { key: "orders", label: "Orders", value: ordersCount, color: "var(--accent2)" },
   ];
   const donutTotal = donutSegs.reduce((sum, s) => sum + s.value, 0);
   const r = 68;
