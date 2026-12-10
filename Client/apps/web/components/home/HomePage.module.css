@@ -144,9 +144,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding-inline: 20px;
+    gap: 10px;
+    min-width: 210px;
+    height: 52px;
+    padding-inline: 24px;
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
@@ -155,20 +156,34 @@
     transition:
         background-color var(--dur-state, 120ms) var(--ease-state, ease-out),
         border-color var(--dur-state, 120ms) var(--ease-state, ease-out),
+        color var(--dur-state, 120ms) var(--ease-state, ease-out),
+        box-shadow 180ms ease,
         transform 180ms ease;
 }
 
 .primaryBtn {
-    background: transparent;
-    border: 1px solid #7BBDE8;
-    color: #BDD8E9;
+    background: var(--bikia-primary);
+    border: 1px solid var(--bikia-primary);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px -12px rgba(0, 29, 57, 0.9);
 }
 
 .primaryBtn:hover {
-    background: rgba(123, 189, 232, 0.14);
-    border-color: #7BBDE8;
-    color: #E6F2FF;
+    background: var(--bikia-steel-blue);
+    border-color: var(--bikia-steel-blue);
+    color: #FFFFFF;
     transform: translateY(-1px);
+}
+
+.primaryBtn:active,
+.secondaryBtn:active {
+    transform: translateY(0) scale(.98);
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
+    outline: 3px solid var(--bikia-sky-blue);
+    outline-offset: 3px;
 }
 
 :global([dir="rtl"]) .primaryBtn svg {
@@ -176,15 +191,29 @@
 }
 
 .secondaryBtn {
-    background: transparent;
-    border: 1px solid rgba(189, 216, 233, 0.5);
-    color: #E6F2FF;
+    background: rgba(10, 29, 41, 0.76);
+    border: 1px solid var(--bikia-sky-blue);
+    color: var(--bikia-pale-blue);
     backdrop-filter: blur(8px);
 }
 
 .secondaryBtn:hover {
-    background: rgba(123, 189, 232, 0.14);
-    border-color: #7BBDE8;
+    background: rgba(73, 118, 159, 0.42);
+    border-color: var(--bikia-pale-blue);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+:global([data-theme="light"]) .secondaryBtn {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--bikia-steel-blue);
+    color: var(--bikia-deep-navy);
+}
+
+:global([data-theme="light"]) .secondaryBtn:hover {
+    background: var(--bikia-pale-blue);
+    border-color: var(--bikia-primary);
+    color: var(--bikia-deep-navy);
 }
 
 /* Bottom B2B Trust Strip */
@@ -247,8 +276,11 @@
         width: 100%;
     }
 
-    .actions > * {
+    .actions>* {
         flex: 1 1 100%;
+        min-width: 0;
+        width: 100%;
     }
 }
+
 /* end creative b2b home hero */

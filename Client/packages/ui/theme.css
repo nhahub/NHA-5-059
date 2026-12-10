@@ -4,6 +4,13 @@
 [data-theme="dark"],
 .stage.is-3d {
     color-scheme: dark;
+    --bikia-deep-navy: #001D39;
+    --bikia-primary: #0A4174;
+    --bikia-steel-blue: #49769F;
+    --bikia-blue-teal: #4E8EA2;
+    --bikia-soft-teal: #6EA2B3;
+    --bikia-sky-blue: #7BBDE8;
+    --bikia-pale-blue: #BDD8E9;
     --surface-0: #0A0E14;
     --bg: #0A0E14;
     --card: #161C26;
@@ -125,6 +132,13 @@
 
 [data-theme="light"] {
     color-scheme: light;
+    --bikia-deep-navy: #001D39;
+    --bikia-primary: #0A4174;
+    --bikia-steel-blue: #49769F;
+    --bikia-blue-teal: #4E8EA2;
+    --bikia-soft-teal: #6EA2B3;
+    --bikia-sky-blue: #7BBDE8;
+    --bikia-pale-blue: #BDD8E9;
     --surface-0: #F4F7FB;
     --bg: #F5F8FB;
     --card: #FFFFFF;

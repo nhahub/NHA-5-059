@@ -45,7 +45,7 @@ export default async function HomePage() {
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
                 </Link>
-                <Link href="/auctions" className={styles.secondaryBtn}>
+                <Link href="/auctions" className={styles.secondaryBtn} data-brand-control="">
                   {isAr ? 'المزادات الحية' : 'Explore Live Auctions'}
                 </Link>
               </div>

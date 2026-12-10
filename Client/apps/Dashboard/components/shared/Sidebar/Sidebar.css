@@ -1,8 +1,9 @@
 ﻿.dashboard-sidebar {
-  --sidebar-surface: var(--dash-card-strong, var(--dash-card, #121614));
-  --sidebar-text: var(--neon-soft, #8fe05e);
-  --sidebar-muted: var(--neon-soft, #8fe05e);
-  --sidebar-selected: color-mix(in srgb, var(--neon-soft, #8fe05e) 16%, transparent);
+  --sidebar-surface: var(--dock-bg, #0A0E14);
+  --sidebar-text: var(--dock-mut, #94A3B8);
+  --sidebar-muted: #94A3B8;
+  --sidebar-selected: var(--dock-active-bg, #164978);
+  --sidebar-active-ink: var(--dock-active-ink, #F1F5F9);
 
   position: sticky;
   top: 0;
@@ -113,9 +114,27 @@
 }
 
 .sidebar-item.active {
+  position: relative;
   background: var(--sidebar-selected);
-  color: var(--neon, #68a854);
+  color: var(--sidebar-active-ink);
   font-weight: 700;
+  box-shadow: none;
+}
+
+.sidebar-item.active::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 999px 999px 0;
+  background: var(--bikia-sky-blue, #7BBDE8);
+}
+
+.dashboard-sidebar.rtl .sidebar-item.active::before {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  border-radius: 999px 0 0 999px;
 }
 
 .sidebar-item-label {
