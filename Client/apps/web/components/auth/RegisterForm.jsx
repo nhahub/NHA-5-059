@@ -395,7 +395,9 @@ export function RegisterFormBody({ onDone, onBack, lang = 'en' }) {
             {step === 1 ? (
               <>
                 {t('register.sub1')}
+                {' '}
                 <br />
+                {' '}
                 {t('register.sub2')}
               </>
             ) : (

@@ -31,11 +31,42 @@ export function PreferencesProvider({ initialLang, initialTheme, children }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const setTheme = useCallback((next) => {
+  const setTheme = useCallback((next, origin) => {
     const value = next === 'light' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = value;
-    writeCookie(THEME_COOKIE, value);
-    setThemeState(value);
+    const apply = () => {
+      document.documentElement.dataset.theme = value;
+      writeCookie(THEME_COOKIE, value);
+      setThemeState(value);
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof document.startViewTransition !== 'function' || reduce) {
+      apply();
+      return;
+    }
+    try {
+      const transition = document.startViewTransition(apply);
+      if (origin && Number.isFinite(origin.x) && Number.isFinite(origin.y)) {
+        const { x, y } = origin;
+        const reach = Math.max(
+          Math.hypot(x, y),
+          Math.hypot(window.innerWidth - x, y),
+          Math.hypot(x, window.innerHeight - y),
+          Math.hypot(window.innerWidth - x, window.innerHeight - y),
+        );
+        transition.ready
+          .then(() =>
+            document.documentElement.animate(
+              {
+                clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`],
+              },
+              { duration: 700, easing: 'cubic-bezier(.22, .61, .36, 1)', pseudoElement: '::view-transition-new(root)' },
+            ),
+          )
+          .catch(() => {});
+      }
+    } catch {
+      apply();
+    }
   }, []);
 
   const setLang = useCallback(

@@ -1,13 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { get, getBlob, patch, post } from "../../../../web/api/client";
 import { submitLogout } from "../../../../web/lib/auth/client";
+import { usePreferences } from "../../../../web/components/providers/PreferencesProvider";
+import { runThemeTransition } from "../../../../web/lib/theme/transition";
 import "../../../layouts/DashboardLayout.css";
 import "../../../layouts/admin-light.css";
-import { DashboardSection } from "../../shared/Header/Header";
+import { SettingsSection } from "../../shared/Header/Header";
+import SidebarBrandBadge from "../../shared/SidebarBrandBadge";
 import StatCard from "../../shared/StatCard";
-import ProfileClient from "../../../../web/components/profile/ProfileClient";
+import RoleBadge from "../../shared/RoleBadge/RoleBadge";
+import LanguageSwitch from "../../../../web/components/navbar/LanguageSwitch";
+import ThemeToggle from "../../../../web/components/navbar/ThemeToggle";
 import EscrowCountdown from "./EscrowCountdown";
 import "./WebsiteAdminDashboard.css";
 
@@ -27,8 +33,7 @@ const NAV = [
   ["reports", "Reports & Analytics", "reports"],
   ["finance", "Site Earnings & Escrow", "reports"],
   ["wallet", "Wallet", "wallet"],
-  ["profile", "Profile", "profile"],
-  ["settings", "Settings", "settings"],
+  ["settings", "Language & appearance", "settings"],
 ];
 const DOCK_ICON = {
   overview: "home",
@@ -147,13 +152,18 @@ const DOCK_PATHS = {
       <path d="m18 6-12 12M6 6l12 12" />
     </>
   ),
+  chevron: (
+    <>
+      <path d="m9 6 6 6-6 6" />
+    </>
+  ),
 };
 
-function DockIcon({ name }) {
+function DockIcon({ name, size = 21 }) {
   return (
     <svg
-      width="21"
-      height="21"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -170,25 +180,30 @@ function DockIcon({ name }) {
 function AdminDockNav({ active, onNavigate, onLogout, t: _t }) {
   return (
     <nav className="db-nav" aria-label="Website admin navigation">
-      {NAV.map(([id, label, icon]) => {
-        const dockIcon = DOCK_ICON[icon] || "home";
+      <ul className="db-list">
+        {NAV.map(([id, label, icon]) => {
+          const dockIcon = DOCK_ICON[icon] || "home";
 
-        return (
-          <button
-            key={id}
-            type="button"
-            className={`db-item ${active === id ? "db-itemActive" : ""}`}
-            aria-current={active === id ? "page" : undefined}
-            title={label}
-            onClick={() => onNavigate(id)}
-          >
-            <span className="db-icon">
-              <DockIcon name={dockIcon} />
-            </span>
-            <span className="db-label">{label}</span>
-          </button>
-        );
-      })}
+          return (
+            <li key={id}>
+              <button
+                type="button"
+                className={`db-item ${active === id ? "db-itemActive" : ""}`}
+                aria-current={active === id ? "page" : undefined}
+                title={label}
+                onClick={() => onNavigate(id)}
+              >
+                <span className="db-icon">
+                  <DockIcon name={dockIcon} />
+                </span>
+                <span className="db-label">{label}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="db-divider" role="presentation" />
 
       <button
         type="button"
@@ -205,6 +220,20 @@ function AdminDockNav({ active, onNavigate, onLogout, t: _t }) {
   );
 }
 
+function AdminTitle({ title }) {
+  const words = String(title ?? "").trim().split(/\s+/);
+  const lastWord = words.pop() ?? "";
+  const firstWords = words.join(" ");
+
+  return (
+    <h1 className="db-title">
+      {firstWords && <span className="db-title-start">{firstWords}</span>}
+      {firstWords && " "}
+      <span className={firstWords ? "db-title-end" : undefined}>{lastWord}</span>
+    </h1>
+  );
+}
+
 function AdminDockShell({
   active,
   onNavigate,
@@ -216,6 +245,7 @@ function AdminDockShell({
   children,
 }) {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
   const drawerRef = useRef(null);
@@ -276,46 +306,67 @@ function AdminDockShell({
 
   return (
     <div
-      className="dashboard-layout admin-ui wad-shell"
+      className="db-page wad-page"
       dir={language === "ar" ? "rtl" : "ltr"}
       data-theme={theme}
+      data-collapsed={collapsed ? "true" : undefined}
     >
-      <aside className="db-rail">
-        <div className="db-dock">
-          <AdminDockNav
-            active={active}
-            onNavigate={navigate}
-            onLogout={onLogout}
-            t={t}
-          />
+      <div className="db-shell">
+        <aside className="db-rail">
+          <div className="db-dock">
+            <div className="db-sideWorkspace">
+              <Link href="/" className="db-sideBrandLink" aria-label={t ? t("nav.home") : "Home"}>
+                <SidebarBrandBadge />
+                <div className="db-sideMeta">
+                  <strong>BIKIA</strong>
+                  <span>{roleLabel}</span>
+                </div>
+              </Link>
+              <button
+                type="button"
+                className="db-sideToggle"
+                aria-label={menuLabel}
+                aria-pressed={collapsed}
+                onClick={() => setCollapsed((prev) => !prev)}
+              >
+                <DockIcon name="chevron" size={16} />
+              </button>
+            </div>
+            <AdminDockNav
+              active={active}
+              onNavigate={navigate}
+              onLogout={onLogout}
+              t={t}
+            />
+          </div>
+        </aside>
+
+        <div className="db-main">
+          <div className="db-mobileBar">
+            <button
+              ref={triggerRef}
+              type="button"
+              className="db-menuBtn"
+              aria-label={menuLabel}
+              aria-expanded={open}
+              aria-controls="wad-drawer"
+              onClick={() => setOpen(true)}
+            >
+              <DockIcon name="menu" size={20} />
+              <span>{menuLabel}</span>
+            </button>
+          </div>
+
+          <div className="db-dashboardContent">
+            {children}
+          </div>
         </div>
-      </aside>
+      </div>
 
-      <main className="dashboard-content">
-        <button
-          ref={triggerRef}
-          type="button"
-          className="db-mobileBar"
-          aria-label={menuLabel}
-          aria-expanded={open}
-          aria-controls="wad-drawer"
-          onClick={() => setOpen(true)}
-        >
-          <DockIcon name="menu" />
-          <span>{menuLabel}</span>
-        </button>
-
-        {children}
-      </main>
-
-      {open && (
-        <button
-          type="button"
-          className="db-backdrop"
-          aria-label={closeLabel}
-          onClick={() => setOpen(false)}
-        />
-      )}
+      <div
+        className={`db-backdrop ${open ? "db-backdropOpen" : ""}`}
+        onClick={() => setOpen(false)}
+      />
 
       <div
         ref={drawerRef}
@@ -327,16 +378,16 @@ function AdminDockShell({
         inert={!open}
       >
         <div className="db-drawerHead">
-          <span>{roleLabel}</span>
+          <strong>{menuLabel}</strong>
           <button
             ref={closeRef}
             type="button"
-            className="db-item"
+            className="db-closeBtn"
             aria-label={closeLabel}
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
           >
-            <DockIcon name="close" />
+            <DockIcon name="close" size={20} />
           </button>
         </div>
 
@@ -374,8 +425,7 @@ const INFO = {
   wallet: "Platform wallet balances and recent ledger movements.",
   finance:
     "What the site earned from commissions and transfer fees, separated from the money held until shipping completes.",
-  profile: "Your site admin account details.",
-  settings: "Platform configuration.",
+  settings: "Manage your display language and appearance.",
 };
 
 const TONES = {
@@ -485,16 +535,6 @@ function Status({ loading, error, onRetry, children }) {
 
 function Empty({ children }) {
   return <p className="wad-empty">{children}</p>;
-}
-
-function Unavailable({ title, message }) {
-  return (
-    <section className="seller-panel wad-panel wad-unavailable">
-      <span className="wad-badge wad-tone-neutral">Not available</span>
-      <h2>{title}</h2>
-      <p className="wad-muted">{message}</p>
-    </section>
-  );
 }
 
 function ListSection({
@@ -890,94 +930,393 @@ function askReason(label) {
   return reason.trim();
 }
 
+function AdminIcon({ name }) {
+  return <DockIcon name={name} size={18} />;
+}
+
 function Overview({ onNavigate }) {
   const dash = useApi("/admin/dashboard");
   const listings = useApi("/admin/listings?limit=1");
   const orders = useApi("/admin/orders?limit=1");
   const totals = dash.data?.totals;
-  const stat = (title, value, tone) => (
-    <StatCard
-      title={title}
-      value={value ?? "—"}
-      tone={tone}
-      available={value != null}
-    />
-  );
+  const walletBalances = dash.data?.walletBalances;
+  const ready = !dash.loading && !dash.error && totals != null;
+
+  const usersCount = Number(totals?.users ?? 0);
+  const activeUsersCount = Number(totals?.activeUsers ?? 0);
+  const companiesCount = Number(totals?.companies ?? 0);
+  const listingsCount = Number(listings.data?.total ?? totals?.listings ?? 0);
+  const ordersCount = Number(orders.data?.total ?? totals?.orders ?? 0);
+  const auctionsCount = Number(totals?.activeAuctions ?? 0);
+  const disputesCount = Number(totals?.openDisputes ?? 0);
+
+  const cards = [
+    {
+      key: "users",
+      title: "Total users",
+      scope: "Accounts",
+      icon: "users",
+      tone: "blue",
+      value: totals?.users ?? "—",
+      subtitle:
+        totals?.activeUsers != null
+          ? `Active: ${totals.activeUsers}`
+          : "Registered accounts",
+      target: "users",
+    },
+    {
+      key: "companies",
+      title: "Total companies",
+      scope: "Companies",
+      icon: "companies",
+      tone: "slate",
+      value: totals?.companies ?? "—",
+      subtitle:
+        totals?.pendingVerification != null
+          ? `Pending verification: ${totals.pendingVerification}`
+          : "Business entities",
+      target: "companies",
+    },
+    {
+      key: "listings",
+      title: "Total listings",
+      scope: "Marketplace",
+      icon: "listings",
+      tone: "amber",
+      value: listings.data?.total ?? totals?.listings ?? "—",
+      subtitle:
+        totals?.pendingListings != null
+          ? `Pending review: ${totals.pendingListings}`
+          : "Published & pending",
+      target: "listings",
+    },
+    {
+      key: "orders",
+      title: "Total orders",
+      scope: "Orders",
+      icon: "orders",
+      tone: "blue",
+      value: orders.data?.total ?? totals?.orders ?? "—",
+      subtitle:
+        totals?.escrowOrders != null
+          ? `Escrow / active: ${totals.escrowOrders}`
+          : "Platform orders",
+      target: "orders",
+    },
+    {
+      key: "disputes",
+      title: "Open disputes",
+      scope: "Support",
+      icon: "support",
+      tone: "amber",
+      value: totals?.openDisputes ?? "—",
+      subtitle:
+        totals?.activeAuctions != null
+          ? `Active auctions: ${totals.activeAuctions}`
+          : "Requires review",
+      target: "support",
+    },
+  ];
+
+  const barItems = [
+    { key: "users", label: "Users", value: usersCount, color: "var(--neon)" },
+    { key: "companies", label: "Companies", value: companiesCount, color: "var(--muted-teal, #4E8EA2)" },
+    { key: "listings", label: "Listings", value: listingsCount, color: "var(--accent2)" },
+    { key: "orders", label: "Orders", value: ordersCount, color: "var(--success, #22A06B)" },
+    { key: "auctions", label: "Active auctions", value: auctionsCount, color: "var(--warn, #F5C451)" },
+  ];
+  const barMax = Math.max(1, ...barItems.map((b) => b.value));
+
+  const donutSegs = [
+    { key: "activeUsers", label: "Active users", value: activeUsersCount, color: "var(--neon)" },
+    { key: "companies", label: "Companies", value: companiesCount, color: "var(--muted-teal, #4E8EA2)" },
+    { key: "listings", label: "Listings", value: listingsCount, color: "var(--accent2)" },
+    { key: "orders", label: "Orders", value: ordersCount, color: "var(--success, #22A06B)" },
+  ];
+  const donutTotal = donutSegs.reduce((sum, s) => sum + s.value, 0);
+  const r = 68;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+
+  const attentionRows = [
+    {
+      key: "verification",
+      icon: "verification",
+      label: "Companies awaiting verification",
+      value: totals?.pendingVerification,
+      target: "verification",
+    },
+    {
+      key: "listings",
+      icon: "listings",
+      label: "Listings pending review",
+      value: totals?.pendingListings,
+      target: "listings",
+    },
+    {
+      key: "support",
+      icon: "support",
+      label: "Open disputes",
+      value: totals?.openDisputes,
+      target: "support",
+    },
+    {
+      key: "orders",
+      icon: "orders",
+      label: "Orders in escrow, unpaid or disputed",
+      value: totals?.escrowOrders,
+      target: "orders",
+    },
+  ];
+
+  const recentActivity = dash.data?.recentActivity ?? [];
+
   return (
-    <>
-      <div className="wad-stats">
-        {stat("Total users", totals?.users, "green")}
-        {stat("Total companies", totals?.companies, "teal")}
-        {stat("Total listings", listings.data?.total, "gold")}
-        {stat("Total orders", orders.data?.total, "indigo")}
-      </div>
+    <div className="wad-overview">
+      <section className="db-statGrid" aria-label="Platform metrics">
+        {cards.map((card) => (
+          <StatCard
+            key={card.key}
+            title={card.title}
+            scope={card.scope}
+            icon={<AdminIcon name={card.icon} />}
+            tone={card.tone}
+            primaryValue={card.value}
+            subtitle={card.subtitle}
+            available={ready || card.value !== "—"}
+            onClick={() => onNavigate(card.target)}
+          />
+        ))}
+      </section>
+
       {(listings.error || orders.error) && (
         <ErrorBox message={listings.error || orders.error} />
       )}
-      <div className="wad-split">
-        <section className="seller-panel wad-panel">
-          <div className="wad-panelHead">
-            <h2>Needs attention</h2>
+
+      <div className="db-analyticsGrid">
+        <section className="db-section db-analyticsMain" aria-label="Platform scale">
+          <div className="db-sectionHead">
+            <div>
+              <h2 className="db-sectionTitle">Platform &amp; Wallet Snapshot</h2>
+              <p className="db-sectionSub">Users, entities, marketplace volume and SPX balances</p>
+            </div>
+            <button type="button" className="db-textLink" onClick={() => onNavigate("finance")}>
+              Site finance
+              <AdminIcon name="chevron" />
+            </button>
           </div>
-          <Status
-            loading={dash.loading}
-            error={dash.error}
-            onRetry={dash.reload}
-          >
-            <ul className="wad-attention">
-              {[
-                [
-                  "Companies awaiting verification",
-                  totals?.pendingVerification,
-                  "verification",
-                ],
-                [
-                  "Listings pending review",
-                  totals?.pendingListings,
-                  "listings",
-                ],
-                ["Open disputes", totals?.openDisputes, "support"],
-                [
-                  "Orders in escrow, unpaid or disputed",
-                  totals?.escrowOrders,
-                  "orders",
-                ],
-              ].map(([label, value, target]) => (
-                <li key={label}>
-                  <button type="button" onClick={() => onNavigate(target)}>
-                    <span>{label}</span>
-                    <strong className={value > 0 ? "wad-hot" : undefined}>
-                      {value ?? "—"}
+          <div className="wad-barsWrap">
+            {barItems.map((item) => {
+              const pct = Math.max(4, Math.round((item.value / barMax) * 100));
+              return (
+                <div key={item.key} className="wad-barRow">
+                  <div className="wad-barHead">
+                    <span>{item.label}</span>
+                    <b>{totals ? item.value : "—"}</b>
+                  </div>
+                  <div className="wad-barTrack">
+                    <span
+                      className="wad-barFill"
+                      style={{
+                        width: `${item.value > 0 ? pct : 0}%`,
+                        background: item.color,
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {walletBalances && (
+            <div className="wad-walletStrip">
+              <div>
+                <span>Available wallet balance</span>
+                <strong>{walletBalances.available ?? 0} SPX</strong>
+              </div>
+              <div>
+                <span>Escrow locked</span>
+                <strong>{walletBalances.escrowLocked ?? 0} SPX</strong>
+              </div>
+              <div>
+                <span>Total SPX purchased</span>
+                <strong>{dash.data?.totalSpxPurchased ?? 0} SPX</strong>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className="db-section db-analyticsMid" aria-label="Operations summary">
+          <div className="db-sectionHead">
+            <div>
+              <h2 className="db-sectionTitle">Operations Queue</h2>
+              <p className="db-sectionSub">Quick jump to pending tasks</p>
+            </div>
+          </div>
+          <ul className="db-tiles">
+            {attentionRows.map((row) => (
+              <li key={row.key}>
+                <button
+                  type="button"
+                  className="db-tile wad-tileBtn"
+                  onClick={() => onNavigate(row.target)}
+                >
+                  <span className="db-tileIcon">
+                    <AdminIcon name={row.icon} />
+                  </span>
+                  <span className="db-tileLabel">{row.label}</span>
+                  <span className="db-tileValue">
+                    <strong className={row.value > 0 ? "wad-hot" : undefined}>
+                      {row.value ?? "—"}
                     </strong>
-                  </button>
-                </li>
-              ))}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="db-section db-fill db-analyticsSide" aria-label="Platform distribution">
+          <div className="db-sectionHead">
+            <div>
+              <h2 className="db-sectionTitle">Platform Mix</h2>
+              <p className="db-sectionSub">Marketplace share</p>
+            </div>
+          </div>
+          <div className="bikia-donutBody">
+            <div className="bikia-donutChart">
+              <svg viewBox="0 0 180 180" aria-hidden="true">
+                <circle cx="90" cy="90" r={r} fill="none" stroke="var(--line)" strokeWidth="18" />
+                {donutTotal > 0 &&
+                  donutSegs.map((seg) => {
+                    const frac = seg.value / donutTotal;
+                    const dash = frac * circ;
+                    const el = (
+                      <circle
+                        key={seg.key}
+                        cx="90"
+                        cy="90"
+                        r={r}
+                        fill="none"
+                        stroke={seg.color}
+                        strokeWidth="18"
+                        strokeDasharray={`${dash} ${circ - dash}`}
+                        strokeDashoffset={-offset}
+                        transform="rotate(-90 90 90)"
+                      />
+                    );
+                    offset += dash;
+                    return el;
+                  })}
+                <text x="90" y="86" textAnchor="middle" className="bikia-donutTotal">
+                  {donutTotal}
+                </text>
+                <text x="90" y="106" textAnchor="middle" className="bikia-donutLabel">
+                  Platform
+                </text>
+              </svg>
+            </div>
+            <ul className="bikia-donutLegend">
+              {donutSegs.map((seg) => {
+                const pct = donutTotal > 0 ? Math.round((seg.value / donutTotal) * 100) : 0;
+                return (
+                  <li key={seg.key}>
+                    <i style={{ background: seg.color }} aria-hidden="true" />
+                    <span className="bikia-donutName">{seg.label}</span>
+                    <b>{seg.value}</b>
+                    <span className="bikia-donutPct">{pct}%</span>
+                  </li>
+                );
+              })}
             </ul>
+          </div>
+        </section>
+      </div>
+
+      <div className="db-bottomGrid">
+        <section className="db-tableCard db-bottomMain" aria-label="Needs attention">
+          <div className="db-tableHead">
+            <div>
+              <h3 className="db-tableTitle">Needs attention</h3>
+              <p className="db-tableSub">Pending moderation, disputes &amp; escrow queues</p>
+            </div>
+            <button type="button" className="db-textLink" onClick={() => onNavigate("reports")}>
+              View reports
+              <AdminIcon name="chevron" />
+            </button>
+          </div>
+          <Status loading={dash.loading} error={dash.error} onRetry={dash.reload}>
+            <div className="db-tableWrap">
+              <table className="db-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Queue</th>
+                    <th scope="col">Count</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {attentionRows.map((row) => (
+                    <tr key={row.key}>
+                      <td>
+                        <div className="db-tableItem">
+                          <span className="db-tableItemName">{row.label}</span>
+                        </div>
+                      </td>
+                      <td>
+                        <strong>{row.value ?? "—"}</strong>
+                      </td>
+                      <td>
+                        <span
+                          className="db-statusPill"
+                          data-tone={Number(row.value) > 0 ? "warning" : "success"}
+                        >
+                          {Number(row.value) > 0 ? "Action needed" : "Clear"}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="db-textLink"
+                          onClick={() => onNavigate(row.target)}
+                        >
+                          Review
+                          <AdminIcon name="chevron" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </Status>
         </section>
-        <section className="seller-panel wad-panel">
-          <div className="wad-panelHead">
-            <h2>Recent platform activity</h2>
+
+        <section className="db-section db-fill db-bottomSide" aria-label="Recent platform activity">
+          <div className="db-sectionHead">
+            <div>
+              <h2 className="db-sectionTitle">Recent platform activity</h2>
+              <p className="db-sectionSub">Latest administrative events</p>
+            </div>
           </div>
-          <Status
-            loading={dash.loading}
-            error={dash.error}
-            onRetry={dash.reload}
-          >
-            {(dash.data?.recentActivity ?? []).length === 0 ? (
+          <Status loading={dash.loading} error={dash.error} onRetry={dash.reload}>
+            {recentActivity.length === 0 ? (
               <Empty>No recent activity.</Empty>
             ) : (
-              <ul className="wad-feed">
-                {dash.data.recentActivity.slice(0, 10).map((entry) => (
-                  <li key={entry.id}>
-                    <div>
-                      <strong>{pretty(entry.action)}</strong>
-                      <span className="wad-muted">
+              <ul className="db-activityList">
+                {recentActivity.slice(0, 7).map((entry) => (
+                  <li key={entry.id} className="db-activity">
+                    <span className="db-activityIcon db-tone_processing">
+                      <AdminIcon name="reports" />
+                    </span>
+                    <div className="db-activityBody">
+                      <p className="db-activityTitle">{pretty(entry.action)}</p>
+                      <p className="db-activityMeta">
                         {entry.resourceType}
                         {entry.actor?.name ? ` · ${entry.actor.name}` : ""}
-                      </span>
+                        {entry.createdAt ? ` · ${date(entry.createdAt)}` : ""}
+                      </p>
                     </div>
-                    <time className="wad-muted">{date(entry.createdAt)}</time>
                   </li>
                 ))}
               </ul>
@@ -985,7 +1324,7 @@ function Overview({ onNavigate }) {
           </Status>
         </section>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -1593,7 +1932,14 @@ const CANCELABLE_AUCTION_STATUSES = [
   "OFFERED_TO_SECOND_BIDDER",
 ];
 
-function buildAdminContent({ onNavigate } = {}) {
+function buildAdminContent({
+  onNavigate,
+  t,
+  theme,
+  language,
+  onThemeChange,
+  onLanguageChange,
+} = {}) {
   return {
     overview: <Overview onNavigate={onNavigate ?? (() => {})} />,
     users: (
@@ -1853,11 +2199,14 @@ function buildAdminContent({ onNavigate } = {}) {
     reports: <Reports />,
     finance: <SiteFinance />,
     wallet: <PlatformWallet />,
-    profile: <ProfileClient />,
     settings: (
-      <Unavailable
-        title="Settings"
-        message="This feature is not available yet. The admin API has no platform settings endpoint."
+      <SettingsSection
+        t={t}
+        theme={theme}
+        language={language}
+        role="PLATFORM_ADMIN"
+        onThemeChange={onThemeChange}
+        onLanguageChange={onLanguageChange}
       />
     ),
   };
@@ -1868,29 +2217,56 @@ export function ManagementPanel({ section }) {
 }
 
 export default function WebsiteAdminDashboard({
-  theme = "dark",
-  language = "en",
+  theme,
+  language,
   roleLabel = "Website admin dashboard",
   t,
+  onThemeChange,
+  onLanguageChange,
 }) {
+  const prefs = usePreferences();
+  const resolvedT = t ?? prefs.t;
+  const resolvedTheme = theme ?? prefs.theme;
+  const resolvedLanguage = language ?? prefs.lang;
+  const resolvedThemeChange =
+    onThemeChange ??
+    ((next, event) => runThemeTransition(() => prefs.setTheme(next), event));
+  const resolvedLangChange = onLanguageChange ?? prefs.setLang;
   const [active, setActive] = useState("overview");
   const title = NAV.find(([id]) => id === active)?.[1] ?? "Overview";
-  const content = buildAdminContent({ onNavigate: setActive });
+  const content = buildAdminContent({
+    onNavigate: setActive,
+    t: resolvedT,
+    theme: resolvedTheme,
+    language: resolvedLanguage,
+    onThemeChange: resolvedThemeChange,
+    onLanguageChange: resolvedLangChange,
+  });
 
   return (
     <AdminDockShell
       active={active}
       onNavigate={setActive}
       onLogout={submitLogout}
-      t={t}
-      language={language}
-      theme={theme}
+      t={resolvedT}
+      language={resolvedLanguage}
+      theme={resolvedTheme}
       roleLabel={roleLabel}
     >
-      <DashboardSection title={title} subtitle={roleLabel}>
-        <p className="wad-intro">{INFO[active]}</p>
+      <div className="db-root">
+        <header className="db-header">
+          <div className="db-titleRow">
+            <AdminTitle title={title} />
+            <RoleBadge t={resolvedT} role="PLATFORM_ADMIN" />
+          </div>
+          <div className="db-headerActions">
+            <LanguageSwitch />
+            <ThemeToggle />
+          </div>
+        </header>
+        {INFO[active] && <p className="wad-intro">{INFO[active]}</p>}
         {content[active]}
-      </DashboardSection>
+      </div>
     </AdminDockShell>
   );
 }

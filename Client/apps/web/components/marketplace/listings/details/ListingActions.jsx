@@ -12,6 +12,7 @@ import { getSessionUser, useCompanyVerified } from '@/lib/auth/client';
 import { useLoginGate } from '@/components/auth/LoginGate';
 import { useVerificationGate } from '@/components/auth/VerificationGate';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import FlairButton from '@bikia/ui/FlairButton';
 import InspectionAction from '@/components/marketplace/shared/InspectionAction/InspectionAction';
 import { logAction } from '@/lib/log';
 import styles from './ListingDetails.module.css';
@@ -188,10 +189,10 @@ export default function ListingActions({ listing, viewerInspection }) {
 
       {canManage ? (
         <div className={styles.actionStack}>
-          <Link href={`/listings/${encodeURIComponent(listing.id)}/edit`} className={styles.primaryBtn}>
+          <FlairButton href={`/listings/${encodeURIComponent(listing.id)}/edit`} className={styles.primaryBtn}>
             {t('listings.manage.edit')}
-          </Link>
-          <button
+          </FlairButton>
+          <FlairButton
             type="button"
             className={styles.dangerBtn}
             onClick={() => {
@@ -200,7 +201,7 @@ export default function ListingActions({ listing, viewerInspection }) {
             }}
           >
             {t('listings.manage.delete')}
-          </button>
+          </FlairButton>
           {deleteOpen &&
             createPortal(
               <div
@@ -219,17 +220,17 @@ export default function ListingActions({ listing, viewerInspection }) {
                   <p className={styles.notesCalloutText}>{t('listings.manage.deleteText')}</p>
                   {deleteError && <p className={styles.feedbackError}>{deleteError}</p>}
                   <div className={styles.actionStack}>
-                    <button type="button" className={styles.dangerBtn} disabled={deleting} onClick={confirmDelete}>
+                    <FlairButton type="button" className={styles.dangerBtn} disabled={deleting} onClick={confirmDelete}>
                       {deleting ? t('listings.manage.deleting') : t('listings.manage.confirmDelete')}
-                    </button>
-                    <button
+                    </FlairButton>
+                    <FlairButton
                       type="button"
                       className={styles.secondaryBtn}
                       disabled={deleting}
                       onClick={() => setDeleteOpen(false)}
                     >
                       {t('listings.manage.keep')}
-                    </button>
+                    </FlairButton>
                   </div>
                 </div>
               </div>,
@@ -321,13 +322,13 @@ export default function ListingActions({ listing, viewerInspection }) {
           {buyError && <p className={styles.feedbackError}>{buyError}</p>}
 
           <span title={unverified ? t('listings.lockedVerification') : undefined}>
-            <button
+            <FlairButton
               type="submit"
               className={styles.primaryBtn}
               disabled={unverified || buyState === 'sending' || buyState === 'sent'}
             >
               {buyState === 'sending' ? t('orders.sending') : t('listings.buy')}
-            </button>
+            </FlairButton>
           </span>
 
           <InspectionAction title={listing.title} inspection={viewerInspection} onRequest={requestInspection} />

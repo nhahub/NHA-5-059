@@ -12,7 +12,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px clamp(16px, 4vw, 48px);
+    padding: 18px 48px;
 }
 
 .logo { display: inline-flex; text-decoration: none; }
@@ -129,7 +129,7 @@
     color: var(--ink, #e8edf5);
 }
 
-.itemTitle { font-size: clamp(18px, 3.4vw, 24px); margin: 0 0 6px; }
+.itemTitle { font-size: 24px; margin: 0 0 6px; }
 .statusLine { font-size: 15px; font-weight: 600; color: #53bdeb; }
 
 .steps {

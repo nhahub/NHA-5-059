@@ -235,7 +235,7 @@ function buildView(metric, stats, format) {
       primaryValue: number(stats.pendingRequests ?? 0),
       secondaryLabel: t('bd.stat.orders'),
       secondaryValue: number((stats.sellerRequests ?? []).length),
-      series: weekly.map((point) => Number(point.requests ?? 0)),
+      series: monthly.map((point) => Number(point.requests ?? 0)),
       facts: [
         { label: t('bd.stat.requests'), value: number(stats.pendingRequests ?? 0) },
         { label: t('bd.stat.orders'), value: number((stats.sellerRequests ?? []).length) },
@@ -496,7 +496,7 @@ export default function StatDetailsClient({ metric }) {
     setLoading(true);
     setError('');
     try {
-      const response = await getDashboardStats({ fresh: true });
+      const response = await getDashboardStats();
       setStats(response?.data ?? null);
     } catch (err) {
       if (err?.status === 401) {
@@ -528,9 +528,9 @@ export default function StatDetailsClient({ metric }) {
   const view = stats ? buildView(activeMetric, stats, format) : null;
 
   return (
-    <main className="db-statsPage">
+    <main className="db-statsPage db-root">
       <div className="db-statsTop">
-        <Link href="/dashboard" className="db-actionBtn">{t('bd.nav.home')}</Link>
+        <Link href="/dashboard" className="db-actionBtn">{`← ${t('bd.nav.home')}`}</Link>
         {view?.section && (
           <Link href={`/dashboard?section=${view.section}`} className="db-actionBtn db-actionPrimary">{t('bd.req.viewAll')}</Link>
         )}

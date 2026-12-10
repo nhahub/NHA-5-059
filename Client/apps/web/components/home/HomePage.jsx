@@ -4,8 +4,6 @@ import { getLang, getT } from '@/lib/i18n/server';
 import {
   AuctionsSection,
   FeaturedSection,
-  MaterialsSection,
-  StatsSection,
 } from './HomeLiveSections';
 import {
   BuyerSellerSection,
@@ -53,35 +51,6 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <aside className={styles.exchangeCard} aria-label={isAr ? 'ملخص منصة التداول' : 'BIKIA Exchange Overview'}>
-              <div className={styles.exHead}>
-                <span className={styles.exBadge}>
-                  <span className={styles.exLiveDot} aria-hidden="true" />
-                  {isAr ? 'بورصة الفوائض الصناعية' : 'BIKIA EXCHANGE · LIVE'}
-                </span>
-                <span className={styles.exCode}>EG-IND</span>
-              </div>
-
-              <div className={styles.exRateBox}>
-                <span className={styles.exRateLabel}>{isAr ? 'وحدة التسوية المحمية' : 'Protected Settlement Unit'}</span>
-                <strong className={styles.exRateVal}>1 EGP = 1.00 SPX</strong>
-              </div>
-
-              <dl className={styles.exMetrics}>
-                <div>
-                  <dt>{isAr ? 'حماية الضمان المالي' : 'Escrow Protection'}</dt>
-                  <dd className={styles.exOk}>{isAr ? 'مفعل · فحص قبل التحرير' : 'Active · Inspection-gated'}</dd>
-                </div>
-                <div>
-                  <dt>{isAr ? 'نماذج التداول' : 'Lot Models'}</dt>
-                  <dd>{isAr ? 'ثابت · تجزئة MOQ · مزادات' : 'Fixed · Dynamic MOQ · Auction'}</dd>
-                </div>
-                <div>
-                  <dt>{isAr ? 'القطاعات المعتمدة' : 'Core Materials'}</dt>
-                  <dd>{isAr ? 'معادن · بوليمرات · نحاس · ورق' : 'Metals · Polymers · Copper · Kraft'}</dd>
-                </div>
-              </dl>
-            </aside>
           </div>
 
           <div className={styles.trustStrip}>
@@ -101,8 +70,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Suspense fallback={null}><StatsSection /></Suspense>
-      <Suspense fallback={null}><MaterialsSection /></Suspense>
       <Suspense fallback={null}><FeaturedSection /></Suspense>
       <Suspense fallback={null}><HowSection /></Suspense>
       <Suspense fallback={null}><BuyerSellerSection /></Suspense>

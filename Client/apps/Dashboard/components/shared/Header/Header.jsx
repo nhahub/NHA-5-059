@@ -6,13 +6,7 @@ import RoleBadge from '../RoleBadge/RoleBadge';
 import './Header.css';
 
 const SETTINGS_SECTIONS = [
-  { key: 'account', titleKey: 'dash.settings.section.account' },
-  { key: 'business', titleKey: 'dash.settings.section.business' },
-  { key: 'security', titleKey: 'dash.settings.section.security' },
-  { key: 'shipping', titleKey: 'dash.settings.section.shipping' },
-  { key: 'payment', titleKey: 'dash.settings.section.payment' },
   { key: 'appearance', titleKey: 'dash.settings.section.appearance' },
-  { key: 'privacy', titleKey: 'dash.settings.section.privacy' },
 ];
 
 function DashboardTitle({ title }) {
@@ -83,11 +77,11 @@ function SettingsField({ label, name, value = '', type = 'text', full = false, p
   );
 }
 
-function SettingsSelect({ label, name, value = '', options, full = false }) {
+function SettingsSelect({ label, name, value = '', options, full = false, onChange }) {
   return (
     <label className={`seller-settings-field${full ? ' seller-settings-full' : ''}`}>
       <span>{label}</span>
-      <select name={name} defaultValue={value ?? ''}>
+      <select name={name} defaultValue={value ?? ''} onChange={onChange}>
         {options.map(([optionValue, optionLabel]) => <option key={optionValue} value={optionValue}>{optionLabel}</option>)}
       </select>
     </label>
@@ -115,7 +109,19 @@ function SettingsToggle({ label, name, checked = false, hint = '' }) {
   );
 }
 
-function SettingsPanel({ activeSection, values, t, theme, language, role, canEditBusiness, avatarSrc, onChoosePhoto }) {
+function SettingsPanel({
+  activeSection,
+  values,
+  t,
+  theme,
+  language,
+  role,
+  canEditBusiness,
+  avatarSrc,
+  onChoosePhoto,
+  onLanguageChange,
+  onThemeChange,
+}) {
   if (activeSection === 'account') {
     return (
       <>
@@ -267,30 +273,28 @@ function SettingsPanel({ activeSection, values, t, theme, language, role, canEdi
 
   if (activeSection === 'appearance') {
     return (
-      <>
-        <div className="seller-settings-grid">
-          <SettingsSelect
-            label={t('dash.settings.language')}
-            name="language"
-            value={language}
-            options={[
-              ['ar', t('common.arabic')],
-              ['en', t('common.english')],
-            ]}
-          />
-          <SettingsSelect label={t('dash.settings.appearance')} name="theme" value={theme} options={[['light', t('dash.settings.lightMode')], ['dark', t('dash.settings.darkMode')]]} />
-          <SettingsSelect
-            label={t('dash.settings.density')}
-            name="density"
-            value={values.density ?? 'comfortable'}
-            options={[
-              ['comfortable', t('dash.settings.comfortable')],
-              ['compact', t('dash.settings.compact')],
-            ]}
-          />
-          <SettingsSelect label={t('dash.settings.itemsPerPage')} name="perPage" value={values.perPage ?? '20'} options={[['10', '10'], ['20', '20'], ['50', '50']]} />
-        </div>
-      </>
+      <div className="seller-settings-grid">
+        <SettingsSelect
+          label={t('dash.settings.language')}
+          name="language"
+          value={language}
+          onChange={(event) => onLanguageChange?.(event.target.value)}
+          options={[
+            ['ar', t('common.arabic')],
+            ['en', t('common.english')],
+          ]}
+        />
+        <SettingsSelect
+          label={t('dash.settings.appearance')}
+          name="theme"
+          value={theme}
+          onChange={(event) => onThemeChange?.(event.target.value, event)}
+          options={[
+            ['light', t('dash.settings.lightMode')],
+            ['dark', t('dash.settings.darkMode')],
+          ]}
+        />
+      </div>
     );
   }
 
@@ -325,7 +329,7 @@ export function SettingsSection({
   onLanguageChange,
   onSave,
 }) {
-  const [activeSection, setActiveSection] = useState('account');
+  const [activeSection, setActiveSection] = useState('appearance');
   const [savedSettings, setSavedSettings] = useState(settings);
   const [avatarSrc, setAvatarSrc] = useState(settings?.account?.avatar ?? settings?.account?.photo ?? '');
   const [avatarFile, setAvatarFile] = useState(null);
@@ -404,34 +408,17 @@ export function SettingsSection({
   };
 
   return (
-    <div className="seller-settings-layout">
-      <nav className="seller-settings-nav" aria-label={t('dash.settings.title')}>
-        {SETTINGS_SECTIONS.map((section) => (
-          <button key={section.key} type="button" className="seller-settings-nav-button" data-active={section.key === activeSection || undefined} onClick={() => { setSaveNotice({ kind: '', text: '' }); setActiveSection(section.key); }}>
-            {t(section.titleKey)}
-          </button>
-        ))}
-      </nav>
-      <form ref={formRef} key={`${activeSection}-${language}-${theme}-${JSON.stringify(values)}`} className="seller-panel seller-settings-panel" onSubmit={saveSettings}>
-        <div className="seller-settings-heading">
-          <h2>{t(active.titleKey)}</h2>
-        </div>
-        <input ref={photoInput} type="file" accept="image/*" hidden onChange={changePhoto} />
-        <SettingsPanel activeSection={activeSection} values={values} t={t} theme={theme} language={language} role={role} canEditBusiness={canEditBusiness} avatarSrc={avatarSrc} onChoosePhoto={choosePhoto} />
-        {saveNotice.text && (
-          <p className={`db-notice ${saveNotice.kind === 'error' ? 'db-notice_error' : 'db-notice_ok'}`} role="status">
-            {saveNotice.text}
-          </p>
-        )}
-        <div className="seller-settings-actions">
-          <FlairButton type="button" className="seller-flair-button seller-flair-soft" onClick={() => formRef.current?.reset()}>
-            {t('common.cancel')}
-          </FlairButton>
-          <FlairButton type="submit" className="seller-flair-button" disabled={!canSave}>
-            {saving ? t('prof.saving') : t('dash.seller.save')}
-          </FlairButton>
-        </div>
-      </form>
-    </div>
+    <form ref={formRef} key={`${activeSection}-${language}-${theme}-${JSON.stringify(values)}`} className="seller-panel seller-settings-panel" onSubmit={saveSettings}>
+      <div className="seller-settings-heading">
+        <h2>{t(active.titleKey)}</h2>
+      </div>
+      <input ref={photoInput} type="file" accept="image/*" hidden onChange={changePhoto} />
+      <SettingsPanel activeSection={activeSection} values={values} t={t} theme={theme} language={language} role={role} canEditBusiness={canEditBusiness} avatarSrc={avatarSrc} onChoosePhoto={choosePhoto} onLanguageChange={onLanguageChange} onThemeChange={onThemeChange} />
+      {saveNotice.text && (
+        <p className={`db-notice ${saveNotice.kind === 'error' ? 'db-notice_error' : 'db-notice_ok'}`} role="status">
+          {saveNotice.text}
+        </p>
+      )}
+    </form>
   );
 }

@@ -1,4 +1,4 @@
-﻿.seller-actions,
+.seller-actions,
 .seller-profile-actions {
   display: flex;
   flex-wrap: wrap;
@@ -10,16 +10,11 @@
 .seller-profile button {
   min-height: 40px;
   padding: 0 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line, var(--line));
   border-radius: 10px;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-}
-
-html[data-theme='light'] .seller-actions button,
-html[data-theme='light'] .seller-profile button {
+  background: var(--card);
   color: var(--ink);
+  font: inherit;
 }
 
 .seller-actions button:disabled {
@@ -105,12 +100,8 @@ html[data-theme='light'] .seller-profile button {
 }
 
 .seller-field input:disabled {
-  color: #fff;
-  opacity: 0.8;
-}
-
-html[data-theme='light'] .seller-field input:disabled {
   color: var(--ink);
+  opacity: 0.72;
 }
 
 .seller-profile-actions {
@@ -400,45 +391,85 @@ html[data-theme='light'] .seller-settings-info dt {
 }
 
 .role-badge {
-  --role-color: var(--neon-soft);
+  --role-color: var(--neon);
   display: inline-flex;
   align-items: center;
-  padding: 7px 16px;
-  border: 1px solid color-mix(in srgb, var(--role-color) 45%, transparent);
-  border-radius: 12px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--role-color) 38%, transparent);
+  border-radius: 999px;
   background: color-mix(in srgb, var(--role-color) 14%, transparent);
   color: var(--role-color);
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .role-badge[data-role='SELLER'],
 .role-badge[data-role='SELLER_BUYER'] {
-  --role-color: #5EA8E0;
+  --role-color: #6EB2DE;
 }
 
 .role-badge[data-role='BUYER'] {
-  --role-color: #58b8ff;
+  --role-color: #58B8FF;
 }
 
 .role-badge[data-role='COMPANY_OWNER'],
 .role-badge[data-role='OWNER_COMPANY'],
 .role-badge[data-role='OWNER'] {
-  --role-color: #f5c451;
+  --role-color: #E2AE4B;
 }
 
 .role-badge[data-role='COMPANY_ADMIN'],
 .role-badge[data-role='ADMIN_COMPANY'],
 .role-badge[data-role='ADMIN_WEBSITE'],
 .role-badge[data-role='PLATFORM_ADMIN'],
-.role-badge[data-role='ADMIN'],
+.role-badge[data-role='ADMIN'] {
+  --role-color: #6EB2DE;
+}
+
 .role-badge[data-role='SUPPORT'] {
-  --role-color: #c792ea;
+  --role-color: #52C98A;
 }
 
 .role-badge[data-role='DRIVER'] {
-  --role-color: #ff9d76;
+  --role-color: #F29C6B;
+}
+
+[data-theme='light'] .role-badge {
+  --role-color: #0A0E14;
+  border-color: color-mix(in srgb, var(--role-color) 28%, transparent);
+  background: color-mix(in srgb, var(--role-color) 10%, #FFFFFF);
+}
+
+[data-theme='light'] .role-badge[data-role='SELLER'],
+[data-theme='light'] .role-badge[data-role='SELLER_BUYER'] {
+  --role-color: #0E4D80;
+}
+
+[data-theme='light'] .role-badge[data-role='BUYER'] {
+  --role-color: #0369A1;
+}
+
+[data-theme='light'] .role-badge[data-role='COMPANY_OWNER'],
+[data-theme='light'] .role-badge[data-role='OWNER_COMPANY'],
+[data-theme='light'] .role-badge[data-role='OWNER'] {
+  --role-color: #9A5B06;
+}
+
+[data-theme='light'] .role-badge[data-role='COMPANY_ADMIN'],
+[data-theme='light'] .role-badge[data-role='ADMIN_COMPANY'],
+[data-theme='light'] .role-badge[data-role='ADMIN_WEBSITE'],
+[data-theme='light'] .role-badge[data-role='PLATFORM_ADMIN'],
+[data-theme='light'] .role-badge[data-role='ADMIN'] {
+  --role-color: #0A0E14;
+}
+
+[data-theme='light'] .role-badge[data-role='SUPPORT'] {
+  --role-color: #0F766E;
+}
+
+[data-theme='light'] .role-badge[data-role='DRIVER'] {
+  --role-color: #B45309;
 }
 
 .seller-profile-heading {

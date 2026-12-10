@@ -1,35 +1,135 @@
 ﻿/* Delivery & Pickup â€“ uses the dashboard tokens (theme.css) and the .db-* card language. */
 .dp-root {
-    --warn: #f5c451;
-    --bad: #ff7f7f;
-    --info: #6cb4e8;
+    --warn: var(--warning);
+    --bad: var(--err);
+    --info: var(--neon);
     display: grid;
     gap: 20px;
     min-width: 0;
 }
 
 [data-theme="light"] .dp-root {
-    --warn: #a9740d;
-    --bad: #c2371f;
-    --info: #1f6ea8;
+    --warn: var(--warning);
+    --bad: var(--err);
+    --info: var(--neon);
+}
+
+.dp-topBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
 }
 
 .dp-intro {
-    margin: -8px 0 0;
+    margin: 0;
     color: var(--mut);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 620px;
+}
+
+.dp-modeSwitch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.dp-switchBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--mut);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.dp-switchBtn:hover {
+    color: var(--ink-strong);
+}
+
+.dp-switchBtnOn {
+    background: var(--neon-fill);
+    color: var(--neon-fill-ink);
+}
+
+.dp-stepsHorizontal {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dp-stepItem {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.dp-stepDotWrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dp-stepNum {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent2);
+    background: color-mix(in srgb, var(--accent2) 14%, transparent);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+@media (max-width: 720px) {
+    .dp-stepsHorizontal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.dp-summaryGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.dp-summaryGrid .dp-legendTitle {
+    margin-block-start: 0;
+}
+
+@media (max-width: 820px) {
+    .dp-summaryGrid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .dp-card {
     min-width: 0;
-    padding: clamp(18px, 2.2vw, 26px);
+    padding: clamp(18px, 2.2vw, 24px);
     border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--dash-card);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .035) inset, 0 12px 30px -20px rgba(0, 0, 0, .55);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--card-shadow);
 }
 
 .dp-cardHead {
@@ -99,7 +199,7 @@
 
 .dp-modeOn .dp-modeIcon {
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0A0E14);
+    color: var(--neon-fill-ink, #0c2417);
 }
 
 .dp-modeText {
@@ -260,9 +360,10 @@
 }
 
 .dp-primary {
-    border: 0;
-    background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0A0E14);
+    border: 1px solid var(--accent2);
+    border-radius: 10px;
+    background: var(--accent2);
+    color: var(--accent2-ink);
 }
 
 .dp-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -413,7 +514,7 @@
 
 .dp-filterOn {
     background: var(--neon-fill);
-    color: var(--neon-fill-ink, #0A0E14);
+    color: var(--neon-fill-ink, #0c2417);
 }
 
 .dp-tableWrap {

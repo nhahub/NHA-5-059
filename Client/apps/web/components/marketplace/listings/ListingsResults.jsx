@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createDemandAlert, parseDemandQuery } from '@/api/listings';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import FlairButton from '@bikia/ui/FlairButton';
 import ListingCard from './ListingCard';
 import styles from './listings.module.css';
 
@@ -128,9 +129,9 @@ export default function ListingsResults({ results = [], filtered, filters = null
 
       {filtered && query && !parsing && materialLabel && (
         <div className={styles.alertWrap}>
-          <button type="button" className={styles.alertBtn} onClick={handleNotifyMe} disabled={alertState === 'loading' || alertState === 'done'}>
+          <FlairButton type="button" className={styles.alertBtn} onClick={handleNotifyMe} disabled={alertState === 'loading' || alertState === 'done'}>
             {btnText}
-          </button>
+          </FlairButton>
 
           {alertMessage && (
             <p className={alertState === 'error' ? styles.alertErr : styles.alertOk}>

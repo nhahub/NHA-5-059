@@ -163,7 +163,7 @@ function buildReceiptHtml({ data, lang, autoPrint = true }) {
 <style>
   body{font-family:Arial,Helvetica,sans-serif;background:#e5e7eb;margin:0;padding:32px 16px;color:#111;}
   .sheet{max-width:380px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:28px 26px 0;position:relative;}
-  .brand{font-size:20px;font-weight:800;letter-spacing:.12em;color:#14532d;text-align:center;}
+  .brand{font-size:20px;font-weight:800;letter-spacing:.12em;color:#001D39;text-align:center;}
   .sub{text-align:center;font-size:11px;color:#6b7280;letter-spacing:.2em;margin-top:4px;}
   .rule{border-top:1px dashed #d1d5db;margin:16px 0;}
   table{width:100%;border-collapse:collapse;}

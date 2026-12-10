@@ -26,12 +26,16 @@
     --p-hm-2: #006d32;
     --p-hm-3: #266FA6;
     --p-hm-4: #3990D3;
-    margin: -55px 0;
+    margin: 0;
     background: var(--p-surface);
     border: 1px solid var(--p-border);
     border-radius: 18px;
     overflow: hidden;
     box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.55);
+}
+
+.pageWrap .profileCard {
+    margin: -55px 0;
 }
 
 :global([data-theme="light"]) .profileCard {
@@ -67,7 +71,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    font-size: clamp(44px, 7vw, 84px);
+    font-size: 84px;
     font-weight: 900;
     letter-spacing: 0.22em;
     color: rgba(255, 255, 255, 0.06);

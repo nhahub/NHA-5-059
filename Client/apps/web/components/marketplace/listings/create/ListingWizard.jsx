@@ -423,13 +423,13 @@ export default function ListingWizard() {
                   {t('listings.new.prev')}
                 </FlairButton>
               ) : (
-                <Link href="/listings" className={s.prev}>
+                <FlairButton href="/listings" className={s.prev}>
                   {t('listings.new.success.back')}
-                </Link>
+                </FlairButton>
               )}
-              <button type="button" className={s.draft} onClick={saveDraft} disabled={savingDraft || sending}>
+              <FlairButton type="button" className={s.draft} onClick={saveDraft} disabled={savingDraft || sending}>
                 {savingDraft ? t('listings.new.savingDraft') : t('listings.new.saveDraft')}
-              </button>
+              </FlairButton>
               {step < STEP_COUNT ? (
                 <FlairButton type="button" className={s.primary} onClick={next}>
                   {fromReview ? t('listings.new.backToReview') : t('listings.new.next')}

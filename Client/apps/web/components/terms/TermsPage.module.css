@@ -30,7 +30,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(132px, 17vw, 196px) clamp(22px, 7vw, 100px) clamp(54px, 8vw, 96px);
+  padding: 196px 100px 96px;
   border-bottom: 1px solid var(--line);
   background:
     radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--neon) 13%, transparent), transparent 34%),
@@ -79,7 +79,7 @@
 .title {
   margin: 0;
   color: var(--ink-strong);
-  font-size: clamp(42px, 7.2vw, 82px);
+  font-size: 82px;
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -.045em;
@@ -88,7 +88,7 @@
 .alternateTitle {
   margin: 10px 0 0;
   color: var(--neon-soft);
-  font-size: clamp(21px, 3vw, 32px);
+  font-size: 32px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -97,7 +97,7 @@
   max-width: 66ch;
   margin: 24px 0 0;
   color: var(--ink-soft);
-  font-size: clamp(17px, 1.8vw, 20px);
+  font-size: 20px;
   line-height: 1.75;
 }
 
@@ -131,8 +131,8 @@
 .heroOrb {
   position: absolute;
   inset-block-start: 22%;
-  inset-inline-end: clamp(24px, 9vw, 145px);
-  width: clamp(84px, 14vw, 178px);
+  inset-inline-end: 145px;
+  width: 178px;
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--neon) 26%, transparent);
   border-radius: 50%;
@@ -162,10 +162,10 @@
   display: grid;
   grid-template-columns: minmax(210px, 270px) minmax(0, 780px);
   align-items: start;
-  gap: clamp(35px, 6vw, 90px);
+  gap: 90px;
   max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(48px, 7vw, 86px) clamp(22px, 5vw, 64px) clamp(82px, 10vw, 128px);
+  padding: 86px 64px 128px;
 }
 
 .sidebar {
@@ -236,9 +236,9 @@
 .article {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
-  gap: clamp(14px, 2.4vw, 28px);
-  padding: 0 0 clamp(30px, 4vw, 46px);
-  margin: 0 0 clamp(30px, 4vw, 46px);
+  gap: 28px;
+  padding: 0 0 46px;
+  margin: 0 0 46px;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 96px;
 }
@@ -266,7 +266,7 @@
 .article h2 {
   margin: 3px 0 16px;
   color: var(--ink-strong);
-  font-size: clamp(22px, 2.7vw, 30px);
+  font-size: 30px;
   font-weight: 750;
   line-height: 1.3;
 }
@@ -274,7 +274,7 @@
 .article p {
   margin: 0 0 13px;
   color: var(--ink-soft);
-  font-size: clamp(15px, 1.35vw, 17px);
+  font-size: 17px;
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
@@ -282,35 +282,6 @@
 .article p:last-child { margin-bottom: 0; }
 
 .mobileContents { display: none; }
-
-.backToTop {
-  position: fixed;
-  z-index: 90;
-  inset-inline-end: clamp(16px, 3vw, 32px);
-  inset-block-end: max(20px, env(safe-area-inset-bottom));
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 15px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 90%, transparent);
-  color: var(--ink);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(8px);
-  pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease, border-color .2s ease;
-  backdrop-filter: blur(12px);
-}
-
-.backToTop[data-visible] { opacity: 1; transform: none; pointer-events: auto; }
-.backToTop:hover { border-color: var(--neon); }
-.backToTop span { color: var(--neon-soft); font-size: 17px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes float { to { transform: translate3d(0, 18px, 0) rotate(4deg); } }
@@ -353,20 +324,16 @@
   .article { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
   .sectionNumber { width: 32px; height: 32px; border-radius: 9px; font-size: 10px; }
   .article h2 { margin-top: 1px; }
-  .backToTop { padding: 11px; }
-  .backToTop:not([data-visible]) { opacity: 0; }
-  .backToTop { font-size: 0; }
-  .backToTop span { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :global(html:has([data-terms-page], [data-privacy-page])) { scroll-behavior: auto; }
   .heroInner, .heroGlow, .heroOrb { animation: none; }
-  .backToTop, .sidebar nav a, .mobileContents nav a { transition: none; }
+  .sidebar nav a, .mobileContents nav a { transition: none; }
 }
 
 @media print {
-  .progressTrack, .heroGlow, .heroOrb, .sidebar, .mobileContents, .backToTop { display: none !important; }
+  .progressTrack, .heroGlow, .heroOrb, .sidebar, .mobileContents { display: none !important; }
   .page { background: #fff; color: #111; }
   .hero { padding: 24px 0; background: #fff; color: #111; }
   .heroInner { max-width: none; animation: none; }

@@ -40,7 +40,9 @@ export default function BuyerSellerDashboard({
   header,
   statsGrid,
   performanceChart,
+  breakdownCard,
   monthlyActivity,
+  recentListings,
   recentActivity,
   incomingRequests,
   buyerOrdersPreview,
@@ -49,13 +51,19 @@ export default function BuyerSellerDashboard({
     <div className="db-root">
       {header}
       {statsGrid}
-      {performanceChart}
-      {monthlyActivity}
-      <div className="db-twoCol">
-        {recentActivity}
-        {incomingRequests}
+      <div className="db-analyticsGrid">
+        <div className="db-analyticsMain">{performanceChart}</div>
+        <div className="db-analyticsMid">{monthlyActivity}</div>
+        <div className="db-analyticsSide">{breakdownCard}</div>
       </div>
-      {buyerOrdersPreview}
+      <div className="db-bottomGrid">
+        <div className="db-bottomMain">{recentListings}</div>
+        <div className="db-bottomSide">{recentActivity}</div>
+      </div>
+      <div className="db-twoCol">
+        {incomingRequests}
+        {buyerOrdersPreview}
+      </div>
     </div>
   );
 }

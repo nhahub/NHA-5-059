@@ -40,8 +40,8 @@
 
 .panel {
     position: fixed;
-    inset-inline-start: 20px;
-    inset-block-end: 20px;
+    right: 16px;
+    bottom: 84px;
     z-index: 80;
     display: grid;
     grid-template-rows: auto 1fr auto;

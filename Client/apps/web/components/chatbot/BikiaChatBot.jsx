@@ -242,8 +242,17 @@ export default function BikiaChatBot() {
     walkTimer.current = window.setTimeout(() => {
       setWalking(false);
       setOpen(true);
+      window.dispatchEvent(new CustomEvent('bikia:fab-open', { detail: 'chatbot' }));
     }, 1650);
   };
+
+  useEffect(() => {
+    const onFabOpen = (event) => {
+      if (event.detail !== 'chatbot') setOpen(false);
+    };
+    window.addEventListener('bikia:fab-open', onFabOpen);
+    return () => window.removeEventListener('bikia:fab-open', onFabOpen);
+  }, []);
 
   useEffect(() => {
     setMessages((prev) =>

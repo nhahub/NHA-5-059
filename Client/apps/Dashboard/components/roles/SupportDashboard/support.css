@@ -5,6 +5,48 @@
   color: var(--ink);
 }
 
+.sup-barsWrap {
+  display: grid;
+  gap: 14px;
+}
+
+.sup-barRow {
+  display: grid;
+  gap: 6px;
+}
+
+.sup-barHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sup-barHead span {
+  color: var(--mut);
+  font-weight: 600;
+}
+
+.sup-barHead b {
+  color: var(--ink-strong, var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+
+.sup-barTrack {
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--dash-soft, var(--panel));
+  overflow: hidden;
+}
+
+.sup-barFill {
+  display: block;
+  block-size: 100%;
+  border-radius: 999px;
+  transition: width .4s ease;
+}
+
 .sup-muted {
   color: var(--mut);
   font-size: 14px;
@@ -80,7 +122,11 @@
 .sup-tk-panel {
   display: grid;
   gap: 14px;
-  padding: 16px;
+  padding: 20px;
+  border: 1px solid var(--card-border, var(--line));
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
 
 .sup-ticketTable {
@@ -126,18 +172,19 @@
 }
 .sup-tk-tabOn,
 .sup-tk-tabOn:hover {
-  background: color-mix(in srgb, var(--neon, #2f6fed) 10%, var(--card, #fff));
-  border-color: var(--neon, #2f6fed);
-  color: var(--neon, #2f6fed);
+  background: var(--neon-fill, var(--neon));
+  border-color: var(--neon-fill, var(--neon));
+  color: var(--neon-fill-ink, #fff);
   box-shadow: none;
 }
 
 .sup-tk-search {
   width: 100%;
-  padding: 9px 12px;
+  min-height: 42px;
+  padding: 9px 14px;
   border-radius: 10px;
   border: 1px solid var(--field-line, var(--line));
-  background: var(--field-bg-soft, transparent);
+  background: var(--field-bg, var(--card));
   color: var(--ink);
   font-size: 14px;
 }
@@ -649,8 +696,8 @@
 }
 .sup-bubbleMine {
   align-self: flex-end;
-  background: color-mix(in srgb, var(--neon, #6EB2DE) 14%, transparent);
-  border-color: color-mix(in srgb, var(--neon, #6EB2DE) 45%, transparent);
+  background: color-mix(in srgb, var(--neon, #98e442) 14%, transparent);
+  border-color: color-mix(in srgb, var(--neon, #98e442) 45%, transparent);
 }
 .sup-bubbleInternal {
   align-self: flex-end;
@@ -704,9 +751,9 @@
 
 .sup-tk-filterOn,
 .sup-tk-filterOn:hover {
-  background: color-mix(in srgb, var(--neon, #2f6fed) 10%, var(--card, #fff));
-  border-color: var(--neon, #2f6fed);
-  color: var(--neon, #2f6fed);
+  background: var(--neon-fill, var(--neon));
+  border-color: var(--neon-fill, var(--neon));
+  color: var(--neon-fill-ink, #fff);
   box-shadow: none;
 }
 

@@ -5,29 +5,14 @@ import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { submitLogout } from '@/lib/auth/client';
 import { PROFILE_EVENT, reloadProfileUpdate } from '@/lib/profile-update';
 import { Icon } from './Icons';
+import FlairButton from '@bikia/ui/FlairButton';
 import RoleBadge, { roleText } from '../../../Dashboard/components/shared/RoleBadge/RoleBadge';
 import styles from './Navbar.module.css';
 
 export const PROFILE_ITEMS = [
   { id: 'dashboard', href: '/dashboard?section=home', labelKey: 'nav.dashboard', icon: 'dashboard' },
-  { id: 'orders', href: '/dashboard?section=orders', labelKey: 'ord.title', fallback: 'Orders', icon: 'package' },
-  { id: 'wallet', href: '/dashboard?section=wallet', labelKey: 'wallet.title', fallback: 'Wallet', icon: 'money' },
   { id: 'profile', href: '/dashboard?section=profile', labelKey: 'nav.myProfile', icon: 'user' },
-  { id: 'settings', href: '/dashboard?section=settings', labelKey: 'nav.settings', icon: 'settings' },
 ];
-
-function resolveItemLabel(t, item) {
-  const val = t(item.labelKey);
-  if (val && val !== item.labelKey) return val;
-  return item.fallback || item.id;
-}
-
-function initialsFor(name = '') {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return 'BK';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0] ?? ''}${parts[1][0] ?? ''}`.toUpperCase();
-}
 
 function onPanelKeyDown(e) {
   const items = [...e.currentTarget.querySelectorAll('[role="menuitem"]')];
@@ -44,35 +29,93 @@ function onPanelKeyDown(e) {
   }
 }
 
+function Menu({
+  id,
+  open,
+  onToggle,
+  label,
+  icon,
+  triggerClass,
+  children,
+  panelClass,
+  tipEnd = true,
+  extra,
+  avatar = '',
+  hasUnread = false,
+}) {
+  const wrap = useRef(null);
+  const focusFirst = useRef(false);
+  useEffect(() => {
+    if (open && focusFirst.current) wrap.current?.querySelector('[role="menuitem"]')?.focus();
+    focusFirst.current = false;
+  }, [open]);
+  return (
+    <div className={styles.menuWrap} data-dropdown ref={wrap}>
+      <FlairButton type="button" id={`${id}-trigger`} className={`${styles.bubble} ${triggerClass || ''}`} aria-haspopup="menu" aria-expanded={open} aria-controls={id} aria-label={label} data-open={open || undefined} data-notifications-unread={hasUnread || undefined} onClick={() => onToggle(open ? null : id)} onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); focusFirst.current = true; onToggle(id); } }}>
+        {avatar ? <img className={styles.triggerAvatar} src={avatar} alt="" /> : <Icon name={icon} size={22} />}
+        {extra}
+        <span className={`${styles.tip} ${tipEnd ? styles.tipEnd : ''}`} aria-hidden>
+          {label}
+        </span>
+      </FlairButton>
+      <div id={id} role="menu" aria-labelledby={`${id}-trigger`} className={`${styles.panel} ${panelClass || ''}`} data-open={open || undefined} onKeyDown={onPanelKeyDown}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 const NOTIF_KIND = {
-  chat: { icon: 'chat', color: '#164978' },
-  order: { icon: 'package', color: '#6E9DB0' },
-  shipping: { icon: 'truck', color: '#904D00' },
-  money: { icon: 'money', color: '#5E7F99' },
-  auction: { icon: 'auctions', color: '#164978' },
-  support: { icon: 'headset', color: '#6E9DB0' },
-  alert: { icon: 'alert', color: '#BA1A1A' },
-  done: { icon: 'check', color: '#006C4A' },
+  chat: { icon: 'chat', color: '#1E86FF' },
+  order: { icon: 'package', color: '#00C9A7' },
+  shipping: { icon: 'truck', color: '#FFB800' },
+  money: { icon: 'money', color: '#7C5CFF' },
+  auction: { icon: 'auctions', color: '#FF3D71' },
+  support: { icon: 'headset', color: '#00B8D9' },
+  alert: { icon: 'alert', color: '#FF5533' },
+  done: { icon: 'check', color: '#22A06B' },
 };
 
 function notifKind(notification) {
   const value = String(notification?.type ?? '').toUpperCase();
   const resourceType = String(notification?.resourceType ?? '').toLowerCase();
-  const isSupResource = ['supportticket', 'supportreport'].includes(resourceType);
   if (value.includes('CHAT')) return 'chat';
   if (value.startsWith('INTEREST_REQUEST')) return 'support';
-  if (notification?.support || value.includes('SUPPORT') || isSupResource) return 'support';
+  if (notification?.support || value.includes('SUPPORT') || ['supportticket', 'supportreport'].includes(resourceType)) return 'support';
   if (value.includes('AUCTION')) return 'auction';
   if (value.includes('SHIPPING') || value.includes('DELIVERY')) return 'shipping';
   if (/PAYMENT|ESCROW|DEPOSIT|REFUND|FEE|TRANSFER|CREDIT|PURCHASE/.test(value)) return 'money';
   if (/COMPLETED|APPROVED|RELEASED|CONFIRMED/.test(value)) return 'done';
   if (/DISPUTE|REJECTED|CANCELLED|EXPIRED|FAILED|FORFEIT/.test(value)) return 'alert';
+  if (/ORDER|LISTING|INSPECTION|PREVIEW|COMPANY/.test(value)) return 'order';
   return 'order';
 }
 
-export function NotificationsBody(props) {
-  const { items = [], onSelect, onMarkAll, markAllPending = false, unreadCount = 0 } = props;
+export function NotificationsBody({ items = [], onSelect, onMarkAll, markAllPending = false, unreadCount = 0 }) {
   const { t } = usePreferences();
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const root = listRef.current;
+    if (!root) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      root.querySelectorAll('li').forEach((el) => el.classList.add(styles.notifIn));
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(styles.notifIn);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { root, threshold: 0.05 },
+    );
+    root.querySelectorAll('li').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [items]);
 
   return (
     <div className={styles.notificationsBody}>
@@ -87,7 +130,13 @@ export function NotificationsBody(props) {
           <p>{t('ntf.subtitle')}</p>
         </div>
         {unreadCount > 0 && onMarkAll && (
-          <button type="button" role="menuitem" className={styles.markAllRead} disabled={markAllPending} onClick={onMarkAll}>
+          <button
+            type="button"
+            role="menuitem"
+            className={styles.markAllRead}
+            disabled={markAllPending}
+            onClick={onMarkAll}
+          >
             {t('ntf.markAll')}
           </button>
         )}
@@ -95,114 +144,129 @@ export function NotificationsBody(props) {
       {items.length === 0 ? (
         <div className={styles.empty}>
           <span className={styles.emptyIcon}>
-            <Icon name="bell" size={20} />
+            <Icon name="bell" size={22} />
           </span>
           <b>{t('nav.notificationsEmpty')}</b>
           <p>{t('nav.notificationsEmptyText')}</p>
         </div>
       ) : (
         <div className={styles.notifScroll}>
-          <ul className={styles.notifList}>
-            {items.map((n) => {
-              const kindKey = notifKind(n);
-              const kind = NOTIF_KIND[kindKey] ?? NOTIF_KIND.order;
-              const srcLabel = t(`ntf.src.${kindKey}`);
-              const inner = (
-                <>
-                  <span className={styles.notifIcon} style={{ backgroundColor: kind.color }}>
-                    <Icon name={kind.icon} size={18} />
+        <ul ref={listRef} className={styles.notifList}>
+          {items.map((n) => {
+            const kindKey = notifKind(n);
+            const kind = NOTIF_KIND[kindKey] ?? NOTIF_KIND.order;
+            const srcLabel = t(`ntf.src.${kindKey}`);
+            const inner = (
+              <>
+                <span className={styles.notifIcon} style={{ backgroundColor: kind.color }}>
+                  <Icon name={kind.icon} size={20} />
+                </span>
+                <span className={styles.notifBody}>
+                  <span className={styles.notifTitleRow}>
+                    <span className={styles.notifSrc}>{srcLabel}</span>
+                    <b>{n.title || srcLabel}</b>
+                    {n.time && <time>{n.time}</time>}
                   </span>
-                  <span className={styles.notifBody}>
-                    <span className={styles.notifTitleRow}>
-                      <span className={styles.notifSrc}>{srcLabel}</span>
-                      <b>{n.title || srcLabel}</b>
-                      {n.time && <time>{n.time}</time>}
-                    </span>
-                    {n.text && <span className={styles.notifText}>{n.text}</span>}
-                  </span>
-                  {n.unread && <span className={styles.notificationDot} aria-label={t('ntf.newBadge')} />}
-                </>
-              );
-              const handleSupport = () => {
-                onSelect?.(n);
-                window.dispatchEvent(new CustomEvent('bikia:open-support-chat'));
-              };
-              return (
-                <li key={n.id} data-unread={n.unread || undefined}>
-                  {n.support ? (
-                    <button type="button" role="menuitem" className={styles.notifItem} onClick={handleSupport}>
-                      {inner}
-                    </button>
-                  ) : n.href ? (
-                    <Link href={n.href} role="menuitem" className={styles.notifItem} onClick={() => onSelect?.(n)}>
-                      {inner}
-                    </Link>
-                  ) : (
-                    <button type="button" role="menuitem" className={styles.notifItem} onClick={() => onSelect?.(n)}>
-                      {inner}
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                  {n.text && <span className={styles.notifText}>{n.text}</span>}
+                </span>
+              </>
+            );
+            const handleSupport = () => {
+              onSelect?.(n);
+              window.dispatchEvent(new CustomEvent('bikia:open-support-chat'));
+            };
+            return (
+              <li key={n.id} data-unread={n.unread || undefined}>
+                {n.support ? (
+                  <button type="button" role="menuitem" className={styles.notifItem} onClick={handleSupport}>
+                    {inner}
+                  </button>
+                ) : n.href ? (
+                  <Link href={n.href} role="menuitem" className={styles.notifItem} onClick={() => onSelect?.(n)}>
+                    <span className={styles.notificationIcon}><Icon name="bell" size={18} /></span>
+                    {inner}
+                    {n.unread && <span className={styles.notificationDot} aria-label={t('ntf.newBadge')} />}
+                  </Link>
+                ) : (
+                  <button type="button" role="menuitem" className={styles.notifItem} onClick={() => onSelect?.(n)}>
+                    <span className={styles.notificationIcon}><Icon name="bell" size={18} /></span>
+                    {inner}
+                    {n.unread && <span className={styles.notificationDot} aria-label={t('ntf.newBadge')} />}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
         </div>
       )}
       <Link href="/dashboard?section=notifications" role="menuitem" className={styles.viewAllNotifications}>
-        <span>{t('ntf.viewAll')}</span>
-        <Icon name="chevron" size={15} />
+        {t('ntf.viewAll')}
+        <Icon name="chevron" size={16} />
       </Link>
     </div>
   );
 }
 
-export function NotificationsMenu(props) {
-  const { open, onToggle, items = [], onSelect, onMarkAll, markAllPending = false, unreadCount = 0 } = props;
+export function NotificationsMenu({ open, onToggle, items = [], extra = null, onSelect, onMarkAll, markAllPending = false, unreadCount = 0 }) {
   const { t } = usePreferences();
-  const wrap = useRef(null);
-  const label = unreadCount ? `${t('nav.notifications')}: ${unreadCount} ${t('ntf.unread')}` : t('nav.notifications');
-  const badgeText = unreadCount > 99 ? '99+' : String(unreadCount);
-
+  const label = unreadCount
+    ? `${t('nav.notifications')}: ${unreadCount} ${t('ntf.unread')}`
+    : t('nav.notifications');
   return (
-    <div className={styles.menuWrap} data-dropdown ref={wrap}>
-      <button type="button" id="notifications-menu-trigger" className={styles.iconBtn} aria-haspopup="menu" aria-expanded={open} aria-controls="notifications-menu" aria-label={label} data-open={open || undefined} onClick={() => onToggle(open ? null : 'notifications-menu')}>
-        <Icon name="bell" size={18} />
-        {unreadCount > 0 && (
-          <span className={styles.numBadge} aria-hidden="true">
-            {badgeText}
-          </span>
-        )}
-      </button>
-      <div id="notifications-menu" role="menu" aria-labelledby="notifications-menu-trigger" className={`${styles.panel} ${styles.panelWide}`} data-open={open || undefined} onKeyDown={onPanelKeyDown}>
-        <NotificationsBody items={items} onSelect={onSelect} onMarkAll={onMarkAll} markAllPending={markAllPending} unreadCount={unreadCount} />
-      </div>
-    </div>
+    <Menu
+      id="notifications-menu"
+      open={open}
+      onToggle={onToggle}
+      label={label}
+      icon="bell"
+      triggerClass={styles.notificationTrigger}
+      hasUnread={unreadCount > 0}
+      panelClass={styles.panelWide}
+      extra={extra}
+    >
+      <NotificationsBody
+        items={items}
+        onSelect={onSelect}
+        onMarkAll={onMarkAll}
+        markAllPending={markAllPending}
+        unreadCount={unreadCount}
+      />
+    </Menu>
   );
 }
 
-export function ProfileRow({ item, active, onNavigate, className = styles.menuItem, iconClass }) {
-  const { t } = usePreferences();
-  const label = resolveItemLabel(t, item);
+export function ProfileRow({
+  item,
+  active,
+  onNavigate,
+  className = styles.menuItem,
+  iconClass,
+}) {
   const icon = iconClass ? (
     <span className={iconClass}>
-      <Icon name={item.icon} size={18} />
+      <Icon name={item.icon} />
     </span>
   ) : (
     <Icon name={item.icon} size={18} />
   );
+  const { t } = usePreferences();
+  const content = (
+    <>
+      {icon}
+      <span>{t(item.labelKey)}</span>
+    </>
+  );
   return (
     <Link href={item.href} role="menuitem" className={className} aria-current={active ? 'page' : undefined} onClick={onNavigate}>
-      {icon}
-      <span>{label}</span>
+      {content}
     </Link>
   );
 }
 
-export function ProfileMenu(props) {
-  const { open, onToggle, activeHref, onNavigate, userName = '', companyName = '', role = '', avatarUrl = '' } = props;
+export function ProfileMenu({ open, onToggle, activeHref, onNavigate, userName = '', role = '', avatarUrl = '' }) {
   const { t } = usePreferences();
   const [profile, setProfile] = useState({});
-  const wrap = useRef(null);
 
   useEffect(() => {
     const sync = (event) => setProfile(event?.detail ?? reloadProfileUpdate());
@@ -220,49 +284,37 @@ export function ProfileMenu(props) {
 
   const avatar = avatarUrl || profile.avatar || '';
   const name = profile.name || userName;
-  const displayOrg = companyName || name || t('nav.profile');
   const effectiveRole = role || profile.role || '';
   const roleLabelText = effectiveRole ? roleText(t, effectiveRole, profile.role ?? '') : '';
-  const triggerLabel = roleLabelText ? `${displayOrg} · ${roleLabelText}` : displayOrg;
-  const initials = initialsFor(displayOrg);
+  const triggerLabel = roleLabelText ? `${name || t('nav.profileMenu')} · ${roleLabelText}` : t('nav.profileMenu');
 
   return (
-    <div className={styles.menuWrap} data-dropdown ref={wrap}>
-      <button type="button" id="profile-menu-trigger" className={styles.profilePill} aria-haspopup="menu" aria-expanded={open} aria-controls="profile-menu" aria-label={triggerLabel} data-open={open || undefined} onClick={() => onToggle(open ? null : 'profile-menu')}>
-        <span className={styles.profileBadge}>
-          {avatar ? <img className={styles.triggerAvatar} src={avatar} alt="" /> : initials}
+    <Menu id="profile-menu" open={open} onToggle={onToggle} label={triggerLabel} icon="user" triggerClass={styles.avatar} panelClass={styles.panelNarrow} avatar={avatar}>
+      <div className={styles.panelHead}>
+        <span className={styles.headAvatar}>
+          {avatar ? <img className={styles.headAvatarImage} src={avatar} alt="" /> : <Icon name="user" size={20} />}
         </span>
-        <span className={styles.profileName}>{displayOrg}</span>
-        <Icon name="chevron" size={15} className={styles.profileChevron} />
-      </button>
-      <div id="profile-menu" role="menu" aria-labelledby="profile-menu-trigger" className={`${styles.panel} ${styles.panelNarrow}`} data-open={open || undefined} onKeyDown={onPanelKeyDown}>
-        <div className={styles.panelHead}>
-          <span className={styles.headAvatar}>
-            {avatar ? <img className={styles.headAvatarImage} src={avatar} alt="" /> : initials}
-          </span>
-          <div className={styles.headIdentity}>
-            <b className={styles.headName}>{name || displayOrg}</b>
-            {companyName && name && companyName !== name && <span className={styles.headOrg}>{companyName}</span>}
-            {effectiveRole && (
-              <span className={styles.headRole}>
-                <RoleBadge t={t} role={effectiveRole} fallback={profile.role ?? ''} />
-              </span>
-            )}
-          </div>
+        <div className={styles.headIdentity}>
+          <b className={styles.headName}>{name}</b>
+          {effectiveRole && (
+            <span className={styles.headRole}>
+              <RoleBadge t={t} role={effectiveRole} fallback={profile.role ?? ''} />
+            </span>
+          )}
         </div>
-        <div className={styles.menuList}>
-          {PROFILE_ITEMS.map((item) => (
-            <ProfileRow key={item.id} item={item} active={item.href === activeHref} onNavigate={onNavigate} />
-          ))}
-        </div>
-        <div className={styles.divider} />
-        <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>
-          <button type="submit" role="menuitem" className={`${styles.menuItem} ${styles.menuDanger}`}>
-            <Icon name="logout" size={17} className={styles.flip} />
-            <span>{t('nav.signOut')}</span>
-          </button>
-        </form>
       </div>
-    </div>
+      <div className={styles.menuList}>
+        {PROFILE_ITEMS.map((item) => (
+          <ProfileRow key={item.id} item={item} active={item.href === activeHref} onNavigate={onNavigate} />
+        ))}
+      </div>
+      <div className={styles.divider} />
+      <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>
+        <button type="submit" role="menuitem" className={`${styles.menuItem} ${styles.menuDanger}`}>
+          <Icon name="logout" size={18} className={styles.flip} />
+          <span>{t('nav.signOut')}</span>
+        </button>
+      </form>
+    </Menu>
   );
 }

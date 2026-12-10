@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { getSessionUser } from '@/lib/auth/client';
+import FlairButton from '@bikia/ui/FlairButton';
 import { getMyPreviews, previewRequestToInspection } from '@/api/previews';
 import ListingActions from './ListingActions';
 import ListingGallery from './ListingGallery';
@@ -83,7 +84,6 @@ export default function ListingDetails({ listing }) {
 
   const quantityMode = String(listing.quantityMode ?? listing.type ?? '').toUpperCase();
   const statusLabel = listing.status ? String(listing.status).toUpperCase() : 'PUBLISHED';
-  const sellerName = listing.companyName || listing.company?.name || listing.sellerName || '';
   const sellerLocation = [listing.city, listing.governorate, listing.country].filter(Boolean).join(', ') || listing.location;
 
   return (
@@ -92,9 +92,9 @@ export default function ListingDetails({ listing }) {
         {/* Breadcrumb & Status Bar */}
         <nav aria-label="Breadcrumb" className={styles.breadcrumbBar}>
           <div className={styles.breadcrumbLeft}>
-            <Link href="/listings" className={styles.backBtn}>
+            <FlairButton href="/listings" className={styles.backBtn}>
               ← {t('listings.back')}
-            </Link>
+            </FlairButton>
             <span className={styles.breadcrumbPath}>
               {[listing.category, listing.location].filter(Boolean).join(' / ')}
             </span>
@@ -199,21 +199,6 @@ export default function ListingDetails({ listing }) {
               </section>
             )}
 
-            {/* Seller Company Card */}
-            {sellerName && (
-              <section className={styles.sellerCard}>
-                <div className={styles.sellerLeft}>
-                  <div className={styles.sellerAvatar}>{getInitials(sellerName)}</div>
-                  <div>
-                    <div className={styles.sellerNameRow}>
-                      <h2 className={styles.sellerName}>{sellerName}</h2>
-                      <span className={styles.verifiedPill}>✓ Verified</span>
-                    </div>
-                    {sellerLocation && <p className={styles.sellerSub}>{sellerLocation}</p>}
-                  </div>
-                </div>
-              </section>
-            )}
           </div>
 
           {/* Right Column: Sticky Purchase Request Panel */}

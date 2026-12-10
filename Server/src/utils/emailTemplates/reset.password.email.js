@@ -53,7 +53,7 @@ const buildResetPasswordEmail = ({
             security: "This is an automated security email. Please do not reply.",
         };
 
-    const logo = `<span dir="ltr" style="white-space:nowrap;">BIK<span style="color:#10a37f;">i</span>A</span>`;
+    const logo = `<span dir="ltr" style="white-space:nowrap;">BIK<span style="color:#164978;">i</span>A</span>`;
 
     const html = `<!DOCTYPE html>
     <html lang="${isArabic ? "ar" : "en"}" dir="${dir}">
@@ -78,9 +78,9 @@ const buildResetPasswordEmail = ({
         </style>
     </head>
 
-    <body style="margin:0; padding:0; background:#f3f7f6; font-family:${font}; color:#18324a;">
+    <body style="margin:0; padding:0; background:#F5F8FB; font-family:${font}; color:#0A0E14;">
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background:#f3f7f6;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background:#F5F8FB;">
         <tr>
             <td class="outer-pad" align="center" style="padding:24px 12px;">
 
@@ -89,15 +89,15 @@ const buildResetPasswordEmail = ({
                     <!-- Header -->
                     <tr>
                         <td class="px" style="padding:24px 28px 18px; text-align:${align};">
-                            <div style="font-size:30px; font-weight:900; color:#18324a;">${logo}</div>
-                            <p style="margin:6px 0 0; font-size:13px; line-height:1.6; color:#7d8fb3;">${content.tagline}</p>
+                            <div style="font-size:30px; font-weight:900; color:#0A0E14;">${logo}</div>
+                            <p style="margin:6px 0 0; font-size:13px; line-height:1.6; color:#697988;">${content.tagline}</p>
                         </td>
                     </tr>
 
                     <!-- Hero -->
                     <tr>
                         <td style="padding:0 12px;">
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eaf8f2; border-radius:14px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAF1F8; border-radius:14px;">
                                 <tr>
                                     <td align="center" style="padding:32px 20px 8px; text-align:center;">
                                         <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
@@ -109,8 +109,8 @@ const buildResetPasswordEmail = ({
                                 </tr>
                                 <tr>
                                     <td align="center" style="padding:12px 24px 32px; text-align:center;">
-                                        <h1 class="title" style="margin:0; font-size:28px; line-height:1.4; color:#18324a;">${content.title}</h1>
-                                        <div style="width:48px; height:4px; background:#10a37f; margin:14px auto 0; border-radius:4px; line-height:4px; font-size:0;">&nbsp;</div>
+                                        <h1 class="title" style="margin:0; font-size:28px; line-height:1.4; color:#0A0E14;">${content.title}</h1>
+                                        <div style="width:48px; height:4px; background:#164978; margin:14px auto 0; border-radius:4px; line-height:4px; font-size:0;">&nbsp;</div>
                                     </td>
                                 </tr>
                             </table>
@@ -120,9 +120,9 @@ const buildResetPasswordEmail = ({
                     <!-- Message -->
                     <tr>
                         <td class="px" style="padding:28px 28px 0; text-align:${align};">
-                            <p style="margin:0 0 12px; font-size:17px; line-height:1.8; font-weight:bold; color:#18324a;">${content.greeting}</p>
-                            <p style="margin:0 0 12px; font-size:15px; line-height:1.9; color:#32465c;">${content.intro}</p>
-                            <p style="margin:0; font-size:15px; line-height:1.9; color:#32465c;">${content.instruction}</p>
+                            <p style="margin:0 0 12px; font-size:17px; line-height:1.8; font-weight:bold; color:#0A0E14;">${content.greeting}</p>
+                            <p style="margin:0 0 12px; font-size:15px; line-height:1.9; color:#394856;">${content.intro}</p>
+                            <p style="margin:0; font-size:15px; line-height:1.9; color:#394856;">${content.instruction}</p>
                         </td>
                     </tr>
 
@@ -131,7 +131,7 @@ const buildResetPasswordEmail = ({
                         <td class="px" align="center" style="padding:26px 28px 10px; text-align:center;">
                             <table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0" align="center">
                                 <tr>
-                                    <td align="center" bgcolor="#0e9f6e" style="background:#0e9f6e; border-radius:40px;">
+                                    <td align="center" bgcolor="#001D39" style="background:#001D39; border-radius:40px;">
                                         <a href="${safeResetLink}" target="_blank" style="display:inline-block; padding:15px 38px; font-size:16px; line-height:1.5; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:40px;">
                                             ${content.button}
                                         </a>
@@ -144,9 +144,9 @@ const buildResetPasswordEmail = ({
                     <!-- Expiry -->
                     <tr>
                         <td class="px" style="padding:16px 28px 0;">
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#effaf6; border-${isArabic ? "right" : "left"}:4px solid #10a37f; border-radius:10px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF4F9; border-${isArabic ? "right" : "left"}:4px solid #164978; border-radius:10px;">
                                 <tr>
-                                    <td style="padding:14px 18px; font-size:14px; line-height:1.8; color:#087f68; text-align:${align};">
+                                    <td style="padding:14px 18px; font-size:14px; line-height:1.8; color:#164978; text-align:${align};">
                                         ⏱️ ${content.expiry}
                                     </td>
                                 </tr>
@@ -157,23 +157,23 @@ const buildResetPasswordEmail = ({
                     <!-- Security notice -->
                     <tr>
                         <td class="px" style="padding:24px 28px 28px; text-align:${align};">
-                            <p style="margin:0 0 4px; font-size:14px; font-weight:bold; color:#18324a;">🛡️ ${content.warningTitle}</p>
-                            <p style="margin:0; font-size:13px; line-height:1.8; color:#7d8fb3;">${content.warning}</p>
+                            <p style="margin:0 0 4px; font-size:14px; font-weight:bold; color:#0A0E14;">🛡️ ${content.warningTitle}</p>
+                            <p style="margin:0; font-size:13px; line-height:1.8; color:#697988;">${content.warning}</p>
                         </td>
                     </tr>
 
                     <!-- Footer -->
                     <tr>
-                        <td class="px" style="background:#18324a; padding:24px 28px; border-radius:0 0 16px 16px; text-align:${align};">
+                        <td class="px" style="background:#0A0E14; padding:24px 28px; border-radius:0 0 16px 16px; text-align:${align};">
                             <div style="font-size:24px; font-weight:900; color:#ffffff;">${logo}</div>
-                            <p style="margin:12px 0 4px; padding-top:12px; border-top:1px solid #3d5670; font-size:13px; line-height:1.8; color:#d5e2e9;">${content.footer}</p>
-                            <p style="margin:0; font-size:12px; line-height:1.7; color:#8fa5b3;">${content.security}</p>
+                            <p style="margin:12px 0 4px; padding-top:12px; border-top:1px solid #2C3647; font-size:13px; line-height:1.8; color:#B5CEE3;">${content.footer}</p>
+                            <p style="margin:0; font-size:12px; line-height:1.7; color:#8A94A6;">${content.security}</p>
                         </td>
                     </tr>
 
                 </table>
 
-                <p style="max-width:600px; margin:16px auto 0; font-size:11px; line-height:1.6; color:#9aa3aa; text-align:center;">
+                <p style="max-width:600px; margin:16px auto 0; font-size:11px; line-height:1.6; color:#8A94A6; text-align:center;">
                     © ${new Date().getFullYear()} BIKiA
                 </p>
 

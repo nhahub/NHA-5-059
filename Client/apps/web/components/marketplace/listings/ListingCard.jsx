@@ -6,6 +6,7 @@ import { CONDITIONS } from '@bikia/catalog/listings';
 import { FAVORITES_EVENT, readFavorites, writeFavorites } from '@/lib/listings/favorites';
 import { useLoginGate } from '@/components/auth/LoginGate';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import FlairButton from '@bikia/ui/FlairButton';
 import { logAction } from '@/lib/log';
 import styles from './listings.module.css';
 
@@ -41,11 +42,11 @@ function FavoriteButton({ listing, label, removeLabel }) {
   };
 
   return (
-    <button type="button" className={styles.favoriteButton} aria-label={saved ? removeLabel : label} aria-pressed={saved} onClick={toggle}>
+    <FlairButton type="button" className={styles.favoriteButton} aria-label={saved ? removeLabel : label} aria-pressed={saved} onClick={toggle}>
       <svg viewBox="0 0 24 24" width="16" height="16" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
       </svg>
-    </button>
+    </FlairButton>
   );
 }
 
@@ -71,8 +72,6 @@ export default function ListingCard({ listing, labels }) {
   const isAr = lang === 'ar';
   const typeKey = String(listing.type ?? '').toLowerCase() === 'dynamic' ? 'dynamic' : 'fixed';
   const isDynamic = typeKey === 'dynamic';
-  const companyName = listing.company?.name ?? '';
-  const verified = listing.company?.verificationStatus === 'VERIFIED';
   const condition = conditionLabel(t, listing.condition);
   const moq = isDynamic && listing.minimumOrderQuantity != null
     ? `${t('listings.card.moq')} ${listing.minimumOrderQuantity} ${listing.unit ?? ''}`.trim()
@@ -117,26 +116,12 @@ export default function ListingCard({ listing, labels }) {
           </div>
 
           <FavoriteButton listing={listing} label={labels.favorite} removeLabel={labels.removeFavorite} />
-          <span className={styles.cardStatus}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            {t('listings.status.published')}
-          </span>
+          <span className={styles.cardStatus}>{t('listings.status.published')}</span>
         </div>
 
         <div className={styles.cardBody}>
           <header className={styles.cardHeader}>
             <div className={styles.sellerRow}>
-              <span className={styles.sellerName}>
-                {verified && (
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                )}
-                <span className={styles.sellerNameText} dir="auto">
-                  {companyName || (isAr ? 'مورد معتمد' : 'Industrial Supplier')}
-                </span>
-              </span>
               {listing.location && (
                 <span className={styles.sellerLoc} dir="auto">
                   {listing.location}
@@ -167,12 +152,9 @@ export default function ListingCard({ listing, labels }) {
         <footer className={styles.cardFooter}>
           <span className={styles.cardFootMeta}>{footMeta || condition}</span>
           {listing.href && (
-            <Link href={listing.href} className={styles.ctaBtn} onClick={() => logAction('listings.viewDetails', { id: String(listing.id), title: listing.title })}>
-              <span>{t('listings.cta.request')}</span>
-              <svg className={styles.ctaArrow} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
+            <FlairButton href={listing.href} className={styles.ctaBtn} onClick={() => logAction('listings.viewDetails', { id: String(listing.id), title: listing.title })}>
+              {t('listings.viewDetails')}
+            </FlairButton>
           )}
         </footer>
       </article>

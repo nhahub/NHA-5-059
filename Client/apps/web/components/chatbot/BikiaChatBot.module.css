@@ -1,4 +1,4 @@
-﻿.root {
+.root {
   position: fixed;
   bottom: max(20px, env(safe-area-inset-bottom));
   right: max(20px, env(safe-area-inset-right));
@@ -24,11 +24,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid var(--outline-variant);
-  background: var(--surface-low);
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--btn-accent, var(--outline-variant));
+  background: color-mix(in srgb, var(--surface-low) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
   color: var(--on-surface);
   box-shadow: var(--card-shadow-hover);
   font: inherit;
@@ -38,20 +40,9 @@
   transition: border-color 120ms ease-out, background-color 120ms ease-out;
 }
 
-:global([data-theme='light']) .askPill {
-  background: var(--surface-lowest);
-  color: var(--on-surface);
-  border-color: var(--outline-variant);
-  box-shadow: var(--card-shadow-hover);
-}
-
 .askPill:hover {
-  border-color: var(--primary);
-  background: var(--surface-container);
-}
-
-:global([data-theme='light']) .askPill:hover {
-  background: var(--surface-low);
+  border-color: var(--btn-accent, var(--primary));
+  background: color-mix(in srgb, var(--surface-container) 70%, transparent);
 }
 
 .askDot {
@@ -342,7 +333,7 @@
   --ff-screen: #ffffff;
   --ff-screen-2: var(--panel-b, #EAEEF2);
   --ff-border: var(--line, rgba(19, 26, 33, 0.12));
-  --ff-ink: var(--ink, #0F141C);
+  --ff-ink: var(--ink, #0A0E14);
   --ff-mut: var(--mut, #545B63);
   --ff-accent: var(--neon, #25577D);
   --ff-accent-ink: #ffffff;

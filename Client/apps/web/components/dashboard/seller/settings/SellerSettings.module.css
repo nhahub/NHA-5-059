@@ -88,7 +88,7 @@
 .panel {
     display: grid;
     gap: 18px;
-    padding: clamp(18px, 2.4vw, 28px);
+    padding: 28px;
     border: 1px solid var(--line);
     border-radius: 22px;
     background: var(--card);

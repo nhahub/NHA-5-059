@@ -10,6 +10,7 @@ import { Suspense } from 'react';
 import BootSplash from '@/components/loading/BootSplash';
 import SiteTour from '@/components/onboarding/SiteTour';
 import BikiaChatBot from '@/components/chatbot/BikiaChatBot';
+import SupportChatWidget from '@/components/support/SupportChatWidget';
 import RefreshButton from '@/components/shared/RefreshButton';
 import FlairHover from '@/components/shared/FlairHover';
 import HomeFooter from '@/components/home/HomeFooter';
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }) {
         <link href={FONTS_HREF} rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <BootSplash />
         <PreferencesProvider initialLang={lang} initialTheme={theme}>
           <UserNotificationsProvider>
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }) {
                   <HomeFooter />
                 </SiteFooter>
                 <SiteTour />
+                <SupportChatWidget className="support-fab" />
                 <BikiaChatBot />
                 <Suspense fallback={null}>
                   <RefreshButton />

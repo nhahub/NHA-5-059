@@ -5,10 +5,10 @@
   align-items: center;
   justify-content: center;
   padding: var(--btn-padding, 0.625rem 1rem);
-  border: 1px solid var(--btn-line, var(--outline-variant));
+  border: 1px solid var(--btn-line, var(--btn-accent, var(--primary)));
   border-radius: var(--btn-radius, 8px);
-  background: var(--btn-bg, var(--primary));
-  color: var(--btn-ink, var(--on-primary));
+  background: var(--btn-bg, transparent);
+  color: var(--btn-ink, var(--btn-accent, var(--primary)));
   font-family: inherit;
   font-size: var(--btn-font, 14px);
   font-weight: var(--btn-weight, 600);
@@ -27,9 +27,9 @@
 }
 
 .button:hover:not(:disabled) {
-  background: var(--btn-hover-bg, var(--secondary));
-  color: var(--btn-hover-ink, var(--on-secondary));
-  border-color: var(--btn-hover-line, var(--btn-line, transparent));
+  background: var(--btn-hover-bg, color-mix(in srgb, var(--btn-accent, var(--primary)) 14%, transparent));
+  color: var(--btn-hover-ink, var(--btn-accent, var(--primary)));
+  border-color: var(--btn-hover-line, var(--btn-line, var(--btn-accent, var(--primary))));
 }
 
 .button:disabled {

@@ -1,10 +1,10 @@
 'use client';
 
-export function SupStatGridSkeleton({ count = 10 }) {
+export function SupStatGridSkeleton({ count = 5 }) {
   return (
-    <div className="sup-skelStatGrid" aria-hidden="true">
+    <div className="db-statGrid" aria-hidden="true">
       {Array.from({ length: count }).map((_, index) => (
-        <span key={index} className="sup-skel sup-skelStat" />
+        <span key={index} className="sup-skel db-skelStatCard" />
       ))}
     </div>
   );

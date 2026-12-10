@@ -29,26 +29,6 @@ import styles from './listings.module.css';
 
 const PAGE_SIZE = 12;
 
-function canonicalCatKey(name = '') {
-  const n = String(name ?? '').trim().toLowerCase();
-  if (n === 'plastics') return 'plastic';
-  if (n === 'metals') return 'metal';
-  return n;
-}
-
-function dedupeCategories(list = []) {
-  const seen = new Set();
-  const out = [];
-  for (const cat of list) {
-    if (!cat || cat.parentCategoryId) continue;
-    const key = canonicalCatKey(cat.name ?? cat.id ?? '');
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(cat);
-  }
-  return out;
-}
-
 function titleCase(str) {
   return String(str ?? '')
     .trim()
@@ -124,8 +104,6 @@ const formToFilters = (formData, ceiling) => {
   );
 };
 
-const isVerifiedSeller = (item) => item.company?.verificationStatus === 'VERIFIED';
-
 const qtyValue = (item) => Number(item.availableQuantity ?? item.quantity ?? 0) || 0;
 
 export default function ListingsExplorer(props) {
@@ -139,7 +117,6 @@ export default function ListingsExplorer(props) {
   const [opts, setOpts] = useState(options);
   const [ceilingState, setCeilingState] = useState(ceiling > 0 ? ceiling : 0);
   const [page, setPage] = useState(1);
-  const [verifiedOnly, setVerifiedOnly] = useState(false);
   const requestSeq = useRef(0);
   const mounted = useRef(false);
   const bound = ceilingState > 0 ? ceilingState : Number.MAX_SAFE_INTEGER;
@@ -189,8 +166,9 @@ export default function ListingsExplorer(props) {
       const categories = [...(Array.isArray(data.categories) ? data.categories : [])];
       for (const id of CATEGORIES) {
         const nm = listingCategoryName(id);
-        const key = canonicalCatKey(nm);
-        const exists = categories.some((c) => c.id === id || canonicalCatKey(c.name) === key);
+        const exists = categories.some(
+          (c) => c.id === id || String(c.name ?? '').trim().toLowerCase() === nm.toLowerCase(),
+        );
         if (!exists) categories.push({ id, name: nm });
       }
       const seenCond = new Set();
@@ -213,8 +191,7 @@ export default function ListingsExplorer(props) {
     if (mounted.current) return;
     mounted.current = true;
     (async () => {
-      const load = loadResults(f, { silent: initialResults.length > 0 });
-      const [items, optsData] = await Promise.all([load, fetchOptions()]);
+      const [items, optsData] = await Promise.all([loadResults(f), fetchOptions()]);
       if (ceiling > 0) return;
       const displayedMax = (items ?? []).reduce((max, item) => {
         const val = Number(item.priceValue ?? String(item.price ?? '0').replace(/,/g, ''));
@@ -223,7 +200,7 @@ export default function ListingsExplorer(props) {
       const next = Math.max(Number(optsData?.priceMax) || 0, displayedMax);
       setCeilingState(next > 0 ? next : PRICE_MAX);
     })();
-  }, [ceiling, fetchOptions, initialResults.length, loadResults, f]);
+  }, [ceiling, fetchOptions, loadResults, f]);
 
   useEffect(() => {
     const onRefresh = () => loadResults(f);
@@ -270,10 +247,9 @@ export default function ListingsExplorer(props) {
 
   const visibleAll = useMemo(() => {
     let items = results;
-    if (verifiedOnly) items = items.filter(isVerifiedSeller);
     if (f.sort === 'qty-desc') items = [...items].sort((a, b) => qtyValue(b) - qtyValue(a));
     return items;
-  }, [results, verifiedOnly, f.sort]);
+  }, [results, f.sort]);
 
   const totalPages = Math.max(1, Math.ceil(visibleAll.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -285,7 +261,6 @@ export default function ListingsExplorer(props) {
   const filtered = isFiltered(f, bound);
   const num = (n) => Number(n).toLocaleString(locale);
   const maxActive = ceilingState > 0 && f.maxPrice < ceilingState;
-  const topCategories = useMemo(() => dedupeCategories(opts?.categories ?? []), [opts]);
 
   const clearPatch = (patch) => () => applyFilters({ ...f, ...patch }, { remountPanel: true });
   const activeFilters = [];
@@ -312,15 +287,11 @@ export default function ListingsExplorer(props) {
   if (f.condition) {
     activeFilters.push({ label: conditionChipLabel(t, f.condition), onClear: clearPatch({ condition: '' }) });
   }
-  if (verifiedOnly) {
-    activeFilters.push({ label: t('listings.filter.verified'), onClear: () => setVerifiedOnly(false) });
-  }
   if (f.sort !== DEFAULT_SORT) {
     activeFilters.push({ label: t(`listings.sort.${f.sort}`), onClear: clearPatch({ sort: DEFAULT_SORT }) });
   }
 
   const resetAll = () => {
-    setVerifiedOnly(false);
     applyFilters(parseFilters({}, bound), { push: false, remountPanel: true });
   };
 
@@ -331,44 +302,40 @@ export default function ListingsExplorer(props) {
     <div className={styles.workspace}>
       <input type="checkbox" id="filters-toggle" className={filterStyles.toggleInput} />
 
-      <section className={styles.head}>
-        <div className={styles.headTop}>
-          <div className={styles.headText}>
-            <h1 className={styles.title}>{t('listings.title')}</h1>
-            <p className={styles.sub}>{t('listings.sub')}</p>
-          </div>
-          <div className={styles.headActions}>
-            <FilterToggle label={t('listings.filters')} />
-            <CreateListingButton className={filterStyles.createBtn} />
-          </div>
-        </div>
-
-        <div className={styles.searchCard}>
-          <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
-        </div>
-      </section>
-
       <div className={styles.mainGrid}>
-        <FilterPanel key={panelEpoch} f={f} categories={topCategories} options={opts ?? { categories: [], conditions: [], priceMax: 0 }} ceiling={ceilingState} verifiedOnly={verifiedOnly} onVerifiedOnlyChange={setVerifiedOnly} onApply={onFormSubmit('listings.filters')} onQuickPatch={(patch) => applyFilters({ ...f, ...patch }, { remountPanel: false, logName: 'listings.filters' })} onReset={resetAll} />
+        <FilterPanel key={panelEpoch} f={f} options={opts ?? { categories: [], conditions: [], priceMax: 0 }} ceiling={ceilingState} onApply={onFormSubmit('listings.filters')} onReset={resetAll} />
 
         <section className={styles.results} aria-busy={loading} aria-label={t('listings.title')}>
-          <div className={styles.statusBar}>
-            <p className={styles.statusText}>
-              {isAr ? (
-                <>
-                  عرض <span className={styles.monoNum}>{num(shownCount)}</span> من أصل <span className={styles.monoNum}>{num(totalCount)}</span> عرض منشور
-                </>
-              ) : (
-                <>
-                  Showing <span className={styles.monoNum}>{num(shownCount)}</span> of <span className={styles.monoNum}>{num(totalCount)}</span> published listings
-                </>
-              )}
-            </p>
-            <div className={styles.badges}>
-              <span className={`${styles.badge} ${styles.badgeVerified}`}>{t('listings.badge.verified')}</span>
-              <span className={`${styles.badge} ${styles.badgeCurrency}`}>1 EGP = 1 SPX</span>
+          <section className={styles.head}>
+            <div className={styles.headTop}>
+              <div className={styles.headText}>
+                <h1 className={styles.title}>
+                  {t('listings.title')
+                    .split(' ')
+                    .map((word, index) =>
+                      index === 0 ? (
+                        word + ' '
+                      ) : (
+                        <span key={index} className={styles.highlight}>
+                          {word}
+                        </span>
+                      ),
+                    )}
+                </h1>
+                <p className={styles.sub}>{t('listings.sub')}</p>
+              </div>
+              <div className={styles.headActions}>
+                <FilterToggle label={t('listings.filters')} />
+                <CreateListingButton className={filterStyles.createBtn} />
+              </div>
             </div>
-          </div>
+
+            <div className={styles.searchCard}>
+              <div className={styles.searchBar}>
+                <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
+              </div>
+            </div>
+          </section>
 
           {activeFilters.length > 0 && <ActiveFilters items={activeFilters} label={t('listings.filter.active')} />}
 
@@ -377,7 +344,26 @@ export default function ListingsExplorer(props) {
           ) : (
             <>
               <ListingsResults results={pageItems} filtered={filtered} filters={f} />
-              <Pagination page={safePage} totalPages={totalPages} onChange={setPage} />
+              <div className={styles.pagerBar}>
+                <Pagination
+                  page={safePage}
+                  totalPages={totalPages}
+                  onChange={setPage}
+                  status={
+                    <p className={styles.statusText}>
+                      {isAr ? (
+                        <>
+                          عرض <span className={styles.monoNum}>{num(shownCount)}</span> من أصل <span className={styles.monoNum}>{num(totalCount)}</span> عرض منشور
+                        </>
+                      ) : (
+                        <>
+                          Showing <span className={styles.monoNum}>{num(shownCount)}</span> of <span className={styles.monoNum}>{num(totalCount)}</span> published listings
+                        </>
+                      )}
+                    </p>
+                  }
+                />
+              </div>
             </>
           )}
         </section>

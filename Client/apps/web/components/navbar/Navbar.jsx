@@ -8,30 +8,26 @@ import { getSessionUser, submitLogout } from '@/lib/auth/client';
 import BikiaLogo from '@/components/brand/BikiaLogo';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { useUserNotificationsState } from '@/components/providers/UserNotificationsProvider';
+import { isSupportNotification } from './notification-view';
 import RoleBadge from '../../../Dashboard/components/shared/RoleBadge/RoleBadge';
 import { Icon } from './Icons';
 import LanguageSwitch from './LanguageSwitch';
 import { NotificationsBody, NotificationsMenu, PROFILE_ITEMS, ProfileMenu, ProfileRow } from './NavMenus';
-import { formatNotificationDate, getNotificationHref, isSupportNotification } from './notification-view';
+import { formatNotificationDate, getNotificationHref } from './notification-view';
 import { getUnreadNotificationTargets } from './notification-targets';
 import ThemeToggle from './ThemeToggle';
+import FlairButton from '@bikia/ui/FlairButton';
 import { useChatUnread } from '@/components/chat/useChatUnread';
 import styles from './Navbar.module.css';
 
 const AUTH_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email'];
-
-const NAV_ITEMS = [
-  { id: 'home', href: '/', labelKey: 'nav.home', fallback: 'Home', icon: 'home' },
-  { id: 'listings', href: '/listings', labelKey: 'nav.listings', fallback: 'Marketplace', icon: 'listings' },
-  { id: 'auctions', href: '/auctions', labelKey: 'nav.auctions', fallback: 'Auctions', icon: 'auctions' },
-  { id: 'about', href: '/about', labelKey: 'nav.about', fallback: 'About', icon: 'about' },
+const CLEAR_ON_TOP_ROUTES = ['/'];
+const ITEMS = [
+  { id: 'home', href: '/', labelKey: 'nav.home', icon: 'home' },
+  { id: 'about', href: '/about', labelKey: 'nav.about', icon: 'about' },
+  { id: 'listings', href: '/listings', labelKey: 'nav.listings', icon: 'listings' },
+  { id: 'auctions', href: '/auctions', labelKey: 'nav.auctions', icon: 'auctions' },
 ];
-
-function resolveLabel(t, item, lang) {
-  if (item.id === 'listings') return lang === 'ar' ? 'السوق' : 'Marketplace';
-  const val = t(item.labelKey);
-  return val && val !== item.labelKey ? val : item.fallback;
-}
 
 function resolveNavbarRole(roles = []) {
   const list = Array.isArray(roles) ? roles : [roles];
@@ -65,7 +61,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
       const jwtUser = getSessionUser();
       const jwtRole = resolveNavbarRole(jwtUser?.roles);
       if (jwtRole) {
-        setSessionUser((current) => current ?? { name: '', companyName: '', role: jwtRole, avatarUrl: '' });
+        setSessionUser((current) => current ?? { name: '', role: jwtRole, avatarUrl: '' });
       }
       getSession()
         .then((res) => {
@@ -74,7 +70,6 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
           if (!user) return;
           setSessionUser({
             name: user.name ?? '',
-            companyName: user.company?.name ?? user.companyName ?? '',
             role: resolveNavbarRole(user.roles) || jwtRole,
             avatarUrl: user.avatarUrl ?? '',
           });
@@ -94,39 +89,34 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
   }, []);
 
   const resolvedUserName = sessionUser?.name || userName;
-  const resolvedCompanyName = sessionUser?.companyName || '';
   const resolvedRole = sessionUser?.role || role;
   const resolvedAvatar = sessionUser?.avatarUrl || '';
 
   const authenticated = initialAuthenticated || clientAuthed;
   const { t, lang } = usePreferences();
   const isSupportOnly = resolvedRole === 'SUPPORT';
-
+  const isWebsiteAdmin = resolvedRole === 'PLATFORM_ADMIN';
   const notifItems = notifications.items.slice(0, 8).map((n) => {
     const isSupportNotif = isSupportNotification(n);
     const support = isSupportNotif && !isSupportOnly;
-    const ticketQs = n.resourceId ? `&ticket=${encodeURIComponent(n.resourceId)}` : '';
-    const fallbackHref = isSupportNotif
-      ? `/dashboard?section=messages${ticketQs}`
-      : getNotificationHref(n) ?? '/dashboard?section=notifications';
     return {
       id: n.id,
       title: n.localizedTitle || '',
       text: n.localizedMessage ?? n.message ?? '',
       time: formatNotificationDate(n.createdAt, lang),
       unread: !n.readAt,
-      href: support ? null : fallbackHref,
+      href: support ? null : (isSupportNotif
+        ? `/dashboard?section=messages${n.resourceId ? `&ticket=${encodeURIComponent(n.resourceId)}` : ''}`
+        : (getNotificationHref(n) ?? '/dashboard?section=notifications')),
       support,
       type: n.type ?? '',
       resourceType: n.resourceType ?? '',
     };
   });
-
   const markAllNotifications = () => notifications.markAllRead?.();
   const selectNotification = (item) => {
     if (item?.unread && item?.id) notifications.markRead?.(item.id);
   };
-
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeSection = searchParams.get('section') || 'home';
@@ -134,10 +124,65 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(null);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const burgerRef = useRef(null);
   const chatUnread = useChatUnread(authenticated);
 
+  const clearOnTop = CLEAR_ON_TOP_ROUTES.includes(pathname);
+
+  const surface = clearOnTop ? (scrolled ? 'glass' : 'clear') : 'solid';
+
   const { pages: unreadPages } = getUnreadNotificationTargets(notifications.items);
+  const notificationsMenuProps = {
+    open: menu === 'notifications-menu',
+    onToggle: setMenu,
+    items: notifItems,
+    unreadCount: notifications.unreadCount,
+    onSelect: selectNotification,
+    onMarkAll: markAllNotifications,
+    markAllPending: notifications.isPending?.('read-all'),
+  };
+
+  useEffect(() => {
+    const probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll;scrollbar-width:auto';
+    probe.innerHTML = '<div style="height:400px"></div>';
+    document.body.appendChild(probe);
+    const width = 100 - probe.clientWidth;
+    probe.remove();
+    document.documentElement.style.setProperty('--sbw', `${width}px`);
+  }, []);
+
+  useEffect(() => {
+    if (!clearOnTop) {
+      setScrolled(false);
+      document.querySelector('header')?.style.removeProperty('--bar-fade');
+      return undefined;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const hero = document.querySelector('section[class*="hero"]');
+      const threshold = hero ? hero.offsetHeight : Math.min(window.innerHeight, 900);
+      setScrolled(window.scrollY >= threshold);
+      const from = threshold * 0.55;
+      const fade = Math.min(1, Math.max(0, (window.scrollY - from) / (threshold * 0.45 || 1))).toFixed(3);
+      const bar = document.querySelector('header');
+      if (bar && bar.style.getPropertyValue('--bar-fade') !== fade) bar.style.setProperty('--bar-fade', fade);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [clearOnTop]);
 
   useEffect(() => {
     setOpen(false);
@@ -153,7 +198,9 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
         burgerRef.current?.focus();
       }
     };
-    const mq = window.matchMedia('(min-width: 900px)');
+
+    const mq = window.matchMedia('(min-width: 860px)');
+
     const onMq = () => {
       if (mq.matches) setOpen(false);
     };
@@ -185,124 +232,138 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
     };
   }, [menu]);
 
-  const isActive = (item) => {
-    if (item.id === 'home') return pathname === '/';
-    if (item.id === 'about') return pathname === '/about' || pathname.startsWith('/about/');
-    return pathname === `/${item.id}` || pathname.startsWith(`/${item.id}/`);
+  const isActive = (id) => {
+    if (id === 'home') return pathname === '/';
+    if (id === 'about') return pathname === '/about' || pathname.startsWith('/about/');
+    return pathname === `/${id}` || pathname.startsWith(`/${id}/`);
   };
-
   const close = () => setOpen(false);
 
   if (AUTH_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`))) return null;
-
-  const notifAria = notifications.unreadCount
-    ? `${t('nav.notifications')}: ${notifications.unreadCount} ${t('ntf.unread')}`
-    : t('nav.notifications');
+  if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) return null;
 
   return (
     <>
-      <header className={styles.bar} data-open={open || undefined}>
+      <header className={styles.bar} data-surface={surface} data-open={open || undefined}>
         <div className={styles.row}>
-          <div className={styles.brandCluster}>
+          <div className={styles.start}>
             <Link href="/" className={styles.logo} aria-label={t('nav.logoLabel')} onClick={close}>
               <BikiaLogo />
             </Link>
-
-            <nav className={styles.nav} aria-label={t('nav.main')}>
-              <ul>
-                {NAV_ITEMS.map((it) => {
-                  const active = isActive(it);
-                  return (
-                    <li key={it.id}>
-                      <Link href={it.href} data-tour={`nav-${it.id}`} className={styles.navLink} data-active={active || undefined} aria-current={active ? 'page' : undefined}>
-                        <span>{resolveLabel(t, it, lang)}</span>
-                        {unreadPages.has(it.id) && <span className={styles.navDot} aria-hidden="true" />}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </div>
-
-          <div className={styles.actions}>
-            <span data-tour="nav-controls" className={styles.controlsCluster}>
+            <span data-tour="nav-controls" className={styles.start}>
               <LanguageSwitch />
               <ThemeToggle />
             </span>
+          </div>
 
-            {authenticated && (
-              <div className={styles.wideOnly}>
-                <NotificationsMenu open={menu === 'notifications-menu'} onToggle={setMenu} items={notifItems} unreadCount={notifications.unreadCount} onSelect={selectNotification} onMarkAll={markAllNotifications} markAllPending={notifications.isPending?.('read-all')} />
+          <nav className={styles.nav} aria-label={t('nav.main')}>
+            <ul>
+              {ITEMS.map((it) => (
+                <li key={it.id}>
+                  <Link href={it.href} data-tour={`nav-${it.id}`} className={styles.navLink} data-active={isActive(it.id) || undefined} aria-current={isActive(it.id) ? 'page' : undefined}>
+                    <Icon name={it.icon} size={22} />
+                    <span>{t(it.labelKey)}</span>
+                    {unreadPages.has(it.id) && <span className={styles.navDot} aria-hidden="true" />}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.end}>
+            <div className={styles.wideOnly}>
+              <NotificationsMenu {...notificationsMenuProps} />
+            </div>
+            {isSupportOnly && authenticated && (
+              <div className={styles.wideOnly} data-tour="nav-account">
+                <FlairButton href="/dashboard" className={`${styles.bubble} ${styles.supportHeadset}`} aria-label={t('dash.title') || 'Dashboard'}>
+                  <Icon name="headset" size={22} />
+                </FlairButton>
               </div>
             )}
-
-            {authenticated && !isSupportOnly && (
-              <Link href="/dashboard/chats" className={`${styles.iconBtn} ${styles.smUp}`} aria-label={t('chat.title')}>
-                <Icon name="chat" size={18} />
-                {chatUnread > 0 && <span className={styles.numBadge}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
-              </Link>
+            {isWebsiteAdmin && authenticated && (
+              <div className={styles.wideOnly} data-tour="nav-account">
+                <FlairButton href="/dashboard" className={`${styles.bubble} ${styles.avatar}`} aria-label={t('dash.title') || 'Dashboard'}>
+                  {resolvedAvatar ? <img className={styles.triggerAvatar} src={resolvedAvatar} alt="" /> : <Icon name="user" size={22} />}
+                </FlairButton>
+              </div>
             )}
-
-            <div className={styles.wideOnly} data-tour="nav-account">
-              {authenticated ? (
-                <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} companyName={resolvedCompanyName} role={resolvedRole} avatarUrl={resolvedAvatar} />
-              ) : (
-                <Link href="/login" className={styles.loginBtn}>
-                  {t('nav.login') || 'Sign in'}
-                </Link>
-              )}
-            </div>
-
-            <button ref={burgerRef} type="button" className={`${styles.iconBtn} ${styles.burger}`} aria-expanded={open} aria-controls="site-menu" aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')} onClick={() => setOpen((v) => !v)}>
-              <span />
-              <span />
-              <span />
-            </button>
+            {!isSupportOnly && !isWebsiteAdmin && (
+              <>
+                <span className={styles.chatWrap}>
+                  <FlairButton href="/dashboard/chats" className={`${styles.bubble} ${styles.navChat}`} aria-label={t('chat.title')}>
+                    <Icon name="chat" size={22} />
+                  </FlairButton>
+                  {chatUnread > 0 && <span className={styles.chatDot}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
+                </span>
+                <div data-tour="nav-account">
+                  {authenticated ? (
+                    <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} role={resolvedRole} avatarUrl={resolvedAvatar} />
+                  ) : (
+                    <FlairButton href="/login" className={styles.navLogin}>
+                      {t('nav.login') || 'Login'}
+                    </FlairButton>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </div>
 
         <div id="site-menu" className={styles.sheet} data-open={open || undefined}>
           <nav aria-label={t('nav.main')}>
             <ul>
-              {NAV_ITEMS.map((it) => {
-                const active = isActive(it);
-                return (
-                  <li key={it.id}>
-                    <Link href={it.href} className={styles.sheetLink} data-active={active || undefined} aria-current={active ? 'page' : undefined} onClick={close}>
-                      <span className={styles.sheetIcon}>
-                        <Icon name={it.icon} size={18} />
-                      </span>
-                      <span>{resolveLabel(t, it, lang)}</span>
-                    </Link>
-                  </li>
-                );
-              })}
+              {ITEMS.map((it) => (
+                <li key={it.id}>
+                  <Link href={it.href} className={styles.sheetLink} data-active={isActive(it.id) || undefined} aria-current={isActive(it.id) ? 'page' : undefined} onClick={close}>
+                    <span className={styles.sheetIcon}>
+                      <Icon name={it.icon} />
+                    </span>
+                    {t(it.labelKey)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
+          {!isSupportOnly && !isWebsiteAdmin && (
           <div className={styles.sheetAccount}>
-            {authenticated && (
+            <button
+              type="button"
+              className={styles.sheetLink}
+              aria-label={notifications.unreadCount
+                ? `${t('nav.notifications')}: ${notifications.unreadCount} ${t('ntf.unread')}`
+                : t('nav.notifications')}
+              aria-expanded={notifOpen}
+              aria-controls="sheet-notifications"
+              onClick={() => setNotifOpen((v) => !v)}
+            >
+              <span className={styles.sheetIcon}>
+                <Icon name="bell" />
+                {notifications.unreadCount > 0 && (
+                  <span className={styles.notificationBellDot} aria-hidden="true" />
+                )}
+              </span>
+              {t('nav.notifications')}
+              {notifications.unreadCount > 0 && (
+                <span className={styles.sheetNotifCount}>{notifications.unreadCount > 9 ? '9+' : notifications.unreadCount}</span>
+              )}
+              <Icon name="chevron" size={18} className={styles.sheetChevron} />
+            </button>
+            <div id="sheet-notifications" className={styles.sheetNotif} data-open={notifOpen || undefined}>
+              <NotificationsBody
+                items={notifItems}
+                onSelect={selectNotification}
+                onMarkAll={markAllNotifications}
+                markAllPending={notifications.isPending?.('read-all')}
+                unreadCount={notifications.unreadCount}
+              />
+            </div>
+            {authenticated ? (
               <>
-                <button type="button" className={styles.sheetLink} aria-label={notifAria} aria-expanded={notifOpen} aria-controls="sheet-notifications" onClick={() => setNotifOpen((v) => !v)}>
-                  <span className={styles.sheetIcon}>
-                    <Icon name="bell" size={18} />
-                  </span>
-                  <span>{t('nav.notifications')}</span>
-                  {notifications.unreadCount > 0 && <span className={styles.sheetNotifCount}>{notifications.unreadCount > 9 ? '9+' : notifications.unreadCount}</span>}
-                  <Icon name="chevron" size={16} className={styles.sheetChevron} />
-                </button>
-                <div id="sheet-notifications" className={styles.sheetNotif} data-open={notifOpen || undefined}>
-                  <NotificationsBody items={notifItems} onSelect={selectNotification} onMarkAll={markAllNotifications} markAllPending={notifications.isPending?.('read-all')} unreadCount={notifications.unreadCount} />
-                </div>
-              </>
-            )}
-
-            {authenticated && !isSupportOnly && (
-              <>
-                {(resolvedCompanyName || resolvedUserName || resolvedRole) && (
+                {(resolvedUserName || resolvedRole) && (
                   <div className={styles.sheetProfileHead}>
-                    <b className={styles.headName}>{resolvedCompanyName || resolvedUserName}</b>
+                    <b className={styles.headName}>{resolvedUserName}</b>
                     {resolvedRole && (
                       <span className={styles.headRole}>
                         <RoleBadge t={t} role={resolvedRole} />
@@ -313,25 +374,76 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
                 {PROFILE_ITEMS.map((it) => (
                   <ProfileRow key={it.id} item={it} active={it.href === activeProfileHref} onNavigate={close} className={styles.sheetLink} iconClass={styles.sheetIcon} />
                 ))}
+                <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>
+                  <button type="submit" className={styles.ghostPill}>
+                    <Icon name="logout" size={18} className={styles.flip} />
+                    {t('nav.signOut')}
+                  </button>
+                </form>
               </>
-            )}
-
-            {authenticated ? (
-              <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>
-                <button type="submit" className={styles.ghostPill}>
-                  <Icon name="logout" size={17} className={styles.flip} />
-                  <span>{t('nav.signOut')}</span>
-                </button>
-              </form>
             ) : (
-              <Link href="/login" className={styles.sheetPrimaryBtn} onClick={close}>
-                {t('nav.login') || 'Sign in'}
+              <Link href="/login" className={styles.sheetLink} onClick={close}>
+                <span className={styles.sheetIcon}>
+                  <Icon name="user" />
+                </span>
+                {t('nav.profile')}
               </Link>
             )}
           </div>
+          )}
+
+          {(isSupportOnly || isWebsiteAdmin) && (
+            <div className={styles.sheetAccount}>
+              {isWebsiteAdmin && authenticated && (
+                <Link href="/dashboard" className={styles.sheetLink} onClick={close}>
+                  <span className={styles.sheetIcon}>
+                    <Icon name="dashboard" />
+                  </span>
+                  {t('nav.dashboard')}
+                </Link>
+              )}
+              <button
+                type="button"
+                className={styles.sheetLink}
+                aria-label={notifications.unreadCount
+                  ? `${t('nav.notifications')}: ${notifications.unreadCount} ${t('ntf.unread')}`
+                  : t('nav.notifications')}
+                aria-expanded={notifOpen}
+                aria-controls="sheet-notifications"
+                onClick={() => setNotifOpen((v) => !v)}
+              >
+                <span className={styles.sheetIcon}>
+                  <Icon name="bell" />
+                  {notifications.unreadCount > 0 && (
+                    <span className={styles.notificationBellDot} aria-hidden="true" />
+                  )}
+                </span>
+                {t('nav.notifications')}
+                {notifications.unreadCount > 0 && (
+                  <span className={styles.sheetNotifCount}>{notifications.unreadCount > 9 ? '9+' : notifications.unreadCount}</span>
+                )}
+                <Icon name="chevron" size={18} className={styles.sheetChevron} />
+              </button>
+              <div id="sheet-notifications" className={styles.sheetNotif} data-open={notifOpen || undefined}>
+                <NotificationsBody
+                  items={notifItems}
+                  onSelect={selectNotification}
+                  onMarkAll={markAllNotifications}
+                  markAllPending={notifications.isPending?.('read-all')}
+                  unreadCount={notifications.unreadCount}
+                />
+              </div>
+              <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>
+                <button type="submit" className={styles.ghostPill}>
+                  <Icon name="logout" size={18} className={styles.flip} />
+                  {t('nav.signOut')}
+                </button>
+              </form>
+            </div>
+          )}
         </div>
       </header>
-      <div className={styles.scrim} data-open={open || undefined} onClick={close} aria-hidden="true" />
+      <div className={styles.scrim} data-open={open || undefined} onClick={close} aria-hidden />
     </>
   );
 }

@@ -179,12 +179,12 @@ const registerService = async (data) => {
     </style>
 </head>
 
-<body style="margin:0; padding:0; background:#f3f7f6;
-    font-family:Arial, Helvetica, sans-serif; color:#18324a;">
+<body style="margin:0; padding:0; background:#F5F8FB;
+    font-family:Arial, Helvetica, sans-serif; color:#0A0E14;">
 
     <table role="presentation" width="100%" cellpadding="0"
         cellspacing="0" border="0"
-        style="width:100%; background:#f3f7f6;">
+        style="width:100%; background:#F5F8FB;">
 
         <tr>
             <td class="outer-pad" align="center"
@@ -203,12 +203,12 @@ const registerService = async (data) => {
 
                             <div class="logo-big"
                                 style="font-size:30px; font-weight:900;
-                                color:#18324a;">
-                                BIK<span style="color:#10a37f;">i</span>A
+                                color:#0A0E14;">
+                                BIK<span style="color:#164978;">i</span>A
                             </div>
 
                             <p style="margin:6px 0 0; font-size:13px;
-                                line-height:1.6; color:#7d8fb3;">
+                                line-height:1.6; color:#697988;">
                                 Better People · Safer Companies
                             </p>
                         </td>
@@ -220,7 +220,7 @@ const registerService = async (data) => {
 
                             <table role="presentation" width="100%"
                                 cellpadding="0" cellspacing="0" border="0"
-                                style="background:#eaf8f2;
+                                style="background:#EAF1F8;
                                 border-radius:14px;">
 
                                 <tr>
@@ -235,12 +235,12 @@ const registerService = async (data) => {
                                         <h1 class="hero-title"
                                             style="margin:10px 0;
                                             font-size:28px; line-height:1.4;
-                                            color:#18324a;">
+                                            color:#0A0E14;">
                                             Welcome to BIKiA!
                                         </h1>
 
                                         <div style="width:48px; height:4px;
-                                            background:#10a37f;
+                                            background:#164978;
                                             margin:14px 0;
                                             border-radius:4px;
                                             line-height:4px; font-size:0;">
@@ -249,7 +249,7 @@ const registerService = async (data) => {
 
                                         <p style="margin:0; font-size:15px;
                                             line-height:1.9;
-                                            color:#32465c;">
+                                            color:#394856;">
                                             Thank you for creating an account
                                             with BIKiA! We're excited to have
                                             you on board. Just one more step
@@ -268,8 +268,8 @@ const registerService = async (data) => {
 
                             <table role="presentation" width="100%"
                                 cellpadding="0" cellspacing="0" border="0"
-                                style="background:#effaf6;
-                                border-left:4px solid #10a37f;
+                                style="background:#EEF4F9;
+                                border-left:4px solid #164978;
                                 border-radius:10px;">
 
                                 <tr>
@@ -277,14 +277,14 @@ const registerService = async (data) => {
 
                                         <p style="margin:0 0 6px;
                                             font-size:13px;
-                                            color:#526579;">
+                                            color:#53687E;">
                                             Email Verification
                                         </p>
 
                                         <p style="margin:0; font-size:16px;
                                             line-height:1.7;
                                             font-weight:bold;
-                                            color:#087f68;">
+                                            color:#164978;">
                                             Please verify your email address
                                             to activate your account.
                                         </p>
@@ -302,7 +302,7 @@ const registerService = async (data) => {
 
                             <p style="margin:0 0 20px;
                                 font-size:16px; line-height:1.8;
-                                color:#3d5a80;">
+                                color:#164978;">
                                 Click the button below to verify your email
                                 and complete your registration:
                             </p>
@@ -312,8 +312,8 @@ const registerService = async (data) => {
                                 border="0" align="center">
 
                                 <tr>
-                                    <td align="center" bgcolor="#0e9f6e"
-                                        style="background:#0e9f6e;
+                                    <td align="center" bgcolor="#001D39"
+                                        style="background:#001D39;
                                         border-radius:40px;">
 
                                         <a href="${process.env.CLIENT_URL}/api/auth/verify-email?token=${verifyMailToken}"
@@ -337,11 +337,11 @@ const registerService = async (data) => {
                     <tr>
                         <td align="center"
                             style="padding:20px;
-                            border-top:1px solid #e8efed;
+                            border-top:1px solid #DCE5ED;
                             text-align:center;">
 
                             <p style="margin:0; font-size:13px;
-                                line-height:1.8; color:#7d8fb3;">
+                                line-height:1.8; color:#697988;">
                                 🕒 This verification link will expire
                                 in 15 minutes.
                             </p>
@@ -351,20 +351,20 @@ const registerService = async (data) => {
                     <!-- Footer -->
                     <tr>
                         <td class="px"
-                            style="background:#18324a;
+                            style="background:#0A0E14;
                             padding:24px 28px;
                             border-radius:0 0 16px 16px;">
 
                             <div style="font-size:24px;
                                 font-weight:900; color:#ffffff;">
-                                BIK<span style="color:#10a37f;">i</span>A
+                                BIK<span style="color:#164978;">i</span>A
                             </div>
 
                             <p style="margin:12px 0 0;
                                 padding-top:12px;
-                                border-top:1px solid #3d5670;
+                                border-top:1px solid #2C3647;
                                 font-size:13px; line-height:1.8;
-                                color:#d5e2e9;">
+                                color:#B5CEE3;">
                                 Together for safer and stronger workplaces.
                             </p>
                         </td>

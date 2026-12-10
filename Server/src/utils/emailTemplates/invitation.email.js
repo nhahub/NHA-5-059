@@ -62,7 +62,7 @@ const buildInvitationEmail = ({
 
     const logo = `
         <span dir="ltr" style="white-space:nowrap;">
-            BIK<span style="color:#10a37f;">i</span>A
+            BIK<span style="color:#164978;">i</span>A
         </span>
     `;
 
@@ -73,7 +73,7 @@ const buildInvitationEmail = ({
                     style="width:25%; padding:6px;">
                     <table role="presentation" width="100%"
                         cellpadding="0" cellspacing="0" border="0"
-                        style="border:1px solid #e8efed; border-radius:12px;">
+                        style="border:1px solid #DCE5ED; border-radius:12px;">
                         <tr>
                             <td align="center"
                                 style="padding:16px 8px; text-align:center;">
@@ -82,11 +82,11 @@ const buildInvitationEmail = ({
                                 </div>
                                 <p style="margin:8px 0 6px; font-size:13px;
                                     line-height:1.5; font-weight:bold;
-                                    color:#18324a;">
+                                    color:#0A0E14;">
                                     ${title}
                                 </p>
                                 <p style="margin:0; font-size:12px;
-                                    line-height:1.6; color:#7d8fb3;">
+                                    line-height:1.6; color:#697988;">
                                     ${desc}
                                 </p>
                             </td>
@@ -164,12 +164,12 @@ const buildInvitationEmail = ({
         </style>
     </head>
 
-    <body style="margin:0; padding:0; background:#f3f7f6;
-        font-family:${font}; color:#18324a;">
+    <body style="margin:0; padding:0; background:#F5F8FB;
+        font-family:${font}; color:#0A0E14;">
 
         <table role="presentation" width="100%" cellpadding="0"
             cellspacing="0" border="0"
-            style="width:100%; background:#f3f7f6;">
+            style="width:100%; background:#F5F8FB;">
             <tr>
                 <td class="outer-pad" align="center"
                     style="padding:24px 12px;">
@@ -188,12 +188,12 @@ const buildInvitationEmail = ({
 
                                 <div class="logo-big"
                                     style="font-size:30px; font-weight:900;
-                                    color:#18324a;">
+                                    color:#0A0E14;">
                                     ${logo}
                                 </div>
 
                                 <p style="margin:6px 0 0; font-size:13px;
-                                    line-height:1.6; color:#7d8fb3;">
+                                    line-height:1.6; color:#697988;">
                                     ${texts.tagline}
                                 </p>
                             </td>
@@ -205,7 +205,7 @@ const buildInvitationEmail = ({
                                 <table role="presentation" dir="${dir}"
                                     width="100%" cellpadding="0"
                                     cellspacing="0" border="0"
-                                    style="background:#eaf8f2;
+                                    style="background:#EAF1F8;
                                     border-radius:14px;">
 
                                     <tr>
@@ -221,12 +221,12 @@ const buildInvitationEmail = ({
                                             <h1 class="hero-title"
                                                 style="margin:10px 0;
                                                 font-size:28px; line-height:1.4;
-                                                color:#18324a;">
+                                                color:#0A0E14;">
                                                 ${texts.title}<br>${logo}!
                                             </h1>
 
                                             <div style="width:48px; height:4px;
-                                                background:#10a37f;
+                                                background:#164978;
                                                 margin:14px 0;
                                                 border-radius:4px;
                                                 line-height:4px; font-size:0;">
@@ -235,7 +235,7 @@ const buildInvitationEmail = ({
 
                                             <p style="margin:0; font-size:15px;
                                                 line-height:1.9;
-                                                color:#32465c;">
+                                                color:#394856;">
                                                 ${texts.intro}
                                             </p>
                                         </td>
@@ -252,8 +252,8 @@ const buildInvitationEmail = ({
                                 <table role="presentation" dir="${dir}"
                                     width="100%" cellpadding="0"
                                     cellspacing="0" border="0"
-                                    style="background:#effaf6;
-                                    border-${isRtl ? "right" : "left"}:4px solid #10a37f;
+                                    style="background:#EEF4F9;
+                                    border-${isRtl ? "right" : "left"}:4px solid #164978;
                                     border-radius:10px;">
 
                                     <tr>
@@ -262,14 +262,14 @@ const buildInvitationEmail = ({
 
                                             <p style="margin:0 0 6px;
                                                 font-size:13px;
-                                                color:#526579;">
+                                                color:#53687E;">
                                                 ${texts.role}
                                             </p>
 
                                             <p style="margin:0; font-size:20px;
                                                 line-height:1.5;
                                                 font-weight:bold;
-                                                color:#087f68;">
+                                                color:#164978;">
                                                 <bdi>${roleName}</bdi>
                                             </p>
                                         </td>
@@ -286,7 +286,7 @@ const buildInvitationEmail = ({
 
                                 <p style="margin:0 0 20px;
                                     font-size:16px; line-height:1.8;
-                                    color:#3d5a80;">
+                                    color:#164978;">
                                     ${texts.cta}
                                 </p>
 
@@ -294,8 +294,8 @@ const buildInvitationEmail = ({
                                     cellpadding="0" cellspacing="0"
                                     border="0" align="center">
                                     <tr>
-                                        <td align="center" bgcolor="#0e9f6e"
-                                            style="background:#0e9f6e;
+                                        <td align="center" bgcolor="#001D39"
+                                            style="background:#001D39;
                                             border-radius:40px;">
 
                                             <a href="${invitationLink}"
@@ -334,11 +334,11 @@ const buildInvitationEmail = ({
                         <tr>
                             <td align="center"
                                 style="padding:20px;
-                                border-top:1px solid #e8efed;
+                                border-top:1px solid #DCE5ED;
                                 text-align:center;">
 
                                 <p style="margin:0; font-size:13px;
-                                    line-height:1.8; color:#7d8fb3;">
+                                    line-height:1.8; color:#697988;">
                                     🕒 ${texts.expiry}
                                 </p>
                             </td>
@@ -347,7 +347,7 @@ const buildInvitationEmail = ({
                         <!-- Footer -->
                         <tr>
                             <td class="px"
-                                style="background:#18324a;
+                                style="background:#0A0E14;
                                 padding:24px 28px;
                                 border-radius:0 0 16px 16px;
                                 text-align:${align};">
@@ -359,9 +359,9 @@ const buildInvitationEmail = ({
 
                                 <p style="margin:12px 0 0;
                                     padding-top:12px;
-                                    border-top:1px solid #3d5670;
+                                    border-top:1px solid #2C3647;
                                     font-size:13px; line-height:1.8;
-                                    color:#d5e2e9;">
+                                    color:#B5CEE3;">
                                     ${texts.footer}
                                 </p>
                             </td>

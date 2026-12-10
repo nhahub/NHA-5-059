@@ -7,8 +7,8 @@ import { REQUEST_STATUS } from '@bikia/catalog/orders';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
-const MONTH_BUCKETS = 6;
-const WEEK_BUCKETS = 8;
+const MONTH_BUCKETS = 12;
+const WEEK_BUCKETS = 12;
 const ACTIVITY_LIMIT = 8;
 const INCOMING_LIMIT = 5;
 
@@ -529,7 +529,15 @@ export async function loadPurchaseRequests(authHeader) {
 }
 
 export async function loadDashboardStats(subject, now = Date.now(), auth = {}) {
-  const [buyer, seller, backendOrders] = await Promise.all([
+  const [
+    buyer,
+    seller,
+    backendOrders,
+    listingsResult,
+    myListingsResult,
+    auctionsResult,
+    backendAuctions,
+  ] = await Promise.all([
     auth.authHeader ? Promise.resolve({ ok: false }) : listBuyerRequests(subject).catch(() => ({ ok: false })),
     auth.authHeader ? Promise.resolve({ ok: false }) : listSellerRequests(subject).catch(() => ({ ok: false })),
     fetchBackendOrdersAndRequests(auth.authHeader, auth.companyId, String(subject)).catch(() => ({
@@ -537,8 +545,6 @@ export async function loadDashboardStats(subject, now = Date.now(), auth = {}) {
       buyer: [],
       seller: [],
     })),
-  ]);
-  const [listingsResult, myListingsResult, auctionsResult, backendAuctions] = await Promise.all([
     searchListings({}).catch(() => null),
     fetchBackendMyListings(auth.authHeader).catch(() => ({ ok: false, items: null })),
     listAuctions(now).catch(() => null),

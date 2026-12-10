@@ -46,9 +46,6 @@ export default function AuctionCard({ auction, state, endsOn }) {
   const bidsText = isAr
     ? `${bidsCount} ${bidsCount === 1 ? 'مزايدة' : 'مزايدات'}`
     : `${bidsCount} ${bidsCount === 1 ? 'bid' : 'bids'}`;
-  const seller = auction.company?.name || auction.sellerName || auction.category || (isAr ? 'مزاد صناعي' : 'Industrial Lot');
-  const verified = auction.company?.verificationStatus === 'VERIFIED';
-
   const timeChip = state === 'ended'
     ? t('auc.state.ended')
     : left != null
@@ -59,9 +56,7 @@ export default function AuctionCard({ auction, state, endsOn }) {
     ? t('auc.currentBid')
     : isAr ? 'سعر البداية' : 'Starting bid';
 
-  const ctaLabel = state === 'ended'
-    ? t('auc.viewDetails')
-    : isAr ? 'زايد الآن' : 'Place bid';
+  const ctaLabel = t('auc.viewDetails');
 
   return (
     <article className={styles.card}>
@@ -109,15 +104,6 @@ export default function AuctionCard({ auction, state, endsOn }) {
       <div className={styles.body}>
         <header className={styles.cardHeader}>
           <div className={styles.sellerRow}>
-            <span className={styles.sellerName}>
-              {verified && (
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              )}
-              <span className={styles.sellerText} dir="auto">{seller}</span>
-            </span>
             {auction.location && (
               <span className={styles.sellerLoc} dir="auto">{auction.location}</span>
             )}

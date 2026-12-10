@@ -53,11 +53,13 @@
     --btn-padding: 0 16px;
     --btn-font: 14px;
     --btn-weight: 600;
-    --btn-bg: var(--primary);
-    --btn-hover-bg: var(--secondary);
-    --btn-ink: var(--on-primary);
-    --btn-hover-ink: var(--on-secondary);
-    --btn-line: transparent;
+    --btn-bg: transparent;
+    --btn-hover-bg: color-mix(in srgb, var(--btn-accent) 14%, transparent);
+    --btn-ink: var(--btn-accent);
+    --btn-hover-ink: var(--btn-accent);
+    --btn-line: var(--btn-accent);
+    --flair: var(--primary);
+    --flair-ink: var(--on-primary);
     flex: none;
     height: 40px;
 }
@@ -86,6 +88,8 @@
     --btn-ink: var(--on-surface);
     --btn-hover-ink: var(--on-surface);
     --btn-line: var(--outline-variant);
+    --flair: var(--primary);
+    --flair-ink: var(--on-primary);
     flex: none;
     height: 40px;
 }
@@ -95,22 +99,21 @@
     --btn-hover-bg: var(--surface-low);
 }
 
-/* Left Filter Sidebar: CLOSED by default on all screens; opens when #filters-toggle is checked */
+/* Light-mode hover: soft primary tint instead of heavy fill */
+:global([data-theme="light"]) .toggleBtn,
+:global([data-theme="light"]) .closeFilters,
+:global([data-theme="light"]) .clearBtn {
+    --flair: color-mix(in srgb, var(--primary) 20%, transparent);
+    --flair-ink: var(--primary);
+}
+
+/* Left Filter Sidebar */
 .sidebar {
     position: sticky;
     top: calc(var(--nav-h, 64px) + 16px);
     align-self: start;
     min-width: 0;
-}
-
-:global(body:has(#filters-toggle:not(:checked))) .sidebar {
-    display: none;
-}
-
-:global(body:has(#filters-toggle:checked)) .toggleBtn {
-    --btn-bg: var(--primary-container);
-    --btn-ink: var(--on-primary-container);
-    --btn-line: var(--primary);
+    overflow: hidden;
 }
 
 .filterCollapse {
@@ -118,6 +121,8 @@
 }
 
 .sidePanel {
+    width: 272px;
+    max-width: 100%;
     padding: 16px;
     border-radius: 12px;
     background: var(--surface-low);
@@ -125,6 +130,18 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: none;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+:global(body:has(#filters-toggle:checked)) .sidePanel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
 }
 
 :global([data-theme="light"]) .sidePanel {
@@ -184,6 +201,8 @@
     --btn-ink: var(--on-surface);
     --btn-hover-ink: var(--on-surface);
     --btn-line: var(--outline-variant);
+    --flair: var(--primary);
+    --flair-ink: var(--on-primary);
     --btn-padding: 0;
     width: 32px;
     height: 32px;
@@ -291,17 +310,13 @@
     position: relative;
 }
 
-.selectField {
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
-    background-image: none !important;
+.selectWrap select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
     padding-inline-end: 34px;
     cursor: pointer;
-}
-
-.selectField::-ms-expand {
-    display: none;
 }
 
 .selectWrap option {
@@ -347,44 +362,149 @@
     cursor: pointer;
 }
 
-/* 2-Column Price Inputs */
-.rangeGrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+.radioRowInline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 14px;
 }
 
-.rangeInput {
+/* Price Range: inputs + dual slider */
+.rangeBox {
+    display: grid;
+    gap: 10px;
+}
+
+.rangeHead {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--on-surface-variant);
+}
+
+.rangeSide {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+}
+
+.rangeSide:last-child {
+    text-align: end;
+}
+
+.rangeNum {
     width: 100%;
     min-width: 0;
-    height: 38px;
+    height: 34px;
     padding-inline: 10px;
+    border: 1px solid var(--outline-variant);
     border-radius: 8px;
     background: var(--surface);
-    border: 1px solid var(--outline-variant);
     color: var(--on-surface);
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 500;
+    font: inherit;
+    font-size: 14px;
     font-variant-numeric: tabular-nums;
-    -moz-appearance: textfield;
     appearance: textfield;
 }
 
-.rangeInput:hover {
+.rangeNum:hover {
     border-color: var(--outline);
 }
 
-.rangeInput:focus {
+.rangeNum:focus {
     outline: 0;
     border-color: var(--primary);
-    box-shadow: 0 0 0 1px var(--primary);
 }
 
-.rangeInput::-webkit-outer-spin-button,
-.rangeInput::-webkit-inner-spin-button {
+.rangeNum::-webkit-outer-spin-button,
+.rangeNum::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+
+.rangeSlider {
+    position: relative;
+    height: 22px;
+}
+
+.rangeTrack,
+.rangeFill {
+    position: absolute;
+    top: calc(50% - 3px);
+    height: 6px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.rangeTrack {
+    inset-inline: 0;
+    background: var(--outline-variant);
+}
+
+.rangeFill {
+    inset-inline-start: var(--lo, 0%);
+    inline-size: var(--span, 0%);
+    background: var(--primary);
+}
+
+.rangeSlider input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.rangeSlider input[type="range"]::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+}
+
+.rangeSlider input[type="range"]::-moz-range-track {
+    height: 100%;
+    background: transparent;
+}
+
+.rangeSlider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 1px var(--outline-variant);
+    pointer-events: auto;
+    cursor: grab;
+    transition: transform .15s ease;
+}
+
+.rangeSlider input[type="range"]::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.12);
+}
+
+.rangeSlider input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 1px var(--outline-variant);
+    pointer-events: auto;
+    cursor: grab;
+}
+
+.rangeSlider input[type="range"]:focus-visible {
+    outline: 0;
 }
 
 /* Verified Sellers Row */
@@ -425,21 +545,40 @@
 }
 
 .apply {
+    --btn-bg: var(--primary);
+    --btn-ink: var(--on-primary);
+    --btn-line: transparent;
+    --btn-padding: 0 16px;
+    --btn-radius: 8px;
+    --btn-font: 13px;
+    --btn-weight: 600;
+    --flair: var(--primary);
+    --flair-ink: var(--on-primary);
     height: 38px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--primary);
-    color: var(--on-primary);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    width: 100%;
     cursor: pointer;
-    transition: background-color var(--dur-state, 120ms) ease;
 }
 
 .apply:hover {
-    background: var(--secondary);
-    color: var(--on-secondary);
+    --btn-bg: var(--primary-container);
+    --btn-ink: var(--on-primary-container);
+}
+
+.clearBtn {
+    --btn-bg: transparent;
+    --btn-ink: var(--on-surface-variant);
+    --btn-line: var(--outline-variant);
+    --btn-hover-bg: var(--surface-container);
+    --btn-hover-ink: var(--on-surface);
+    --btn-padding: 0 16px;
+    --btn-radius: 8px;
+    --btn-font: 13px;
+    --btn-weight: 600;
+    --flair: var(--primary);
+    --flair-ink: var(--on-primary);
+    height: 38px;
+    width: 100%;
+    cursor: pointer;
 }
 
 /* Active Filter Chips */
@@ -698,15 +837,32 @@
     font-size: 12px;
 }
 
+/* Collapsible Sidebar: animated on desktop, hidden on mobile until toggled */
 @media (max-width: 1023px) {
     .sidebar {
         position: static;
+        overflow: visible;
+    }
+
+    .sidePanel {
+        width: 100%;
+    }
+
+    :global(body:has(#filters-toggle:not(:checked))) .sidebar {
+        display: none;
     }
 }
 
 @media (max-width: 639px) {
     .uploadChipBtn span {
         display: none;
+    }
+
+    .uploadChipBtn {
+        width: 30px;
+        padding: 0;
+        justify-content: center;
+        background: transparent;
     }
 }
 /* end b2b search & filter sidebar */

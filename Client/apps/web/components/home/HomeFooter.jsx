@@ -66,10 +66,6 @@ export default async function HomeFooter() {
             <BikiaLogo />
           </Link>
           <p>{t('h.foot.about')}</p>
-          <div className={styles.footTrust}>
-            <span className={styles.footBadge}>1 EGP = 1 SPX</span>
-            <span className={styles.footBadge}>B2B Escrow Protected</span>
-          </div>
         </div>
         {columns.map((c) => (
           <nav key={c.title} className={styles.footCol} aria-label={t(c.title)}>

@@ -13,7 +13,7 @@
 .payCard {
     display: grid;
     gap: 14px;
-    padding: clamp(18px, 3vw, 26px);
+    padding: 26px;
     border: 1px solid var(--dash-line);
     border-radius: 20px;
     background: var(--dash-card);

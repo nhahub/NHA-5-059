@@ -36,7 +36,6 @@ export default function PrivacyPage() {
   const { t, lang, dir } = usePreferences();
   const [activeId, setActiveId] = useState(SECTION_IDS[0]);
   const [progress, setProgress] = useState(0);
-  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -66,7 +65,6 @@ export default function PrivacyPage() {
           ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
           : 0,
       );
-      setShowTop(window.scrollY > 560);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -118,19 +116,6 @@ export default function PrivacyPage() {
     className: styles.alternateTitle,
     lang: lang === 'ar' ? 'en' : 'ar',
     dir: lang === 'ar' ? 'ltr' : 'rtl',
-  };
-  const backToTopProps = {
-    className: styles.backToTop,
-    type: 'button',
-    'aria-label': t('privacy.backToTop'),
-    'data-visible': showTop || undefined,
-    onClick: () =>
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth',
-      }),
   };
 
   return (
@@ -212,10 +197,6 @@ export default function PrivacyPage() {
           })}
         </div>
       </div>
-      <button {...backToTopProps}>
-        <span aria-hidden="true">↑</span>
-        {t('privacy.backToTop')}
-      </button>
     </main>
   );
 }

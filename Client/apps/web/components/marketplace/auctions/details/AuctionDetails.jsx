@@ -14,6 +14,7 @@ import {
 } from '@bikia/catalog/auctions';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { getSessionUser } from '@/lib/auth/client';
+import FlairButton from '@bikia/ui/FlairButton';
 import { getMyPreviews, previewRequestToInspection } from '@/api/previews';
 import AuctionBidAction from './AuctionBidAction';
 import AuctionInspectionAction from './AuctionInspectionAction';
@@ -115,7 +116,6 @@ export default function AuctionDetails({ auction }) {
   const facts = [
     [t('auc.details.listingStatus'), auction.listingStatus ? t(`listings.manage.status.${auction.listingStatus}`) : '—'],
     [t('auc.details.type'), t('auc.details.typeValue')],
-    [t('auc.details.seller'), auction.sellerCompany],
     [t('auc.details.lot'), t('auc.details.lotValue')],
     [t('listings.filter.condition'), condition],
     [t('auc.details.startsAt'), startsOn],
@@ -142,9 +142,9 @@ export default function AuctionDetails({ auction }) {
 
   return (
     <main className={sharedStyles.page}>
-      <Link href="/auctions" className={styles.detailsBack}>
+      <FlairButton href="/auctions" className={styles.detailsBack}>
         ← {t('auctions.back')}
-      </Link>
+      </FlairButton>
       <article className={styles.detailCard}>
         <div className={styles.detailMedia}>
           <div className={styles.detailGallery}>

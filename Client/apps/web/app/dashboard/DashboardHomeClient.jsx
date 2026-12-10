@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import DashboardClient from '@/components/dashboard/DashboardClient';
 import { DashboardOverviewSkeleton } from '@/components/dashboard/DashboardSkeletons';
 import { getAccessToken } from '@/api/client';
@@ -53,10 +53,13 @@ function normalizeRole(roles = []) {
 }
 
 export default function DashboardHomeClient() {
-  const [role] = useState(() => {
+  const [role, setRole] = useState('SELLER');
+
+  useEffect(() => {
     const payload = tokenPayload(getAccessToken());
-    return normalizeRole(payload?.roles);
-  });
+    const nextRole = normalizeRole(payload?.roles);
+    if (nextRole && nextRole !== 'SELLER') setRole(nextRole);
+  }, []);
 
   return (
     <Suspense fallback={<DashboardOverviewSkeleton />}>

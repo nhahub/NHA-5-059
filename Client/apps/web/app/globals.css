@@ -1,4 +1,4 @@
-﻿@import '../../../packages/ui/theme.css';
+@import '../../../packages/ui/theme.css';
 
 * {
     box-sizing: border-box;
@@ -8,6 +8,7 @@ html,
 body {
     margin: 0;
     height: 100%;
+    overflow-x: clip;
     background: var(--surface);
     color: var(--on-surface);
     font-family: "Instrument Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -104,38 +105,72 @@ html[lang="ar"] * {
 
 /* start brand */
 .brand {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 10px
 }
 
-.brand-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+.brand-mark {
+    position: relative;
+    display: block;
+    width: 96px;
+    aspect-ratio: 860 / 450;
+    background: url("/images/bikia-onecolor.svg") center / contain no-repeat;
+    filter: brightness(0.6) saturate(1.05)
 }
 
-.brand-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--primary);
-    color: var(--on-primary);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    transition: background-color var(--dur-state) var(--ease-state), color var(--dur-state) var(--ease-state);
+html[lang="ar"] .brand-mark {
+    aspect-ratio: 2 / 1;
+    zoom: 1.15;
+    background: none
 }
 
-.brand-wordmark {
-    font-family: "Wix Madefor Display", "IBM Plex Sans Arabic", sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 24px;
-    letter-spacing: -0.02em;
-    color: var(--on-surface);
+html[lang="ar"] .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/bikia-ar-dark.png") center / contain no-repeat;
+    pointer-events: none
+}
+
+html[lang="ar"] .brand-run { display: none }
+html[lang="ar"] .brand-run-ar { display: block }
+
+/* end brand */
+/* start brand light */
+.brand-run,
+.brand-run-ar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none
+}
+
+.brand-run-ar { display: none }
+
+.brand-run path {
+    stroke: var(--brand-stroke);
+    stroke-width: 5;
+    stroke-dasharray: 15 85;
+    filter: drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 12px var(--brand-glow));
+    animation: bikia-run 4s linear infinite
+}
+
+.brand-run-ar path {
+    stroke: var(--brand-stroke);
+    stroke-width: 10;
+    stroke-dasharray: 3 7;
+    filter: drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 12px var(--brand-glow));
+    animation: bikia-run 18s linear infinite
+}
+
+@keyframes bikia-run {
+    to {
+        stroke-dashoffset: -100
+    }
 }
 
 .brand-tag {
@@ -146,7 +181,24 @@ html[lang="ar"] * {
     line-height: 1.4;
     text-transform: uppercase;
 }
-/* end brand */
+/* end brand light */
+
+/* start support fab */
+.support-fab {
+    position: fixed !important;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    right: calc(max(20px, env(safe-area-inset-right)) + 88px);
+    z-index: 359;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+}
+/* end support fab */
 
 /* start dashboard */
 .dash {
@@ -158,7 +210,7 @@ html[lang="ar"] * {
 
 .dash h1 {
     font-weight: 600;
-    font-size: clamp(24px, 3vw, 32px);
+    font-size: 32px;
     margin: 0;
 }
 
@@ -300,3 +352,39 @@ html[lang="ar"] * {
     }
 }
 /* end motion */
+
+/* start global flair buttons */
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([class*="askPill" i]):not([class*="bubble" i]) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid var(--btn-accent, var(--primary)) !important;
+    border-radius: var(--btn-radius, 10px) !important;
+    color: var(--btn-accent, var(--primary)) !important;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease-out,
+        border-color 120ms ease-out,
+        color 120ms ease-out;
+}
+
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([class*="askPill" i]):not([class*="bubble" i]):hover:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--btn-accent, var(--primary)) 14%, transparent) !important;
+    color: var(--btn-accent, var(--primary)) !important;
+}
+
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([class*="askPill" i]):not([class*="bubble" i]):disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+/* end global flair buttons */
+
+/* start button accent tokens (web only) */
+:root,
+[data-theme="dark"] {
+    --btn-accent: #E8D5AE;
+}
+
+[data-theme="light"] {
+    --btn-accent: #001D39;
+}
+/* end button accent tokens */

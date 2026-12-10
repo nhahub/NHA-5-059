@@ -1,4 +1,138 @@
-/* Auth screens (login / register / forgot / reset / verify) - extracted from globals.css */
+/* Auth screens (login / register / forgot / reset / verify) */
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.auth-brandPanel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(24px, 4vw, 48px);
+    background: #0A0E14;
+    color: #E2E8F0;
+    border-inline-end: 1px solid rgba(148, 163, 184, .16);
+}
+
+.auth-brandTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.auth-homeBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid rgba(123, 189, 232, .3);
+    border-radius: 10px;
+    background: rgba(10, 14, 20, .35);
+    color: #E2EEF8;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+
+.auth-homeBtn:hover {
+    border-color: #7BBDE8;
+    background: #0A0E14;
+}
+
+[dir="rtl"] .auth-flip {
+    transform: scaleX(-1);
+}
+
+.auth-brandBody {
+    max-width: 460px;
+    margin-block: auto;
+}
+
+.auth-logoWrap {
+    margin-bottom: 28px;
+}
+
+.auth-logoWrap .brand-mark {
+    filter: var(--logo-filter);
+}
+
+.auth-headline {
+    margin: 0;
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+}
+
+.auth-hl1 {
+    display: block;
+    color: #F4F8FC;
+}
+
+.auth-hl2 {
+    display: block;
+    color: #E8B64C;
+}
+
+.auth-lead {
+    margin: 16px 0 0;
+    color: #BDD8E9;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.auth-brandFoot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8FB0C9;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.auth-formPanel {
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 48px);
+    background: var(--bg);
+}
+
+.auth-card {
+    width: min(440px, 100%);
+    padding: clamp(24px, 3vw, 34px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+}
+
+.auth-card.is-wide {
+    width: min(520px, 100%);
+}
+
+@media (max-width: 900px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brandPanel {
+        border-inline-end: 0;
+        border-bottom: 1px solid rgba(73, 118, 159, .3);
+        padding: 20px 20px 28px;
+    }
+
+    .auth-brandFoot {
+        display: none;
+    }
+}
 
 /* start stage */
 .stage {
@@ -27,26 +161,22 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: #0F141C
+    background: #0A0E14
 }
 
 .photo-bg::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: url(/images/scrap-yard.jpg) center 62%/cover no-repeat;
-    filter: brightness(.78) contrast(1.08) saturate(.88)
+    inset: -8px;
+    background: url("https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1920&q=85") center 55%/cover no-repeat;
+    filter: brightness(.65) contrast(1.06) saturate(.88) blur(1px)
 }
 
 .photo-bg::after {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(120% 72% at 18% -12%, rgba(22, 73, 120, .62) 0%, rgba(22, 73, 120, 0) 56%),
-        radial-gradient(80% 42% at 86% 6%, rgba(15, 20, 28, .55) 0%, rgba(15, 20, 28, 0) 60%),
-        linear-gradient(180deg, rgba(22, 28, 38, .58) 0%, rgba(13, 29, 41, .22) 40%, rgba(22, 28, 38, .36) 70%, rgba(15, 20, 28, .52) 100%),
-        linear-gradient(90deg, rgba(15, 20, 28, .78) 0%, rgba(15, 20, 28, .36) 30%, rgba(22, 28, 38, .08) 55%, rgba(22, 28, 38, 0) 70%)
+    background: rgba(10, 14, 20, .35)
 }
 
 .vignette {
@@ -54,8 +184,7 @@
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    background: linear-gradient(90deg, rgba(15, 20, 28, .62) 0%, rgba(22, 28, 38, .26) 30%, transparent 58%),
-        radial-gradient(120% 90% at 60% 50%, transparent 60%, rgba(10, 14, 20, .38))
+    background: linear-gradient(90deg, rgba(10, 14, 20, .82) 0%, rgba(10, 14, 20, .35) 48%, rgba(10, 14, 20, .2) 100%)
 }
 
 /* end stage */
@@ -78,6 +207,10 @@
 
 .hero-brand {
     margin-bottom: 30px
+}
+
+.hero-brand .brand-mark {
+    filter: var(--logo-filter)
 }
 
 .hero h1 {
@@ -105,6 +238,7 @@
     position: absolute;
     left: 50%;
     top: 50%;
+    z-index: 4;
     width: min(380px, 92vw);
     transform: translate(-50%, -50%);
     opacity: 0;
@@ -126,15 +260,15 @@
 
 .login-card {
     position: relative;
-    max-height: calc(100dvh - 16px);
-    overflow-y: auto;
-    padding: 26px 24px 22px;
-    border-radius: 4px;
-    background: radial-gradient(130% 90% at 50% -10%, rgba(110, 178, 222, .08), transparent 62%), linear-gradient(180deg, var(--panel-a), var(--panel-b));
-    border: 1px solid var(--card-border);
-    box-shadow: var(--card-shadow);
+    max-height: none;
+    overflow: visible;
+    padding: 16px 8px;
+    border-radius: 16px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
     transform: translateY(8px);
-    transition: transform 1s cubic-bezier(.2, .7, .2, 1)
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1)
 }
 
 .is-in .login-card {
@@ -156,7 +290,28 @@
 }
 
 .lf {
-    --acc: var(--neon)
+    --acc: var(--neon);
+    --field-bg: #182334;
+    --field-bg-focus: #1F2F46;
+    --field-line: rgba(123, 189, 232, .42);
+    --field-line-hover: #7BBDE8;
+    --ph: #A3B8CE;
+    --ink: #FFFFFF;
+    --ink-strong: #FFFFFF;
+    --mut: #CBD5E1;
+    --icon: #7BBDE8
+}
+
+[data-theme="light"] .stage:not(.is-3d) .lf {
+    --field-bg: #FFFFFF;
+    --field-bg-focus: #F8FBFF;
+    --field-line: rgba(10, 14, 20, .35);
+    --field-line-hover: #0A0E14;
+    --ph: #5B7894;
+    --ink: #081A2E;
+    --ink-strong: #001D39;
+    --mut: #33628A;
+    --icon: #0A0E14
 }
 
 .lf-panel .lf h2 {
@@ -264,7 +419,7 @@
 .lf-textarea:focus-visible {
     border-color: var(--neon);
     background: var(--field-bg-focus);
-    box-shadow: 0 0 0 3px rgba(110, 178, 222, .22)
+    box-shadow: 0 0 0 3px rgba(var(--glow-rgb),.22)
 }
 
 .lf input[aria-invalid=true],
@@ -307,7 +462,7 @@
 .lf-phone:focus-within {
     border-color: var(--neon);
     background: var(--field-bg-focus);
-    box-shadow: 0 0 0 3px rgba(110, 178, 222, .22)
+    box-shadow: 0 0 0 3px rgba(var(--glow-rgb),.22)
 }
 
 .lf-phone:has(input[aria-invalid=true]) {
@@ -442,7 +597,7 @@
 
 .lf-country-list li:hover,
 .lf-country-list li:focus-visible {
-    background: rgba(110, 178, 222, .14);
+    background: rgba(var(--glow-rgb),.14);
     outline: none
 }
 
@@ -488,7 +643,7 @@
 .lf-select select:focus-visible {
     border-color: var(--neon);
     background: var(--field-bg-focus);
-    box-shadow: 0 0 0 3px rgba(110, 178, 222, .22)
+    box-shadow: 0 0 0 3px rgba(var(--glow-rgb),.22)
 }
 
 .lf-select select[aria-invalid=true] {
@@ -533,16 +688,20 @@
 .lf-pw button {
     position: absolute;
     inset-inline-end: 6px;
-    top: 5px;
-    height: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
     padding: 0 8px;
     border: 0;
     border-radius: 6px;
     background: transparent;
     color: var(--neon);
     font: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
+    line-height: 1;
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer
@@ -578,8 +737,8 @@
     margin-bottom: 12px;
     padding: 10px 12px;
     border-radius: 8px;
-    background: rgba(242, 139, 125, .1);
-    border: 1px solid rgba(242, 139, 125, .35);
+    background: rgba(255, 120, 90, .1);
+    border: 1px solid rgba(255, 120, 90, .35);
     color: var(--err-ink);
     font-size: 14px
 }
@@ -624,11 +783,21 @@
 
 /* start buttons */
 .lf-submit {
+    --btn-bg: #195A96;
+    --btn-line: #7BBDE8;
+    --btn-ink: #FFFFFF;
     --btn-radius: 10px;
-    --btn-font: 17px;
+    --btn-font: 16.5px;
+    --btn-weight: 700;
     --btn-padding: 0 1.1rem;
     width: 100%;
     height: 48px
+}
+
+[data-theme="light"] .stage:not(.is-3d) .lf-submit:not(.lf-back) {
+    --btn-bg: #0A0E14;
+    --btn-line: #0A0E14;
+    --btn-ink: #FFFFFF
 }
 
 .lf-signup {
@@ -643,7 +812,10 @@
 }
 
 .lf-google {
-    --btn-radius: 8px;
+    --btn-bg: var(--panel);
+    --btn-line: var(--field-line);
+    --btn-ink: var(--ink);
+    --btn-radius: 10px;
     --btn-font: 15px;
     --btn-padding: 0 1rem;
     width: 100%;
@@ -677,6 +849,9 @@
 }
 
 .skip-wrap button {
+    --btn-bg: var(--panel);
+    --btn-line: var(--field-line);
+    --btn-ink: var(--ink);
     --btn-radius: 999px;
     --btn-font: 15px;
     --btn-padding: 13px 24px
@@ -686,14 +861,41 @@
 
 /* start static panel */
 .login-anchor.login-static {
-    width: min(440px, 92vw);
-    max-height: calc(100dvh - 24px);
+    position: fixed;
+    inset: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    transform: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(54px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
     transition: none
 }
 
+.login-anchor.login-static::-webkit-scrollbar {
+    display: none
+}
+
 .login-anchor.login-static .login-card {
+    width: min(460px, 100%);
+    height: auto;
+    max-height: none;
+    margin: auto;
+    padding: clamp(10px, 2vw, 18px) 4px;
     transform: none;
-    transition: none
+    transition: none;
+    overflow: visible
+}
+
+.login-anchor.login-static .login-card.is-account {
+    width: min(720px, 100%)
 }
 
 .login-inner {
@@ -713,8 +915,8 @@
     transform: none;
     width: 100%;
     max-width: 380px;
-    margin: 0 0 18px;
-    padding-bottom: 18px;
+    margin: 0 0 clamp(8px, 1.4vh, 14px);
+    padding-bottom: clamp(8px, 1.4vh, 14px);
     border-bottom: 1px solid var(--line);
     text-align: center;
     transition: none;
@@ -724,7 +926,7 @@
 .hero.hero-static .hero-brand {
     display: flex;
     justify-content: center;
-    margin-bottom: 14px
+    margin-bottom: clamp(4px, 1vh, 10px)
 }
 
 .hero.hero-static .brand {
@@ -732,35 +934,29 @@
     text-align: center
 }
 
+.hero.hero-static .brand-mark {
+    width: clamp(92px, 15vh, 148px)
+}
+
 .hero.hero-static h1 {
-    font-size: clamp(24px, 4.6vw, 34px);
+    font-size: clamp(20px, 3.2vw, 28px);
     line-height: 1.1
 }
 
-.stage.is-compact .photo-bg,
-.stage.is-compact .vignette {
-    display: none
+.stage.is-compact .login-anchor.login-static .login-card .lf-register .lf-chip {
+    background: var(--field-bg);
+    border-color: var(--field-line);
+    color: var(--ink)
 }
 
-.stage.is-compact .login-anchor.login-static {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    max-height: none;
-    transform: none
+.stage.is-compact .login-anchor.login-static .login-card .lf-register .lf-back {
+    --btn-bg: var(--panel);
+    --btn-line: var(--field-line);
+    --btn-ink: var(--ink)
 }
 
-.stage.is-compact .login-anchor.login-static .login-card {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain
+.stage.is-compact .login-anchor.login-static .login-card.is-account {
+    width: min(720px, 100%)
 }
 
 /* end static panel */
@@ -768,10 +964,14 @@
 /* start flat layout */
 
 .stage.is-compact .login-card .login-inner {
-    height: 100%;
+    height: auto;
     min-height: 0;
-    justify-content: center;
-    padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left))
+    justify-content: flex-start;
+    padding: 0
+}
+
+.stage.is-compact .login-card .login-inner>.lf {
+    max-width: none
 }
 
 .stage.is-compact .login-card .hero.hero-static {
@@ -837,16 +1037,17 @@
 }
 
 .stage.is-compact .login-card.is-account .brand-mark {
-    width: clamp(60px, 12vh, 120px)
+    width: clamp(78px, 14vw, 118px)
 }
 
 .stage.is-compact .login-card.is-account .hero.hero-static {
-    margin-bottom: clamp(2px, .6vh, 8px);
-    padding-bottom: clamp(2px, .6vh, 8px)
+    margin-bottom: 10px;
+    padding-bottom: 10px
 }
 
 .stage.is-compact .login-card.is-account .lf-register .lf-fields {
-    row-gap: 2px
+    row-gap: 8px;
+    column-gap: 12px
 }
 
 .stage.is-compact .login-card.is-account .lf-register .lf-field {
@@ -854,11 +1055,9 @@
 }
 
 .stage.is-compact .login-card.is-account .lf-register .lf-field .lf-err {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 11px;
-    line-height: 1.15
+    font-size: 11.5px;
+    line-height: 1.25;
+    margin-top: 3px
 }
 
 .stage.is-compact .login-card.is-account .lf-register input[type=email],
@@ -867,188 +1066,107 @@
 .stage.is-compact .login-card.is-account .lf-register input[type=password],
 .stage.is-compact .login-card.is-account .lf-register .lf-phone,
 .stage.is-compact .login-card.is-account .lf-register .lf-select select {
-    height: clamp(36px, 5vh, 44px)
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-field label {
-    margin-bottom: clamp(2px, .5vh, 5px)
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-field .lf-ic,
-.stage.is-compact .login-card.is-account .lf-register .lf-field .lf-ic svg {
-    width: 14px;
-    height: 14px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-field .lf-ic {
-    inset-inline-start: 8px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-field input {
-    padding-inline: 26px 12px;
+    height: 40px;
     font-size: 14px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-submit {
-    height: clamp(38px, 5.4vh, 46px)
+.stage.is-compact .login-card.is-account .lf-register .lf-field label {
+    margin-bottom: 4px;
+    font-size: 13px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-rules {
-    margin-top: 2px;
-    font-size: clamp(10px, 1.3vh, 12px);
-    gap: 1px 8px
+.stage.is-compact .login-card.is-account .lf-register .lf-field .lf-ic {
+    inset-inline-start: 11px;
+    width: 16px;
+    height: 16px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-textarea {
-    min-height: clamp(56px, 10vh, 84px)
+.stage.is-compact .login-card.is-account .lf-register .lf-field .lf-ic svg {
+    width: 16px;
+    height: 16px
+}
+
+.stage.is-compact .login-card.is-account .lf-register .lf-field input:not(.lf-phone input) {
+    padding-inline: 36px 12px
+}
+
+.stage.is-compact .login-card.is-account .lf-register .lf-pw input {
+    padding-inline: 36px 56px
+}
+
+.stage.is-compact .login-card.is-account .lf-register .lf-pw button {
+    top: 50%;
+    inset-inline-end: 6px;
+    height: 28px;
+    padding: 0 6px;
+    transform: translateY(-50%);
+    font-size: 11.5px
 }
 
 .stage.is-compact .login-card.is-account .lf-register .lf-phone {
-    padding-inline-start: 8px
+    padding-inline-start: 10px
 }
 
 .stage.is-compact .login-card.is-account .lf-register .lf-phone .lf-dial {
-    gap: 2px;
+    gap: 4px;
     padding-block: 0;
-    padding-inline: 2px 4px;
+    padding-inline: 2px 6px;
     font-size: 14px
 }
 
 .stage.is-compact .login-card.is-account .lf-register .lf-phone input {
     padding-block: 0;
-    padding-inline: 5px 8px;
+    padding-inline: 8px 10px;
     font-size: 14px
 }
 
-.stage.is-compact .login-card.is-account .lf-register[dir=rtl] .lf-phone input {
-    padding: 0 5px 0 8px
+.stage.is-compact .login-card.is-account .lf-register .lf-submit {
+    height: 42px;
+    font-size: 15px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-select select {
-    padding-block: 0;
-    padding-inline: 24px 28px;
-    font-size: 12px
+.stage.is-compact .login-card.is-account .lf-register .lf-rules {
+    margin-top: 6px;
+    font-size: 11.5px;
+    gap: 3px 10px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-select .lf-ic {
-    inset-inline-start: 7px;
-    width: 14px;
-    height: 14px
+.stage.is-compact .login-card.is-account .lf-register .lf-textarea {
+    height: 54px;
+    min-height: 54px;
+    padding: 8px 12px;
+    font-size: 14px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-select .lf-ic svg {
-    width: 14px;
-    height: 14px
+.stage.is-compact .login-card.is-account .lf-register .lf-interests {
+    margin-bottom: 2px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-select-caret {
-    inset-inline-end: 8px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-pw .lf-ic,
-.stage.is-compact .login-card.is-account .lf-register .lf-pw .lf-ic svg {
-    width: 14px;
-    height: 14px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-pw .lf-ic {
-    display: none
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-pw input {
-    padding-block: 0;
-    padding-inline: 12px 38px;
-    font-size: 12px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-pw button {
-    top: 50%;
-    inset-inline-end: 2px;
-    height: 26px;
-    padding: 0 4px;
-    transform: translateY(-50%);
-    font-size: 10px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-country {
-    padding: 6px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-country-search {
-    height: 34px;
-    margin-bottom: 4px;
-    padding: 0 10px;
+.stage.is-compact .login-card.is-account .lf-register .lf-interests .lf-label {
+    margin-bottom: 5px;
     font-size: 13px
 }
 
-.stage.is-compact .login-card.is-account .lf-register .lf-country-list {
-    max-height: 168px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-country-list li,
-.stage.is-compact .login-card.is-account .lf-register .lf-country-empty {
-    gap: 8px;
-    padding: 6px 8px;
-    font-size: 13px
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-field label {
-    margin-bottom: 2px;
-    font-size: 13px
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-field input,
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-phone,
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-phone input,
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-select select {
-    height: clamp(32px, 4.6vh, 40px);
-    font-size: 13px
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-field .lf-err {
-    font-size: 10px;
-    line-height: 1.1
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-textarea {
-    min-height: clamp(44px, 8vh, 64px);
-    font-size: 13px
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-submit {
-    height: clamp(34px, 4.8vh, 42px)
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-step-actions {
-    gap: 10px;
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    padding-block: 8px max(8px, env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(10, 14, 20, 0), rgba(10, 14, 20, .9) 30%)
-}
-
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-interest-chips {
+.stage.is-compact .login-card.is-account .lf-register .lf-interest-chips {
     gap: 6px
 }
 
-.stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-chip {
-    padding-inline: 8px;
-    font-size: 13px
+.stage.is-compact .login-card.is-account .lf-register .lf-chip {
+    height: 30px;
+    padding-inline: 11px;
+    font-size: 12.5px
 }
 
-.stage.is-compact .login-card.is-account:has(.lf-textarea) .hero.hero-static {
-    margin-bottom: clamp(2px, .5vh, 6px);
-    padding-bottom: clamp(2px, .5vh, 6px)
+.stage.is-compact .login-card.is-account .lf-register .lf-step-actions {
+    gap: 10px;
+    margin-top: 4px
 }
 
-.stage.is-compact .login-card.is-account:has(.lf-textarea) .lf-signup {
-    padding-top: 8px
-}
-
-.stage.is-compact .login-card.is-account .lf-register .lf-fields:has(.lf-textarea)>.lf-field:has(input[name="country-name"]),
-.stage.is-compact .login-card.is-account .lf-register .lf-fields:has(.lf-textarea)>.lf-field:has(input[name="address-level2"]) {
-    flex: 0 0 calc(50% - 8px)
+.stage.is-compact .login-card.is-account .lf-register .lf-signup {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    text-align: center
 }
 
 /* end flat create account */
@@ -1111,14 +1229,14 @@
     display: grid;
     place-items: center;
     color: var(--neon);
-    background: rgba(110, 178, 222, .1);
-    border: 1px solid rgba(110, 178, 222, .35)
+    background: rgba(var(--glow-rgb),.1);
+    border: 1px solid rgba(var(--glow-rgb),.35)
 }
 
 .lf-done-ic.is-warn {
     color: var(--err-ink);
-    background: rgba(242, 139, 125, .1);
-    border-color: rgba(242, 139, 125, .35)
+    background: rgba(255, 120, 90, .1);
+    border-color: rgba(255, 120, 90, .35)
 }
 
 .lf-done .lf-sub {
@@ -1226,26 +1344,31 @@
 /* end touch */
 
 /* start mobile landscape */
-@media (max-height: 520px) and (orientation: landscape) {
-    .stage.is-compact .login-inner {
+@media (max-height: 580px) and (orientation: landscape) {
+    .stage.is-compact .login-anchor.login-static .login-card:not(.is-account) {
+        width: min(760px, 100%)
+    }
+
+    .stage.is-compact .login-card:not(.is-account) .login-inner {
         flex-direction: row;
         align-items: center;
+        justify-content: center;
         gap: clamp(20px, 4vw, 44px)
     }
 
-    .stage.is-compact .hero.hero-static {
-        flex: 0 1 36%;
+    .stage.is-compact .login-card:not(.is-account) .hero.hero-static {
+        flex: 0 1 38%;
         width: auto;
-        max-width: 300px;
+        max-width: 280px;
         margin: 0;
         padding: 0 clamp(16px, 3vw, 32px) 0 0;
         border-bottom: 0;
         border-right: 1px solid var(--line)
     }
 
-    .stage.is-compact .login-inner>.lf {
-        flex: 1 1 52%;
-        max-width: 400px
+    .stage.is-compact .login-card:not(.is-account) .login-inner>.lf {
+        flex: 1 1 56%;
+        max-width: 380px
     }
 
     .stage.is-compact .brand-mark {
@@ -1268,7 +1391,7 @@
     }
 
     .stage.is-compact .lf-pw button {
-        top: 3px
+        top: 50%
     }
 
     .stage.is-compact .lf-submit {
@@ -1347,7 +1470,7 @@
     }
 
     .skip-wrap button {
-        --btn-bg: rgba(10, 11, 12, .55);
+        --btn-bg: rgba(10, 12, 11, .55);
         --btn-line: rgba(255, 255, 255, .22);
         --btn-padding: 0 26px;
         --btn-font: 16px;
@@ -1386,7 +1509,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(120% 90% at 50% 50%, rgba(6, 7, 9, .5), rgba(6, 7, 9, 0) 72%);
+    background: radial-gradient(120% 90% at 50% 50%, rgba(6, 9, 6, .5), rgba(6, 9, 6, 0) 72%);
 
     opacity: 0;
     visibility: hidden;
@@ -1432,7 +1555,7 @@
     margin: 14px 0 0;
     font-size: 21px;
     line-height: 1.55;
-    color: #E2E8F0;
+    color: #dbe2d6;
     text-align: start;
     max-width: 52ch
 }
@@ -1478,7 +1601,8 @@
 }
 
 .lf-side .lf-pw button {
-    top: 12px
+    top: 50%;
+    transform: translateY(-50%)
 }
 
 .lf-side .lf-rules {
@@ -1504,30 +1628,40 @@
 
 /* end side */
 
-/* start mobile photo */
-@media (max-width: 768px),
-(max-height: 520px) and (pointer: coarse) {
-    .stage.is-compact .photo-bg {
-        display: block;
-        pointer-events: none
-    }
-
-    .stage .photo-bg::before {
-        background: url(/images/mobile-login-bg.jpg) center / cover no-repeat;
-        background-image: image-set(url(/images/mobile-login-bg.webp) type("image/webp"), url(/images/mobile-login-bg.jpg) type("image/jpeg"));
-        filter: none
-    }
-
-    .stage .photo-bg::after {
-        background: linear-gradient(180deg, rgba(10, 14, 20, .8) 0%, rgba(10, 14, 20, .66) 30%, rgba(10, 14, 20, .62) 58%, rgba(10, 14, 20, .86) 100%)
-    }
-
-    .stage.is-compact .login-anchor.login-static .login-card {
-        background: none
+@media (max-width: 1160px) {
+    .stage.is-compact .vignette {
+        background: rgba(10, 14, 20, .58)
     }
 }
 
-/* end mobile photo */
+@media (max-width: 600px) {
+    .stage.is-compact .login-anchor.login-static {
+        padding: max(62px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)) 12px
+    }
+
+    .stage.is-compact .login-anchor.login-static .login-card {
+        padding: 18px 16px;
+        border-radius: 16px
+    }
+
+    .stage.is-compact .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="given-name"]),
+    .stage.is-compact .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="family-name"]),
+    .stage.is-compact .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(.lf-phone),
+    .stage.is-compact .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(input[type="email"]),
+    .stage.is-compact .login-card.is-account .lf-register .lf-fields>.lf-field:has(.lf-select),
+    .stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="organization"]),
+    .stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(.lf-phone),
+    .stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
+    .stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]),
+    .stage.is-compact .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-line1"]) {
+        flex-basis: 100%
+    }
+
+    .stage.is-compact .login-card.is-account .lf-register .lf-pw-pair {
+        grid-template-columns: 1fr;
+        row-gap: 6px
+    }
+}
 
 /* start short photo */
 @media (max-height: 520px) and (pointer: coarse) {
@@ -1577,14 +1711,14 @@
 
 /* start auth language */
 .auth-lang {
-    --lime-a: #6EB2DE;
-    --lime-b: #164978;
-    --lime-ink: #0A0E14;
+    --lime-a: #7BBDE8;
+    --lime-b: #49769F;
+    --lime-ink: #0a1c33;
     --dock-accent: linear-gradient(180deg, var(--lime-a), var(--lime-b));
     --dock-accent-ink: var(--lime-ink);
-    --dock-accent-glow: rgba(110, 178, 222, .55);
-    --dock-ink: #E2E8F0;
-    --dock-mut: rgba(228, 237, 243, .74);
+    --dock-accent-glow: rgba(123, 189, 232, .5);
+    --dock-ink: #e8f1f8;
+    --dock-mut: rgba(232, 241, 248, .74);
     --tint: rgba(255, 255, 255, .1);
     --tint-soft: rgba(255, 255, 255, .09);
     position: absolute;
@@ -1602,10 +1736,10 @@
 }
 
 [data-theme="light"] .stage:not(.is-3d) .auth-lang {
-    --dock-ink: #0F141C;
-    --dock-mut: rgba(19, 26, 33, .68);
-    --dock-accent-ink: #E2E8F0;
-    --tint-soft: rgba(19, 26, 33, .08)
+    --dock-ink: #001D39;
+    --dock-mut: rgba(0, 29, 57, .68);
+    --dock-accent-ink: #e8f1f8;
+    --tint-soft: rgba(0, 29, 57, .08)
 }
 
 /* end auth language */
@@ -1615,6 +1749,30 @@
 
 .lf-side:has(.lf-register) {
     padding-inline: 20px 44px
+}
+
+.lf-register .lf-chip {
+    background: var(--field-bg);
+    border-color: var(--field-line);
+    color: var(--ink);
+}
+
+.lf-register .lf-chip-on {
+    background: rgba(var(--glow-rgb), .18);
+    border-color: var(--neon);
+    color: var(--ink-strong);
+}
+
+.lf-register .lf-submit:not(.lf-back) {
+    --btn-bg: var(--btn-bg-default);
+    --btn-line: var(--neon);
+    --btn-ink: #FFFFFF;
+}
+
+.lf-register .lf-back {
+    --btn-bg: var(--panel);
+    --btn-line: var(--field-line);
+    --btn-ink: var(--ink);
 }
 
 .lf-side form.lf-register {
@@ -1635,8 +1793,9 @@
 }
 
 .lf-side .lf-register .lf-intro .lf-sub {
-    font-size: 18px;
-    white-space: nowrap
+    font-size: 16.5px;
+    line-height: 1.45;
+    white-space: normal
 }
 
 .lf-side .lf-register .lf-field label {
@@ -1693,24 +1852,24 @@
 
 .lf-side .lf-register:has(.lf-textarea) .lf-fields {
     grid-template-columns: repeat(15, minmax(0, 1fr));
-    column-gap: 14px;
-    row-gap: 0
+    column-gap: 12px;
+    row-gap: 3px
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-field {
-    margin-bottom: 10px
+    margin-bottom: 0
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="organization"]) {
-    grid-column: span 9
+    grid-column: span 5
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(.lf-phone) {
-    grid-column: span 6
+    grid-column: span 5
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="company-email"]) {
-    grid-column: 1 / -1
+    grid-column: span 5
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
@@ -1720,13 +1879,13 @@
 }
 
 .lf-side:has(.lf-textarea) {
-    padding-top: 16px;
-    padding-bottom: 16px
+    padding-top: 8px;
+    padding-bottom: 8px
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-field label {
-    font-size: 14px;
-    margin-bottom: 5px
+    font-size: 12.5px;
+    margin-bottom: 2px
 }
 
 .lf-side .lf-register:has(.lf-textarea) input[type=text],
@@ -1735,21 +1894,46 @@
 .lf-side .lf-register:has(.lf-textarea) .lf-select select,
 .lf-side .lf-register:has(.lf-textarea) .lf-phone,
 .lf-side .lf-register:has(.lf-textarea) .lf-phone input[type=tel] {
-    height: 44px;
-    font-size: 14px
+    height: 33px;
+    font-size: 13px
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-phone {
-    padding-inline-start: 12px
+    padding-inline-start: 8px
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-phone .lf-dial {
-    font-size: 14px
+    font-size: 13px
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-textarea {
-    height: 64px;
-    padding: 8px 12px
+    height: 34px;
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 13px
+}
+
+.lf-side .lf-register:has(.lf-textarea) .lf-interests {
+    margin-bottom: 0
+}
+
+.lf-side .lf-register:has(.lf-textarea) .lf-interests .lf-label {
+    margin-bottom: 3px;
+    font-size: 12.5px
+}
+
+.lf-side .lf-register:has(.lf-textarea) .lf-interest-chips {
+    gap: 4px
+}
+
+.lf-side .lf-register:has(.lf-textarea) .lf-chip {
+    height: 24px;
+    padding-inline: 8px;
+    font-size: 11.5px
+}
+
+.lf-side .lf-register:has(.lf-textarea) .lf-interests .lf-hint {
+    display: none
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-step-actions {
@@ -1757,8 +1941,8 @@
 }
 
 .lf-side .lf-register:has(.lf-textarea) .lf-step-actions .lf-submit {
-    height: 46px;
-    font-size: 18px;
+    height: 36px;
+    font-size: 14.5px;
     margin: 0
 }
 
@@ -1811,15 +1995,12 @@
 
 .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="given-name"]),
 .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="family-name"]) {
-    flex: 0 0 calc(50% - 8px)
+    flex: 0 0 calc(50% - 6px)
 }
 
-.login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(.lf-phone) {
-    flex: 0 0 calc(65% - 8px)
-}
-
-.login-card.is-account .lf-register .lf-fields>.lf-field:has(.lf-select) {
-    flex: 0 0 calc(35% - 8px)
+.login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(.lf-phone),
+.login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(input[type="email"]) {
+    flex: 0 0 calc(50% - 6px)
 }
 
 .login-card.is-account .lf-register .lf-intro h2 br,
@@ -1865,11 +2046,17 @@
 /* start light theme */
 
 [data-theme="light"] .stage:not(.is-3d) .photo-bg::after {
-    background: linear-gradient(180deg, rgba(239, 242, 245, .78), rgba(239, 242, 245, .88))
+    background: rgba(238, 244, 249, .78)
 }
 
 [data-theme="light"] .stage:not(.is-3d) .vignette {
     background: none
+}
+
+[data-theme="light"] .stage.is-compact .login-anchor.login-static .login-card .lf-register .lf-chip-on {
+    background: var(--panel);
+    border-color: var(--neon);
+    color: var(--ink-strong)
 }
 
 /* end light theme */
@@ -1891,7 +2078,7 @@
     }
 
     .vignette {
-        background: linear-gradient(180deg, rgba(5, 6, 7, .6) 0%, transparent 40%)
+        background: linear-gradient(180deg, rgba(5, 7, 6, .6) 0%, transparent 40%)
     }
 
     .login-card {
@@ -1963,7 +2150,7 @@
 
 .lf-chip-on {
     border-color: var(--neon);
-    background: rgba(110, 178, 222, .14);
+    background: rgba(var(--glow-rgb),.14);
     color: var(--neon)
 }
 
@@ -1981,7 +2168,7 @@
     display: block;
     margin-top: 6px;
     font-size: 12.5px;
-    color: var(--ink-soft, #CBD5E1)
+    color: var(--ink-soft, #7d8fb3)
 }
 
 /* end interests */
@@ -1990,374 +2177,229 @@
 
 @media (min-width:769px) {
     .login-card.is-account {
-        max-height: calc(100dvh - 48px);
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-gutter: stable
+        max-height: none;
+        overflow-y: visible
     }
 
     .lf-side form.lf-register {
-        height: 414px;
-        align-content: start;
-        align-items: start;
-        overflow-y: auto;
-        overscroll-behavior: contain
+        height: 100%;
+        max-height: 454px;
+        min-height: 0;
+        align-content: safe center;
+        align-items: center;
+        overflow: visible
     }
 
     .lf-side form.lf-register .lf-fields {
-        max-height: 414px;
-        overflow-y: auto;
-        align-content: start;
-        padding-inline-end: 8px;
-        scrollbar-gutter: stable
+        max-height: none;
+        overflow: visible;
+        align-content: safe center;
+        padding-inline-end: 0
     }
 
-    .lf-side form.lf-register>button.lf-submit,
-    .lf-side form.lf-register .lf-step-actions {
-        position: sticky;
-        bottom: 0;
-        z-index: 5
+    .lf-side .lf-register .lf-fields>.lf-field {
+        margin-bottom: 4px
+    }
+
+    .lf-side .lf-register .lf-field label {
+        font-size: 13px;
+        margin-bottom: 2px
+    }
+
+    .lf-side .lf-register .lf-field .lf-err {
+        margin-top: 2px;
+        font-size: 11px;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .lf-side .lf-register input[type=email],
+    .lf-side .lf-register input[type=text],
+    .lf-side .lf-register input[type=tel],
+    .lf-side .lf-register input[type=password],
+    .lf-side .lf-register .lf-phone,
+    .lf-side .lf-register .lf-select select {
+        height: 36px;
+        font-size: 13.5px
+    }
+
+    .lf-side .lf-register .lf-pw-pair {
+        margin-bottom: 4px
+    }
+
+    .lf-side .lf-register .lf-rules {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        font-size: 11px;
+        margin-top: 3px;
+        gap: 1px 8px
+    }
+
+    .lf-side .lf-register .lf-submit {
+        height: 40px;
+        font-size: 15.5px;
+        margin-top: 2px
+    }
+
+    .lf-side .lf-register:has(.lf-textarea) input[type=text],
+    .lf-side .lf-register:has(.lf-textarea) input[type=email],
+    .lf-side .lf-register:has(.lf-textarea) input[type=tel],
+    .lf-side .lf-register:has(.lf-textarea) .lf-select select,
+    .lf-side .lf-register:has(.lf-textarea) .lf-phone,
+    .lf-side .lf-register:has(.lf-textarea) .lf-phone input[type=tel] {
+        height: 34px;
+        font-size: 13px
+    }
+
+    .lf-side .lf-register:has(.lf-textarea) .lf-textarea {
+        height: 38px;
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 13px
+    }
+
+    .lf-side .lf-register:has(.lf-textarea) .lf-chip {
+        height: 26px;
+        padding-inline: 9px;
+        font-size: 12px
+    }
+
+    .lf-side .lf-register:has(.lf-textarea) .lf-step-actions .lf-submit {
+        height: 38px;
+        font-size: 15px
     }
 
     .login-card.is-account .lf-register {
         min-height: 0
     }
 
-    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields {
-        row-gap: 2px
+    .login-card.is-account .lf-register .lf-fields {
+        row-gap: 6px
     }
 
-    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
-    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]) {
+    .login-card.is-account .lf-register .lf-field {
+        margin-bottom: 4px
+    }
+
+    .login-card.is-account .lf-register .lf-field label {
+        font-size: 13px;
+        margin-bottom: 3px
+    }
+
+    .login-card.is-account .lf-register input[type=text],
+    .login-card.is-account .lf-register input[type=email],
+    .login-card.is-account .lf-register input[type=tel],
+    .login-card.is-account .lf-register input[type=password],
+    .login-card.is-account .lf-register .lf-phone,
+    .login-card.is-account .lf-register .lf-select select {
+        height: 40px;
+        font-size: 14px
+    }
+
+    .login-card.is-account .lf-register .lf-textarea {
+        height: 48px;
+        min-height: 48px;
+        padding: 8px 12px;
+        font-size: 13.5px
+    }
+
+    .login-card.is-account .lf-register .lf-chip {
+        height: 28px;
+        padding-inline: 10px;
+        font-size: 12.5px
+    }
+
+    .login-card.is-account .lf-register .lf-interests {
+        margin-bottom: 4px
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="organization"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(.lf-phone) {
         flex-basis: calc(50% - 8px)
     }
 
-    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-line1"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-line1"]) {
+        flex-basis: calc(33.333% - 11px)
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="company-email"]),
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(.lf-textarea),
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-interests,
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-step-actions {
         flex-basis: 100%
     }
+}
 
-    .login-card.is-account .lf-register:has(.lf-textarea) .lf-step-actions {
-        position: sticky;
-        bottom: 0;
-        z-index: 3;
-        padding-block: 8px;
-        background: linear-gradient(180deg, rgba(12, 13, 15, 0), var(--panel-b) 35%)
+@media (max-width:768px) {
+    .login-card.is-account {
+        max-height: none;
+        overflow-y: visible
     }
 
-    .lf-side form.lf-register:has(.lf-textarea) {
-        align-content: start;
-        align-items: start;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-gutter: stable
+    .login-card.is-account .lf-register .lf-fields {
+        row-gap: 6px;
+        column-gap: 10px
     }
 
-    .lf-side form.lf-register:has(.lf-textarea) .lf-fields {
-        max-height: 414px;
-        overflow-y: auto;
-        padding-inline-end: 8px;
-        scrollbar-gutter: stable
+    .login-card.is-account .lf-register .lf-field {
+        margin-bottom: 2px
     }
 
-    .lf-side form.lf-register:has(.lf-textarea) .lf-step-actions {
-        position: sticky;
-        bottom: 0;
-        z-index: 4;
-        padding-block: 8px;
-        background: linear-gradient(180deg, rgba(10, 14, 20, 0), rgba(10, 14, 20, .96) 30%)
+    .login-card.is-account .lf-register .lf-field label {
+        font-size: 12.5px;
+        margin-bottom: 2px
+    }
+
+    .login-card.is-account .lf-register input[type=text],
+    .login-card.is-account .lf-register input[type=email],
+    .login-card.is-account .lf-register input[type=tel],
+    .login-card.is-account .lf-register input[type=password],
+    .login-card.is-account .lf-register .lf-phone,
+    .login-card.is-account .lf-register .lf-select select {
+        height: 38px;
+        font-size: 13.5px
+    }
+
+    .login-card.is-account .lf-register .lf-pw-pair {
+        grid-template-columns: 1fr;
+        row-gap: 6px
+    }
+
+    .login-card.is-account .lf-register .lf-chip {
+        height: 28px;
+        padding-inline: 10px;
+        font-size: 12px
+    }
+
+    .login-card.is-account .lf-register .lf-textarea {
+        height: 46px;
+        min-height: 46px
+    }
+
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]) {
+        flex-basis: calc(50% - 5px)
+    }
+}
+
+@media (max-width:600px) {
+    .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="given-name"]),
+    .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="family-name"]),
+    .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(.lf-phone),
+    .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(input[type="email"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
+    .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]) {
+        flex-basis: 100%
+    }
+
+    .login-card.is-account .lf-register .lf-pw-pair {
+        grid-template-columns: 1fr;
+        row-gap: 6px
     }
 }
 
 /* end register desktop layout */
-
-
-/* start b2b split-screen auth portal */
-.b2b-auth-shell {
-    min-height: 100dvh;
-    display: grid;
-    grid-template-columns: minmax(380px, 0.92fr) minmax(0, 1.08fr);
-    background: var(--surface);
-    color: var(--on-surface);
-}
-
-.b2b-auth-brand {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 36px clamp(28px, 4vw, 56px);
-    background: #0F141C;
-    color: #E2E8F0;
-    border-inline-end: 1px solid var(--outline-variant);
-}
-
-.b2b-auth-brand-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(to right, rgba(123, 189, 232, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(123, 189, 232, 0.06) 1px, transparent 1px),
-        linear-gradient(160deg, rgba(15, 20, 28, 0.94) 0%, rgba(22, 73, 120, 0.84) 55%, rgba(22, 28, 38, 0.96) 100%),
-        url('/images/scrap-yard.jpg') center / cover no-repeat;
-    background-size: 48px 48px, 48px 48px, cover, cover;
-    background-blend-mode: normal, normal, multiply, normal;
-}
-
-.b2b-auth-brand-inner {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 36px;
-}
-
-.b2b-auth-logo {
-    display: inline-flex;
-    text-decoration: none;
-    align-self: flex-start;
-}
-
-.b2b-auth-logo .brand-badge {
-    background: #6EB2DE;
-    color: #0F141C;
-}
-
-.b2b-auth-logo .brand-wordmark {
-    color: #FFFFFF;
-}
-
-.b2b-auth-logo .brand-tag {
-    color: #D9E9F7;
-}
-
-.b2b-auth-pitch {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    max-width: 480px;
-}
-
-.b2b-auth-kicker {
-    padding: 4px 12px;
-    border-radius: 9999px;
-    background: rgba(110, 178, 222, 0.16);
-    border: 1px solid rgba(110, 178, 222, 0.34);
-    color: #D9E9F7;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.b2b-auth-pitch h1 {
-    margin: 0;
-    font-family: "Wix Madefor Display", "IBM Plex Sans Arabic", sans-serif;
-    font-size: clamp(28px, 3.2vw, 42px);
-    font-weight: 700;
-    line-height: 1.15;
-    color: #FFFFFF;
-}
-
-.b2b-auth-pitch h1 em {
-    font-style: normal;
-    color: #6EB2DE;
-}
-
-.b2b-auth-pitch p {
-    margin: 0;
-    color: #94A3B8;
-    font-size: 15px;
-    line-height: 1.65;
-}
-
-.b2b-auth-pillars {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 12px;
-    max-width: 480px;
-}
-
-.b2b-auth-pillars li {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: rgba(22, 28, 38, 0.62);
-    border: 1px solid rgba(217, 233, 247, 0.18);
-}
-
-.b2b-auth-pillars strong {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #FFFFFF;
-}
-
-.b2b-auth-pillars span {
-    font-size: 12.5px;
-    color: #94A3B8;
-    line-height: 1.5;
-}
-
-.b2b-auth-main {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-    padding: 20px clamp(16px, 4vw, 40px) 32px;
-}
-
-.b2b-auth-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.b2b-auth-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding-inline: 12px;
-    border-radius: 8px;
-    background: var(--surface-low);
-    border: 1px solid var(--outline-variant);
-    color: var(--on-surface);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: border-color var(--dur-state, 120ms) ease;
-}
-
-[data-theme="light"] .b2b-auth-back {
-    background: var(--surface-lowest);
-}
-
-.b2b-auth-back:hover {
-    border-color: var(--primary);
-}
-
-[dir="rtl"] .b2b-auth-back svg {
-    transform: scaleX(-1);
-}
-
-.b2b-auth-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.b2b-auth-center {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-block: 24px;
-}
-
-.b2b-auth-card {
-    width: min(440px, 100%);
-    padding: 28px 26px;
-    border-radius: 12px;
-    background: var(--surface-low);
-    border: 1px solid var(--outline-variant);
-    box-shadow: var(--card-shadow);
-}
-
-[data-theme="light"] .b2b-auth-card {
-    background: var(--surface-lowest);
-}
-
-.b2b-auth-card.is-wide {
-    width: min(560px, 100%);
-}
-
-.b2b-auth-card .lf h2 {
-    font-family: "Wix Madefor Display", "IBM Plex Sans Arabic", sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    text-align: start;
-    color: var(--on-surface);
-}
-
-.b2b-auth-card .lf-sub {
-    text-align: start;
-    font-size: 14px;
-    color: var(--on-surface-variant);
-}
-
-.b2b-auth-card .lf-field label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--on-surface);
-}
-
-.b2b-auth-card .lf input[type=email],
-.b2b-auth-card .lf input[type=text],
-.b2b-auth-card .lf input[type=tel],
-.b2b-auth-card .lf input[type=password],
-.b2b-auth-card .lf-textarea,
-.b2b-auth-card .lf-phone {
-    border-radius: 8px;
-    border-color: var(--outline-variant);
-    background: var(--surface);
-    color: var(--on-surface);
-    font-size: 14.5px;
-    height: 42px;
-}
-
-.b2b-auth-card .lf-textarea {
-    height: auto;
-    min-height: 80px;
-}
-
-.b2b-auth-card .lf-submit {
-    --btn-radius: 8px;
-    --btn-font: 14px;
-    --btn-weight: 600;
-    --btn-bg: var(--primary);
-    --btn-hover-bg: var(--secondary);
-    --btn-ink: var(--on-primary);
-    --btn-hover-ink: var(--on-secondary);
-    --btn-line: transparent;
-    height: 42px;
-}
-
-.b2b-auth-card .lf-signup {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--outline-variant);
-    color: var(--on-surface-variant);
-    font-size: 13.5px;
-}
-
-.b2b-auth-card .lf-signup a,
-.b2b-auth-card .lf a {
-    color: var(--secondary);
-    font-weight: 600;
-}
-
-[data-theme="dark"] .b2b-auth-card .lf-signup a,
-[data-theme="dark"] .b2b-auth-card .lf a {
-    color: var(--primary);
-}
-
-@media (max-width: 920px) {
-    .b2b-auth-shell {
-        grid-template-columns: 1fr;
-    }
-
-    .b2b-auth-brand {
-        display: none;
-    }
-}
-/* end b2b split-screen auth portal */

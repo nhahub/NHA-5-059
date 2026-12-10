@@ -1,8 +1,8 @@
-﻿.overlay {
+.overlay {
   position: fixed;
   inset: 0;
   z-index: 450;
-  background: rgba(8, 10, 12, 0.6);
+  background: rgba(10, 14, 20, 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: grid;
@@ -42,7 +42,7 @@
   --btn-padding: 0;
   --btn-radius: 50%;
   --btn-bg: rgba(255, 255, 255, 0.08);
-  --btn-ink: #E8ECF0;
+  --btn-ink: #E2E8F0;
   --btn-line: rgba(255, 255, 255, 0.25);
   --btn-font: inherit;
   width: 38px;
@@ -85,8 +85,8 @@
   margin-bottom: -24px;
   color: #fff;
   background:
-    radial-gradient(120% 100% at 85% -10%, rgba(102, 157, 199, 0.35), transparent 55%),
-    linear-gradient(150deg, #14532d 0%, #0F293D 45%, #07151F 100%);
+    radial-gradient(120% 100% at 85% -10%, rgba(110, 178, 222, 0.22), transparent 55%),
+    linear-gradient(150deg, #001D39 0%, #081726 45%, #0A0E14 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -140,7 +140,7 @@
 }
 
 .cardAmount {
-  font-size: clamp(20px, 5.5vw, 25px);
+  font-size: 25px;
   font-weight: 800;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
@@ -178,13 +178,13 @@
   width: 100%;
   background:
     repeating-linear-gradient(0deg, transparent 0 26px, rgba(0, 0, 0, 0.018) 26px 27px),
-    #fdfdf8;
+    #FBFCFE;
   border-radius: 4px 4px 0 0;
   padding: 42px 20px 0;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.12),
     0 14px 34px -12px rgba(0, 0, 0, 0.5);
-  color: #1c1c1c;
+  color: #13253B;
   animation: paperIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
@@ -204,18 +204,18 @@
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: #14532d;
+  color: #001D39;
 }
 
 .paperReceipt {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.28em;
-  color: #6b7280;
+  color: #53687E;
 }
 
 .paperRule {
-  border-top: 1.5px dashed #c9c9bd;
+  border-top: 1.5px dashed #DCE5ED;
   margin: 10px 0;
 }
 
@@ -236,7 +236,7 @@
 .paperRow dt {
   font-size: 10.5px;
   font-weight: 600;
-  color: #6b7280;
+  color: #53687E;
   letter-spacing: 0.04em;
 }
 
@@ -244,26 +244,26 @@
   margin: 0;
   font-size: 11.5px;
   font-weight: 700;
-  color: #1c1c1c;
+  color: #13253B;
   text-align: end;
   word-break: break-word;
 }
 
 .paperRowTotal {
   padding-top: 8px;
-  border-top: 1.5px dashed #c9c9bd;
+  border-top: 1.5px dashed #DCE5ED;
 }
 
 .paperRowTotal dt,
 .paperRowTotal dd {
   font-size: 13.5px;
   font-weight: 800;
-  color: #111;
+  color: #0A1B30;
 }
 
 .paperHint {
   padding: 0 0 2px 10px;
-  color: #8a8a7d;
+  color: #73889E;
   font-size: 10px;
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -279,7 +279,7 @@
 
 .barcode span {
   display: inline-block;
-  background: #141414;
+  background: #10151F;
   height: 100%;
 }
 
@@ -288,7 +288,7 @@
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: #9aa096;
+  color: #94A3B8;
   padding-bottom: 20px;
 }
 
@@ -298,7 +298,7 @@
   right: -20px;
   bottom: -12px;
   height: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0h16l-8 12z' fill='%23fdfdf8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0h16l-8 12z' fill='%23FBFCFE'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-size: 16px 12px;
 }
@@ -315,12 +315,12 @@
 }
 
 .stamp {
-  font-size: clamp(30px, 9vw, 42px);
+  font-size: 42px;
   font-weight: 900;
   letter-spacing: 0.14em;
-  color: #177a3f;
-  border: 5px solid #177a3f;
-  outline: 2px solid rgba(23, 122, 63, 0.55);
+  color: #1E7A4C;
+  border: 5px solid #1E7A4C;
+  outline: 2px solid rgba(30, 122, 76, 0.55);
   outline-offset: 4px;
   border-radius: 10px;
   padding: 4px 30px 8px;
@@ -345,7 +345,7 @@
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  border: 3px solid rgba(23, 122, 63, 0.5);
+  border: 3px solid rgba(30, 122, 76, 0.5);
   opacity: 0;
   animation: impact 0.45s ease-out 0.72s both;
 }
@@ -371,7 +371,7 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.06);
-  color: #E8ECF0;
+  color: #E2E8F0;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -387,8 +387,8 @@
   padding: 10px 24px;
   border-radius: 999px;
   border: none;
-  background: var(--neon-fill, #5484A8);
-  color: var(--neon-fill-ink, #0B0C0D);
+  background: var(--neon-fill, #6EB2DE);
+  color: var(--neon-fill-ink, #0A0E14);
   font: inherit;
   font-size: 13px;
   font-weight: 800;

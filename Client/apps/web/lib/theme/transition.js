@@ -1,35 +1,43 @@
 export function runThemeTransition(applyTheme, event) {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (typeof document.startViewTransition !== 'function' || reduceMotion) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof document.startViewTransition !== 'function' || reduce) {
     applyTheme();
     return;
   }
 
-  const bounds = event?.currentTarget?.getBoundingClientRect();
-  const fallbackX = bounds ? bounds.left + bounds.width / 2 : window.innerWidth - 48;
-  const fallbackY = bounds ? bounds.top + bounds.height / 2 : 48;
-  const originX = event?.clientX || fallbackX;
-  const originY = event?.clientY || fallbackY;
-  const reach = Math.max(
-    Math.hypot(originX, originY),
-    Math.hypot(window.innerWidth - originX, originY),
-    Math.hypot(originX, window.innerHeight - originY),
-    Math.hypot(window.innerWidth - originX, window.innerHeight - originY),
-  );
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+  if (event && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) {
+    x = event.clientX;
+    y = event.clientY;
+  }
 
-  document
-    .startViewTransition(applyTheme)
-    .ready.then(() =>
-      document.documentElement.animate(
-        {
-          clipPath: [`circle(0px at ${originX}px ${originY}px)`, `circle(${reach}px at ${originX}px ${originY}px)`],
-        },
-        {
-          duration: 700,
-          easing: 'cubic-bezier(.22, .61, .36, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        },
-      ),
-    )
-    .catch(() => {});
+  try {
+    const transition = document.startViewTransition(applyTheme);
+    const reach = Math.max(
+      Math.hypot(x, y),
+      Math.hypot(window.innerWidth - x, y),
+      Math.hypot(x, window.innerHeight - y),
+      Math.hypot(window.innerWidth - x, window.innerHeight - y),
+    );
+    transition.ready
+      .then(() =>
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${reach}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 700,
+            easing: 'cubic-bezier(.22, .61, .36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        ),
+      )
+      .catch(() => {});
+  } catch {
+    applyTheme();
+  }
 }

@@ -29,6 +29,7 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
   const { t, lang } = usePreferences();
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const [authed, setAuthed] = useState(false);
   const [ticket, setTicket] = useState(null);
   const [messages, setMessages] = useState([]);
   const [body, setBody] = useState("");
@@ -93,10 +94,47 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
   }, [open, bootstrap]);
 
   useEffect(() => {
-    const openWidget = () => setOpen(true);
-    window.addEventListener("bikia:open-support-chat", openWidget);
-    return () => window.removeEventListener("bikia:open-support-chat", openWidget);
+    let alive = true;
+    const check = async () => {
+      const me = getSessionUser() ?? (await ensureAccessToken(), getSessionUser());
+      if (alive) {
+        setAuthed(Boolean(me));
+        if (me) setUser((prev) => prev ?? me);
+      }
+    };
+    check();
+    const onAuth = () => check();
+    window.addEventListener("bikia-auth-change", onAuth);
+    window.addEventListener("storage", onAuth);
+    return () => {
+      alive = false;
+      window.removeEventListener("bikia-auth-change", onAuth);
+      window.removeEventListener("storage", onAuth);
+    };
   }, []);
+
+  useEffect(() => {
+    const openWidget = () => {
+      window.dispatchEvent(new CustomEvent("bikia:fab-open", { detail: "support" }));
+      setOpen(true);
+    };
+    const onFabOpen = (event) => {
+      if (event.detail !== "support") setOpen(false);
+    };
+    window.addEventListener("bikia:open-support-chat", openWidget);
+    window.addEventListener("bikia:fab-open", onFabOpen);
+    return () => {
+      window.removeEventListener("bikia:open-support-chat", openWidget);
+      window.removeEventListener("bikia:fab-open", onFabOpen);
+    };
+  }, []);
+
+  const toggleWidget = () => {
+    if (!open) {
+      window.dispatchEvent(new CustomEvent("bikia:fab-open", { detail: "support" }));
+    }
+    setOpen(!open);
+  };
 
   useEffect(() => {
     if (!open || !ticket?.id || !OPEN_STATUSES.has(String(ticket.status).toUpperCase())) return undefined;
@@ -266,14 +304,16 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
 
   return (
     <>
-      <FlairButton type="button" className={`${label ? styles.navBtnLabel : styles.navBtn} ${className}`} onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={t("support.widget.chat")}>
+      {authed && (
+      <FlairButton type="button" className={label ? `${styles.navBtnLabel} ${className}`.trim() : (className || styles.navBtn)} onClick={toggleWidget} aria-expanded={open} aria-label={t("support.widget.chat")}>
         {label || (
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
             <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
           </svg>
         )}
       </FlairButton>
+      )}
 
       {open && typeof document !== "undefined" && createPortal(
         <div className={styles.panel} role="dialog" aria-label={t("support.widget.title")}>

@@ -38,11 +38,15 @@
 .title {
     margin: 0;
     font-family: "Wix Madefor Display", "IBM Plex Sans Arabic", sans-serif;
-    font-size: clamp(26px, 3vw, 32px);
+    font-size: 32px;
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.4px;
     color: var(--on-surface);
+}
+
+.highlight {
+    color: var(--primary);
 }
 
 .sub {
@@ -72,12 +76,13 @@
     background: var(--surface-lowest);
 }
 
-/* Main Grid: Closed Filter Sidebar by default; opens when #filters-toggle is checked */
+/* Main Grid: Sidebar + Results (sidebar collapses with animation) */
 .mainGrid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 0fr minmax(0, 1fr);
     gap: 24px;
     align-items: start;
+    transition: grid-template-columns 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :global(body:has(#filters-toggle:checked)) .mainGrid {
@@ -514,15 +519,18 @@
     align-items: center;
     gap: 5px;
     padding: 8px 13px;
+    border: 1px solid var(--btn-accent);
     border-radius: 8px;
-    background: var(--primary);
-    color: var(--on-primary);
+    background: transparent;
+    color: var(--btn-accent);
     font-size: 12px;
     font-weight: 600;
     line-height: 16px;
     letter-spacing: 0.2px;
     text-decoration: none;
-    transition: background-color var(--dur-state, 120ms) var(--ease-state, ease-out);
+    transition: background-color var(--dur-state, 120ms) var(--ease-state, ease-out),
+        border-color var(--dur-state, 120ms) var(--ease-state, ease-out),
+        color var(--dur-state, 120ms) var(--ease-state, ease-out);
 }
 
 .ctaArrow {
@@ -542,8 +550,9 @@
 }
 
 .ctaBtn:hover {
-    background: var(--secondary);
-    color: var(--on-secondary);
+    background: color-mix(in srgb, var(--btn-accent) 14%, transparent);
+    border-color: var(--btn-accent);
+    color: var(--btn-accent);
 }
 
 .ctaBtn:focus-visible {
