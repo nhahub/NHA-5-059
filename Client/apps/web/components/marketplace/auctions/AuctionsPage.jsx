@@ -70,7 +70,7 @@ export default function AuctionsPage({ filters }) {
 
   return (
     <main className={styles.page}>
-      <header className={styles.head}>
+      <header className={styles.head} data-guide-stop="auctions-head">
         <div className={styles.headText}>
           <h1 className={styles.title}>
             {t('auctions.title')
@@ -90,7 +90,7 @@ export default function AuctionsPage({ filters }) {
         <CreateAuctionButton className={styles.createBtn} />
       </header>
 
-      <NavForm className={styles.toolbar} action="/auctions" logName="auctions.filters" key={JSON.stringify(filters)}>
+      <NavForm className={styles.toolbar} action="/auctions" logName="auctions.filters" key={JSON.stringify(filters)} data-guide-stop="auctions-filters">
         <div className={styles.fGroup}>
           <label className={styles.fLabel} htmlFor="auc-state">
             {t('auc.filter.state')}
@@ -159,13 +159,15 @@ export default function AuctionsPage({ filters }) {
         </div>
       </NavForm>
 
-      <RefreshGate fallback={<div className={styles.section}><AuctionSkeletons count={6} /></div>}>
-        {auctions === null ? (
-          <div className={styles.section}><AuctionSkeletons count={6} /></div>
-        ) : (
-          <AuctionResults filters={filters} t={t} lang={lang} filtered={filtered} viewer={viewer} all={publicAuctions} />
-        )}
-      </RefreshGate>
+      <div data-guide-stop="auctions-results">
+        <RefreshGate fallback={<div className={styles.section}><AuctionSkeletons count={6} /></div>}>
+          {auctions === null ? (
+            <div className={styles.section}><AuctionSkeletons count={6} /></div>
+          ) : (
+            <AuctionResults filters={filters} t={t} lang={lang} filtered={filtered} viewer={viewer} all={publicAuctions} />
+          )}
+        </RefreshGate>
+      </div>
     </main>
   );
 }

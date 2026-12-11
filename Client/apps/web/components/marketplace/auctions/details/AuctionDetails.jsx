@@ -146,7 +146,7 @@ export default function AuctionDetails({ auction }) {
         ← {t('auctions.back')}
       </FlairButton>
       <article className={styles.detailCard}>
-        <div className={styles.detailMedia}>
+        <div className={styles.detailMedia} data-guide-stop="auction-gallery">
           <div className={styles.detailGallery}>
             <ListingGallery key={auction.id} images={galleryImages} title={auction.title} labels={galleryLabels} />
             <span className={`${sharedStyles.badge} ${sharedStyles[state]}`}>{t(`auc.state.${state}`)}</span>
@@ -213,7 +213,7 @@ export default function AuctionDetails({ auction }) {
             </section>
           )}
           {listingPublished && (state === 'upcoming' || active) && (
-            <div className={styles.detailActions}>
+            <div className={styles.detailActions} data-guide-stop="auction-bid">
               <div className={styles.actionSlot}>
                 <AuctionInspectionAction auction={visibleAuction} viewerInspection={viewerInspection} />
               </div>

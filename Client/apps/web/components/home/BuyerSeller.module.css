@@ -52,26 +52,17 @@
     position: absolute;
     inset-block: 5px;
     inset-inline-start: 5px;
-    width: 205px;
+    width: calc((100% - 10px) / 2);
     border-radius: 9px;
     background: var(--bikia-primary);
     box-shadow: 0 8px 18px -8px rgba(0, 29, 57, .75);
-    transform: translateX(0);
-    transition: transform .4s cubic-bezier(.3, 1.15, .5, 1);
+    transform: translateX(calc(var(--i, 0) * 100%));
+    transition: transform .35s cubic-bezier(.3, 1.15, .5, 1);
+    pointer-events: none;
 }
 
-.tabs:has(#bs-tab-seller[aria-selected="true"]) .thumb {
-    transform: translateX(100%);
-}
-
-:global([dir="rtl"]) .tabs:has(#bs-tab-seller[aria-selected="true"]) .thumb {
-    transform: translateX(-100%);
-}
-
-@media (max-width: 480px) {
-    .thumb {
-        width: 48%;
-    }
+:global([dir="rtl"]) .thumb {
+    transform: translateX(calc(var(--i, 0) * -100%));
 }
 
 .tab {
@@ -91,7 +82,7 @@
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
-    transition: color .25s ease, transform 120ms ease;
+    transition: color .25s ease, background-color .25s ease, transform 120ms ease;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -100,6 +91,7 @@
 }
 
 .tab[aria-selected="true"] {
+    background: var(--bikia-primary);
     color: #FFFFFF;
 }
 
@@ -255,7 +247,7 @@
 .shot[data-active] {
     opacity: 1;
     transform: translateY(-8px) scale(1);
-    box-shadow: 0 40px 60px -32px rgba(10, 14, 20, .95), 0 0 0 2px color-mix(in srgb, var(--neon-soft) 70%, transparent);
+    box-shadow: 0 40px 60px -32px rgba(10, 14, 20, .95), 0 0 0 2px rgba(226, 174, 75, 0.75);
 }
 
 .shot img {

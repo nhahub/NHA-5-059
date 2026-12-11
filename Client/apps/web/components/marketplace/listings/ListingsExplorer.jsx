@@ -320,18 +320,18 @@ export default function ListingsExplorer(props) {
             </h1>
             <p className={styles.sub}>{t('listings.sub')}</p>
           </div>
-          <div className={styles.headActions}>
+          <div className={styles.headActions} data-guide-stop="listings-create">
             <FilterToggle label={t('listings.filters')} />
             <CreateListingButton className={filterStyles.createBtn} />
           </div>
         </div>
 
-        <div className={styles.searchCard}>
+        <div className={styles.searchCard} data-guide-stop="listings-search">
           <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
         </div>
       </section>
 
-      <div className={styles.mainGrid}>
+      <div className={styles.mainGrid} data-guide-stop="listings-results">
         <FilterPanel key={panelEpoch} f={f} options={opts ?? { categories: [], conditions: [], priceMax: 0 }} ceiling={ceilingState} onApply={onFormSubmit('listings.filters')} onReset={resetAll} />
 
         <section className={styles.results} aria-busy={loading} aria-label={t('listings.title')}>

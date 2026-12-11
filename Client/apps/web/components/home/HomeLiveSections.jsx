@@ -58,13 +58,13 @@ export function StatsSection({ initialStats }) {
 
   if (stats === null) return null;
   return (
-    <section className={styles.section} aria-labelledby="stats-title">
+    <section className={styles.section} aria-labelledby="stats-title" data-guide-stop="stats" data-gsap-section="">
       <div className={styles.container}>
         <Head id="stats-title" eyebrow={t('h.stats.eyebrow')} title={t('h.stats.title')} />
         {stats.length ? (
           <ul className={styles.statGrid}>
             {stats.map((s, i) => (
-              <Reveal as="li" key={s.id} delay={i * 60} className={styles.statCard}>
+              <Reveal as="li" key={s.id} delay={i * 60} className={styles.statCard} data-gsap-item="">
                 <span className={styles.statIcon}>
                   <HomeIcon name={s.icon} size={20} />
                 </span>
@@ -75,7 +75,7 @@ export function StatsSection({ initialStats }) {
             ))}
           </ul>
         ) : (
-          <Reveal className={styles.emptyCard}>
+          <Reveal className={styles.emptyCard} data-gsap-item="">
             <span className={styles.emptyOrb}>
               <HomeIcon name="recycle" size={28} />
             </span>
@@ -181,7 +181,7 @@ export function FeaturedSection({ initialListings }) {
 
   if (listings === null) return null;
   return (
-    <section className={styles.section} aria-labelledby="feat-title">
+    <section className={styles.section} aria-labelledby="feat-title" data-guide-stop="featured" data-gsap-section="">
       <div className={styles.container}>
         <Head id="feat-title" eyebrow={t('h.feat.eyebrow')} title={t('h.feat.title')} sub={t('h.feat.sub')} />
         {listings.length > 0 ? (
@@ -195,7 +195,7 @@ export function FeaturedSection({ initialListings }) {
                 const priceText = l.price ? `${l.price} SPX` : '';
                 const qtyText = `${l.quantity ?? l.availableQuantity ?? 0} ${l.unit ?? ''}`.trim();
                 return (
-                  <Reveal as="li" key={l.id} delay={(i % 3) * 60} className={styles.listItem}>
+                  <Reveal as="li" key={l.id} delay={(i % 3) * 60} className={styles.listItem} data-gsap-item="">
                     <Link href={l.href} className={styles.listCard}>
                       <span className={styles.listMedia}>
                         {cover ? <img src={cover} alt={l.title || ''} loading="lazy" decoding="async" /> : <HomeIcon name="boxes" size={34} />}
@@ -238,7 +238,7 @@ export function FeaturedSection({ initialListings }) {
             </Link>
           </>
         ) : (
-          <Reveal className={styles.emptyCard}>
+          <Reveal className={styles.emptyCard} data-gsap-item="">
             <span className={styles.emptyOrb}>
               <HomeIcon name="boxes" size={28} />
             </span>
@@ -280,7 +280,7 @@ export function AuctionsSection() {
 
   if (auctions.length > 0) {
     return (
-      <section className={`${styles.section} ${styles.alt}`} aria-labelledby="auc-title">
+      <section className={`${styles.section} ${styles.alt}`} aria-labelledby="auc-title" data-guide-stop="auctions" data-gsap-section="">
         <div className={styles.container}>
           <Head id="auc-title" eyebrow={t('h.auc.eyebrow')} title={t('h.auc.title')} />
           <ul className={styles.listGrid}>
@@ -289,7 +289,7 @@ export function AuctionsSection() {
               const cover = auction.image || auction.images?.[0];
               const price = `${Number(auction.currentBid ?? 0).toLocaleString(isAr ? 'ar-EG' : 'en-US')} SPX`;
               return (
-                <Reveal as="li" key={auction.id} delay={(i % 3) * 60} className={styles.listItem}>
+                <Reveal as="li" key={auction.id} delay={(i % 3) * 60} className={styles.listItem} data-gsap-item="">
                   <Link href={`/auctions/${auction.id}`} className={styles.listCard}>
                     <span className={styles.listMedia}>
                       {cover ? <img src={cover} alt={auction.title || ''} loading="lazy" decoding="async" /> : <HomeIcon name="gavel" size={34} />}
@@ -334,9 +334,9 @@ export function AuctionsSection() {
   }
 
   return (
-    <section className={`${styles.section} ${styles.alt}`} aria-labelledby="auc-title">
+    <section className={`${styles.section} ${styles.alt}`} aria-labelledby="auc-title" data-guide-stop="auctions" data-gsap-section="">
       <div className={`${styles.container} ${styles.aucWrap}`}>
-        <Reveal className={styles.aucText}>
+        <Reveal className={styles.aucText} data-gsap-item="">
           <span className={styles.badge}>
             <HomeIcon name="gavel" size={15} />
             {t('h.auc.badge')}
@@ -351,8 +351,8 @@ export function AuctionsSection() {
             <HomeIcon name="arrow" size={16} className={styles.flip} />
           </FlairButton>
         </Reveal>
-        <Reveal delay={80} className={styles.aucMedia}>
-          <img src="/images/home/auction-yard.webp" width="1400" height="594" alt="" loading="lazy" decoding="async" />
+        <Reveal delay={80} className={styles.aucMedia} data-gsap-item="">
+          <img src="/images/home/auction-team.png" width="1672" height="941" alt={isAr ? 'فريق صناعي يستعد لمزادات الدفعات الكبيرة في بيكيا' : 'Industrial team preparing bulk lots for BIKIA live auctions'} loading="lazy" decoding="async" />
         </Reveal>
       </div>
     </section>

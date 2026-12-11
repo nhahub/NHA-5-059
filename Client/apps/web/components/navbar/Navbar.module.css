@@ -604,7 +604,51 @@
 }
 
 .panelNarrow {
-    width: 256px;
+    width: 268px;
+}
+
+.endControls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menuBadge {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 6px;
+    border-radius: 9999px;
+    background: var(--secondary);
+    color: var(--on-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.menuLangRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+}
+
+.menuLangLabel {
+    color: var(--on-surface-variant);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.menuLangRow .langSwitch {
+    width: 74px;
+    height: 32px;
+}
+
+.menuLangRow .langThumb {
+    width: 34px;
 }
 
 .panelWide {
@@ -1436,7 +1480,7 @@
     position: absolute;
     inset-block: 3px;
     left: 3px;
-    width: 37px;
+    width: calc((100% - 6px) / 2);
     border-radius: 999px;
     background: var(--dock-accent);
     box-shadow: 0 4px 10px -3px var(--dock-accent-glow);

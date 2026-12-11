@@ -101,16 +101,18 @@ export default function ListingDetails({ listing }) {
         <div className={styles.layout}>
           { }
           <div className={styles.leftCol}>
-            <ListingGallery
-              key={listing.id}
-              images={galleryImages}
-              videos={videos}
-              title={listing.title}
-              labels={galleryLabels}
-            />
+            <div data-guide-stop="listing-gallery">
+              <ListingGallery
+                key={listing.id}
+                images={galleryImages}
+                videos={videos}
+                title={listing.title}
+                labels={galleryLabels}
+              />
+            </div>
 
             { }
-            <section className={styles.card}>
+            <section className={styles.card} data-guide-stop="listing-specs">
               <div className={styles.titleBlock}>
                 <h1 className={styles.title}>{listing.title}</h1>
                 <FavoriteButton item={listing} inline />
@@ -195,7 +197,7 @@ export default function ListingDetails({ listing }) {
           </div>
 
           { }
-          <aside className={styles.stickyCol} aria-label={listing.title}>
+          <aside className={styles.stickyCol} aria-label={listing.title} data-guide-stop="listing-actions">
             <ListingActions listing={listing} viewerInspection={viewerInspection} />
           </aside>
         </div>

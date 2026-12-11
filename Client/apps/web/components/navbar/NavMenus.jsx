@@ -5,6 +5,7 @@ import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { submitLogout } from '@/lib/auth/client';
 import { PROFILE_EVENT, reloadProfileUpdate } from '@/lib/profile-update';
 import { Icon } from './Icons';
+import LanguageSwitch from './LanguageSwitch';
 import FlairButton from '@bikia/ui/FlairButton';
 import RoleBadge, { roleText } from '../../../Dashboard/components/shared/RoleBadge/RoleBadge';
 import styles from './Navbar.module.css';
@@ -264,7 +265,16 @@ export function ProfileRow({
   );
 }
 
-export function ProfileMenu({ open, onToggle, activeHref, onNavigate, userName = '', role = '', avatarUrl = '' }) {
+export function ProfileMenu({
+  open,
+  onToggle,
+  activeHref,
+  onNavigate,
+  userName = '',
+  role = '',
+  avatarUrl = '',
+  chatUnread = 0,
+}) {
   const { t } = usePreferences();
   const [profile, setProfile] = useState({});
 
@@ -287,9 +297,10 @@ export function ProfileMenu({ open, onToggle, activeHref, onNavigate, userName =
   const effectiveRole = role || profile.role || '';
   const roleLabelText = effectiveRole ? roleText(t, effectiveRole, profile.role ?? '') : '';
   const triggerLabel = roleLabelText ? `${name || t('nav.profileMenu')} · ${roleLabelText}` : t('nav.profileMenu');
+  const chatLabel = t('chat.title') !== 'chat.title' ? t('chat.title') : t('dash.nav.messages');
 
   return (
-    <Menu id="profile-menu" open={open} onToggle={onToggle} label={triggerLabel} icon="user" triggerClass={styles.avatar} panelClass={styles.panelNarrow} avatar={avatar}>
+    <Menu id="profile-menu" open={open} onToggle={onToggle} label={triggerLabel} icon="user" triggerClass={styles.avatar} panelClass={styles.panelNarrow} avatar={avatar} hasUnread={chatUnread > 0}>
       <div className={styles.panelHead}>
         <span className={styles.headAvatar}>
           {avatar ? <img className={styles.headAvatarImage} src={avatar} alt="" /> : <Icon name="user" size={20} />}
@@ -307,6 +318,16 @@ export function ProfileMenu({ open, onToggle, activeHref, onNavigate, userName =
         {PROFILE_ITEMS.map((item) => (
           <ProfileRow key={item.id} item={item} active={item.href === activeHref} onNavigate={onNavigate} />
         ))}
+        <Link href="/dashboard/chats" role="menuitem" className={styles.menuItem} aria-current={activeHref === '/dashboard/chats' ? 'page' : undefined} onClick={onNavigate}>
+          <Icon name="chat" size={18} />
+          <span>{chatLabel}</span>
+          {chatUnread > 0 && <span className={styles.menuBadge}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
+        </Link>
+      </div>
+      <div className={styles.divider} />
+      <div className={styles.menuLangRow}>
+        <span className={styles.menuLangLabel}>{t('nav.language')}</span>
+        <LanguageSwitch />
       </div>
       <div className={styles.divider} />
       <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>

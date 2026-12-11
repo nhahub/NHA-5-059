@@ -221,7 +221,7 @@ export default function ListingWizard() {
         <h1 className={mk.title}>{t('listings.new.title')}</h1>
         <p className={mk.sub}>{t('listings.new.sub')}</p>
 
-        <div className={s.progress}>
+        <div className={s.progress} data-guide-stop="listing-wizard">
           <div className={s.progressHead}>
             <span>{t('listings.new.progress')}</span>
             <b>{percent}%</b>

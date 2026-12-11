@@ -203,7 +203,7 @@ export default function AuctionWizard() {
         <h1 className={styles.formTitle}>{t('auc.form.title')}</h1>
         <p className={styles.sub}>{t('auc.new.sub')}</p>
 
-        <div className={s.progress}>
+        <div className={s.progress} data-guide-stop="auction-wizard">
           <div className={s.progressHead}>
             <span>{t('listings.new.progress')}</span>
             <b>{percent}%</b>

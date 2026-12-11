@@ -700,12 +700,12 @@
     display: grid;
     justify-items: center;
     gap: 8px;
-    padding: 20px 16px;
-    border-radius: 14px;
+    padding: 26px 18px;
+    border-radius: 20px;
     border: 1px solid var(--outline-variant);
     background: var(--surface-low);
     text-align: center;
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 240ms ease, box-shadow 240ms ease;
 }
 
 :global([data-theme="light"]) .step {
@@ -713,9 +713,9 @@
 }
 
 .step:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--primary) 50%, var(--outline));
-    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--secondary) 55%, var(--primary));
+    box-shadow: 0 22px 42px -24px rgba(0, 18, 38, 0.45);
 }
 
 .step h3 {
@@ -739,20 +739,21 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 72px;
-    height: 72px;
-    border: 1px solid color-mix(in srgb, var(--neon) 50%, transparent);
+    width: 74px;
+    height: 74px;
+    border: 1px solid rgba(226, 174, 75, 0.45);
     border-radius: 50%;
     background: var(--bg);
-    color: var(--neon);
+    color: #E2AE4B;
     box-shadow: 0 0 0 8px color-mix(in srgb, var(--card) 70%, var(--bg));
-    transition: transform .3s ease, background-color .3s ease, color .3s ease;
+    transition: transform .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
 }
 
 .step:hover .stepNode {
     transform: scale(1.08);
-    background: var(--neon);
-    color: var(--bg);
+    background: #E2AE4B;
+    border-color: #E2AE4B;
+    color: #161004;
 }
 
 .stepNum {
@@ -764,9 +765,10 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--neon-soft);
-    color: var(--bg);
-    font-size: 13px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 12px;
     font-style: normal;
     font-weight: 800;
 }
@@ -775,19 +777,32 @@
 .featGrid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 16px;
+    gap: 18px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .featCard {
+    position: relative;
+    overflow: hidden;
     grid-column: span 2;
-    padding: 22px;
+    padding: 26px;
     border: 1px solid var(--outline-variant);
-    border-radius: 12px;
+    border-radius: 20px;
     background: var(--surface-low);
-    transition: border-color var(--dur-state, 120ms) ease, box-shadow var(--dur-state, 120ms) ease;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.featCard::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #E2AE4B, #7BBDE8);
+    opacity: 0;
+    transition: opacity 220ms ease;
 }
 
 :global([data-theme="light"]) .featCard {
@@ -799,75 +814,103 @@
 }
 
 .featCard:hover {
-    border-color: var(--outline);
+    transform: translateY(-4px);
+    border-color: rgba(226, 174, 75, 0.45);
     box-shadow: var(--card-shadow-hover);
+}
+
+.featCard:hover::before {
+    opacity: 1;
 }
 
 .featIcon {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
-    margin-bottom: 14px;
-    border-radius: 8px;
-    background: var(--primary-container);
-    color: var(--on-primary-container);
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(226, 174, 75, 0.28);
+    background: color-mix(in srgb, #E2AE4B 14%, var(--surface-container));
+    color: #E2AE4B;
+}
+
+:global([data-theme="light"]) .featIcon {
+    background: rgba(226, 174, 75, 0.14);
+    color: #B4710E;
 }
 
 .featCard h3 {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     color: var(--on-surface);
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .featCard p {
     margin: 0;
     color: var(--on-surface-variant);
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 14.5px;
+    line-height: 1.65;
 }
 
 /* Auctions Fallback Promo */
 .aucWrap {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 0.92fr 1.08fr;
     align-items: center;
-    gap: 36px;
+    gap: 44px;
 }
 
 .aucText .sub {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 12px;
-    padding: 4px 12px;
+    gap: 7px;
+    margin-bottom: 14px;
+    padding: 6px 14px;
     border-radius: 9999px;
-    background: var(--primary-container);
-    color: var(--on-primary-container);
+    border: 1px solid rgba(226, 174, 75, 0.36);
+    background: rgba(226, 174, 75, 0.14);
+    color: #E2AE4B;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+}
+
+:global([data-theme="light"]) .badge {
+    color: #9A5B06;
+    background: rgba(226, 174, 75, 0.18);
 }
 
 .aucMedia {
+    position: relative;
     overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid var(--outline-variant);
+    border-radius: 24px;
+    border: 1px solid rgba(123, 189, 232, 0.26);
+    box-shadow: 0 32px 60px -30px rgba(0, 13, 28, 0.72);
+}
+
+.aucMedia::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 58%, rgba(4, 11, 22, 0.6) 100%);
+    pointer-events: none;
 }
 
 .aucMedia img {
     display: block;
     width: 100%;
     height: auto;
+    will-change: transform;
 }
 
 /* Ready to give materials a second life? CTA */
 .ctaSection {
-    padding: 80px var(--page-margin, 24px) 36px;
+    padding: 88px var(--page-margin, 24px) 52px;
     background: var(--bg);
 }
 
@@ -876,19 +919,33 @@
     isolation: isolate;
     overflow: hidden;
     display: grid;
-    /* the column may never outgrow the card — otherwise the centred content
-       (heading + stacked buttons) sticks out and gets clipped on small phones */
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 16px;
-    max-width: 1200px;
+    max-width: 1240px;
     margin-inline: auto;
-    padding: 96px 80px;
+    padding: 96px 72px;
     border-radius: 36px;
-    background: linear-gradient(135deg, #164978 0%, #161C26 55%, #0A0E14 100%);
+    border: 1px solid rgba(226, 174, 75, 0.24);
+    background:
+        radial-gradient(65% 75% at 85% 15%, rgba(226, 174, 75, 0.16), transparent 65%),
+        linear-gradient(135deg, #0D2D4F 0%, #071629 55%, #040A13 100%);
     color: #fff;
     text-align: center;
-    box-shadow: 0 40px 70px -40px rgba(10, 14, 20, .9);
+    box-shadow: 0 40px 76px -36px rgba(2, 10, 22, .9);
+}
+
+.cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(to right, rgba(123, 189, 232, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 189, 232, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 100%);
 }
 
 .cta h2 {
@@ -1198,21 +1255,30 @@
 .section[aria-labelledby="stats-title"] .statCard {
     min-height: 250px;
     padding: 22px;
-    border-radius: 18px;
+    border-radius: 20px;
     background: #FFFFFF;
-    border-color: #E5E9EE;
+    border-color: #DCE5EE;
     box-shadow: 0 1px 2px rgba(16, 36, 58, 0.04), 0 14px 30px -20px rgba(16, 36, 58, 0.18);
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 240ms ease, box-shadow 240ms ease;
 }
 
-.section[aria-labelledby="stats-title"] .statCard::before,
+.section[aria-labelledby="stats-title"] .statCard::before {
+    display: block;
+    opacity: 0;
+}
+
 .section[aria-labelledby="stats-title"] .statCard::after {
     display: none;
 }
 
 .section[aria-labelledby="stats-title"] .statCard:hover {
-    transform: none;
-    border-color: #E5E9EE;
-    box-shadow: 0 1px 2px rgba(16, 36, 58, 0.04), 0 14px 30px -20px rgba(16, 36, 58, 0.18);
+    transform: translateY(-4px);
+    border-color: rgba(226, 174, 75, 0.55);
+    box-shadow: 0 22px 42px -22px rgba(16, 36, 58, 0.28);
+}
+
+.section[aria-labelledby="stats-title"] .statCard:hover::before {
+    opacity: 1;
 }
 
 .section[aria-labelledby="stats-title"] .statIcon {
@@ -1305,14 +1371,14 @@
 }
 
 :global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statCard {
-    background: #121B2E;
-    border-color: rgba(200, 213, 222, 0.14);
-    box-shadow: 0 1px 2px rgba(3, 8, 18, 0.4), 0 14px 30px -18px rgba(3, 8, 18, 0.7);
+    background: linear-gradient(160deg, #101C2E 0%, #091220 100%);
+    border-color: rgba(123, 189, 232, 0.18);
+    box-shadow: 0 1px 2px rgba(3, 8, 18, 0.4), 0 18px 36px -22px rgba(3, 8, 18, 0.8);
 }
 
 :global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statCard:hover {
-    border-color: rgba(200, 213, 222, 0.14);
-    box-shadow: 0 1px 2px rgba(3, 8, 18, 0.4), 0 14px 30px -18px rgba(3, 8, 18, 0.7);
+    border-color: rgba(226, 174, 75, 0.52);
+    box-shadow: 0 24px 48px -22px rgba(0, 8, 18, 0.92);
 }
 
 :global([data-theme="dark"]) .section[aria-labelledby="stats-title"] .statIcon {

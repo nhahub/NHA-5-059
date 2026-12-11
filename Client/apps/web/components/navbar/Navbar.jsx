@@ -260,10 +260,6 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
             <Link href="/" className={styles.logo} aria-label={t('nav.logoLabel')} onClick={close}>
               <BikiaLogo />
             </Link>
-            <span data-tour="nav-controls" className={styles.start}>
-              <LanguageSwitch />
-              <ThemeToggle />
-            </span>
           </div>
 
           <nav className={styles.nav} aria-label={t('nav.main')}>
@@ -281,6 +277,10 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
           </nav>
 
           <div className={styles.end}>
+            <span data-tour="nav-controls" className={styles.endControls}>
+              {(!authenticated || isSupportOnly || isWebsiteAdmin) && <LanguageSwitch />}
+              <ThemeToggle />
+            </span>
             <div className={styles.wideOnly}>
               <NotificationsMenu {...notificationsMenuProps} />
             </div>
@@ -299,25 +299,17 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
               </div>
             )}
             {!isSupportOnly && !isWebsiteAdmin && (
-              <>
-                <span className={styles.chatWrap}>
-                  <FlairButton href="/dashboard/chats" className={`${styles.bubble} ${styles.navChat}`} aria-label={t('chat.title')}>
-                    <Icon name="chat" size={22} />
+              <div data-tour="nav-account">
+                {authenticated ? (
+                  <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} role={resolvedRole} avatarUrl={resolvedAvatar} chatUnread={chatUnread} />
+                ) : authReady ? (
+                  <FlairButton href="/login" className={styles.navLogin}>
+                    {t('nav.login') || 'Login'}
                   </FlairButton>
-                  {chatUnread > 0 && <span className={styles.chatDot}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
-                </span>
-                <div data-tour="nav-account">
-                  {authenticated ? (
-                    <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} role={resolvedRole} avatarUrl={resolvedAvatar} />
-                  ) : authReady ? (
-                    <FlairButton href="/login" className={styles.navLogin}>
-                      {t('nav.login') || 'Login'}
-                    </FlairButton>
-                  ) : (
-                    <span className={styles.navAuthSkeleton} aria-hidden="true" />
-                  )}
-                </div>
-              </>
+                ) : (
+                  <span className={styles.navAuthSkeleton} aria-hidden="true" />
+                )}
+              </div>
             )}
             <button
               ref={burgerRef}
@@ -397,6 +389,17 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
                 {PROFILE_ITEMS.map((it) => (
                   <ProfileRow key={it.id} item={it} active={it.href === activeProfileHref} onNavigate={close} className={styles.sheetLink} iconClass={styles.sheetIcon} />
                 ))}
+                <Link href="/dashboard/chats" className={styles.sheetLink} onClick={close}>
+                  <span className={styles.sheetIcon}>
+                    <Icon name="chat" />
+                  </span>
+                  {t('chat.title') !== 'chat.title' ? t('chat.title') : t('dash.nav.messages')}
+                  {chatUnread > 0 && <span className={styles.sheetNotifCount}>{chatUnread > 9 ? '9+' : chatUnread}</span>}
+                </Link>
+                <div className={styles.menuLangRow}>
+                  <span className={styles.menuLangLabel}>{t('nav.language')}</span>
+                  <LanguageSwitch />
+                </div>
                 <form action="/api/auth/logout" method="post" className={styles.formReset} onSubmit={submitLogout}>
                   <button type="submit" className={styles.ghostPill}>
                     <Icon name="logout" size={18} className={styles.flip} />

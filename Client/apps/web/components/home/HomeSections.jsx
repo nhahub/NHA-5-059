@@ -39,12 +39,12 @@ function Head({ eyebrow, title, sub, id, children }) {
 export async function HowSection() {
   const t = await getT();
   return (
-    <section className={`${styles.section} ${styles.alt}`} aria-labelledby="how-title">
+    <section className={`${styles.section} ${styles.alt}`} aria-labelledby="how-title" data-guide-stop="how" data-gsap-section="">
       <div className={styles.container}>
         <Head id="how-title" eyebrow={t('h.how.eyebrow')} title={t('h.how.title')} />
         <ol className={styles.steps}>
           {STEPS.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={i * 120} className={styles.step}>
+            <Reveal as="li" key={s.id} delay={i * 120} className={styles.step} data-gsap-item="">
               <span className={styles.stepNode}>
                 <HomeIcon name={s.icon} size={26} />
                 <i className={styles.stepNum}>{i + 1}</i>
@@ -62,13 +62,13 @@ export async function HowSection() {
 export async function WhySection() {
   const t = await getT();
   return (
-    <section id="about" className={styles.section} aria-labelledby="about-title">
+    <section id="about" className={styles.section} aria-labelledby="about-title" data-guide-stop="why" data-gsap-section="">
       <span className={`${styles.blob} ${styles.blobB}`} aria-hidden />
       <div className={styles.container}>
         <Head id="about-title" eyebrow={t('home.aboutEyebrow')} title={t('home.aboutTitle')} />
         <ul className={styles.featGrid}>
           {FEATURES.map((f, i) => (
-            <Reveal as="li" key={f.id} delay={(i % 3) * 90} className={`${styles.featCard} ${i > 2 ? styles.featWide : ''}`}>
+            <Reveal as="li" key={f.id} delay={(i % 3) * 90} className={`${styles.featCard} ${i > 2 ? styles.featWide : ''}`} data-gsap-item="">
               <span className={styles.featIcon}>
                 <HomeIcon name={f.icon} />
               </span>
@@ -85,8 +85,8 @@ export async function WhySection() {
 export async function CtaSection() {
   const t = await getT();
   return (
-    <section className={styles.ctaSection} aria-labelledby="cta-title">
-      <Reveal className={styles.cta}>
+    <section className={styles.ctaSection} aria-labelledby="cta-title" data-guide-stop="cta" data-gsap-section="">
+      <Reveal className={styles.cta} data-gsap-item="">
         <span className={`${styles.ctaOrb} ${styles.ctaOrbA}`} aria-hidden />
         <span className={`${styles.ctaOrb} ${styles.ctaOrbB}`} aria-hidden />
         <h2 id="cta-title">{t('h.cta.title')}</h2>
@@ -105,9 +105,9 @@ function findRoleImage(role) {
 export async function BuyerSellerSection() {
   const images = { buyer: findRoleImage('buyer'), seller: findRoleImage('seller') };
   return (
-    <section className={`${styles.section} ${styles.divided}`} aria-label="Buyers and sellers">
+    <section className={`${styles.section} ${styles.divided}`} aria-label="Buyers and sellers" data-guide-stop="roles" data-gsap-section="">
       <div className={styles.container}>
-        <Reveal>
+        <Reveal data-gsap-item="">
           <BuyerSeller images={images} />
         </Reveal>
       </div>
