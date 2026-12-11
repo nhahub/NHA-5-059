@@ -322,35 +322,6 @@
     color: var(--on-surface);
 }
 
-.favoriteButton {
-    position: absolute;
-    z-index: 3;
-    top: 10px;
-    inset-inline-end: 10px;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--surface-lowest) 92%, transparent);
-    border: 1px solid var(--outline-variant);
-    color: var(--on-surface-variant);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: color var(--dur-state, 120ms) ease, border-color var(--dur-state, 120ms) ease;
-}
-
-.favoriteButton:hover {
-    color: var(--on-surface);
-    border-color: var(--outline);
-}
-
-.favoriteButton[aria-pressed="true"] {
-    color: #E25461;
-    border-color: color-mix(in srgb, #E25461 45%, var(--outline-variant));
-}
-
 .cardStatus {
     position: absolute;
     z-index: 2;
@@ -518,7 +489,6 @@
 .cardFootMeta {
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
     color: var(--on-surface-variant);
     font-size: 12px;
     line-height: 16px;

@@ -39,33 +39,53 @@ export function isOtherCategory(categoryId, categories = []) {
   if (!categoryId) return false;
   if (categoryId === OTHER_CATEGORY) return true;
   const matched = categories.find((c) => c.id === categoryId);
-  const name = String(matched?.name ?? '').trim().toLowerCase();
+  const name = String(matched?.name ?? '')
+    .trim()
+    .toLowerCase();
   return name === 'others' || name === 'other';
+}
+
+const CATEGORY_LABEL_KEYS = {
+  metals: 'listings.cat.metals',
+  plastics: 'listings.cat.plastics',
+  'paper & cardboard': 'listings.cat.paper',
+  'paper and cardboard': 'listings.cat.paper',
+  glass: 'listings.cat.glass',
+  leather: 'listings.cat.leather',
+  wood: 'listings.cat.wood',
+  others: 'listings.cat.others',
+  other: 'listings.cat.others',
+  'industrial equipment': 'listings.cat.industrialEquipment',
+  copper: 'listings.cat.copper',
+  aluminum: 'listings.cat.aluminum',
+  aluminium: 'listings.cat.aluminum',
+  steel: 'listings.cat.steel',
+  pet: 'listings.cat.pet',
+  hdpe: 'listings.cat.hdpe',
+};
+
+export function categoryLabel(category, t) {
+  const name = String(typeof category === 'string' ? category : (category?.name ?? '')).trim();
+  const key = CATEGORY_LABEL_KEYS[name.toLowerCase()];
+  if (key && typeof t === 'function') {
+    const translated = t(key);
+    if (translated && translated !== key) return translated;
+  }
+  return name;
 }
 
 export const UNIT_GROUPS = [
   {
     id: 'weight',
-    units: [
-      { symbol: 'g' },
-      { symbol: 'kg' },
-      { symbol: 'ton', abbr: 'TON' },
-    ],
+    units: [{ symbol: 'g' }, { symbol: 'kg' }, { symbol: 'ton', abbr: 'TON' }],
   },
   {
     id: 'volume',
-    units: [
-      { symbol: 'L' },
-      { symbol: 'm³' },
-    ],
+    units: [{ symbol: 'L' }, { symbol: 'm³' }],
   },
   {
     id: 'length',
-    units: [
-      { symbol: 'mm' },
-      { symbol: 'cm' },
-      { symbol: 'm' },
-    ],
+    units: [{ symbol: 'mm' }, { symbol: 'cm' }, { symbol: 'm' }],
   },
   {
     id: 'area',

@@ -8,10 +8,7 @@ import { VerificationGateProvider } from '@/components/auth/VerificationGate';
 import DashboardNavbar from '@/components/navbar/DashboardNavbar/DashboardNavbar';
 import { Suspense } from 'react';
 import BootSplash from '@/components/loading/BootSplash';
-import SiteTour from '@/components/onboarding/SiteTour';
-import BikiaChatBot from '@/components/chatbot/BikiaChatBot';
-import SupportChatWidget from '@/components/support/SupportChatWidget';
-import FlairHover from '@/components/shared/FlairHover';
+import LazyWidgets from '@/components/shared/LazyWidgets';
 import HomeFooter from '@/components/home/HomeFooter';
 import SiteFooter from '@/components/shared/SiteFooter';
 import AppToaster from '@/components/shared/AppToaster';
@@ -19,7 +16,7 @@ import NotificationToastBridge from '@/components/providers/NotificationToastBri
 
 export const metadata = {
   title: 'BIKIA — Industrial Surplus B2B Marketplace',
-  description: 'Source and trade verified industrial surplus materials across Egypt via fixed-price, dynamic MOQ, and live auction listings.',
+  description: 'Source and trade verified industrial surplus materials across Egypt via fixed-price, quantity-based, and live auction listings.',
 };
 
 export const viewport = { themeColor: '#0F141C', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
@@ -60,10 +57,7 @@ export default async function RootLayout({ children }) {
                 <SiteFooter>
                   <HomeFooter />
                 </SiteFooter>
-                <SiteTour />
-                <SupportChatWidget className="support-fab" />
-                <BikiaChatBot />
-                <FlairHover />
+                <LazyWidgets />
               </VerificationGateProvider>
             </LoginGateProvider>
           </UserNotificationsProvider>

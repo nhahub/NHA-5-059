@@ -31,9 +31,7 @@ export async function POST(request) {
   }
 
   const response = NextResponse.json(data, { status: upstream.status });
-  const setCookies = typeof upstream.headers.getSetCookie === 'function'
-    ? upstream.headers.getSetCookie()
-    : [];
+  const setCookies = typeof upstream.headers.getSetCookie === 'function' ? upstream.headers.getSetCookie() : [];
   setCookies.forEach((cookie) => response.headers.append('set-cookie', cookie));
 
   const token = data?.data?.accessToken;

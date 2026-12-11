@@ -115,7 +115,7 @@
 
 @keyframes truckDrive {
     from { inset-inline-start: 0; }
-    to { inset-inline-start: calc(100% - 64px); }
+    to { inset-inline-start: 86%; }
 }
 
 .routeLabels {
@@ -187,8 +187,9 @@
 .connector {
     position: absolute;
     top: 29px;
-    inset-inline-start: calc(50% + 18px);
-    width: calc(100% - 36px);
+    inset-inline-start: 50%;
+    margin-inline-start: 18px;
+    width: 72%;
     height: 2px;
     background: rgba(255, 255, 255, 0.12);
 }

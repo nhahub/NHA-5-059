@@ -2,7 +2,7 @@
   width: 100%;
   max-width: var(--shell-max, 1360px);
   margin: 0 auto;
-  padding: calc(var(--nav-h, 64px) + 28px) var(--page-margin, 24px) 56px;
+  padding: 92px var(--page-margin, 24px) 56px;
   display: grid;
   gap: 56px;
 }
@@ -410,6 +410,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* on narrow cards the role + button no longer fit side by side — let the
+     button wrap instead of being cut off by the card's overflow:hidden */
+  flex-wrap: wrap;
   gap: 8px;
   border-top: 1px solid var(--dash-line, var(--line));
 }
@@ -874,7 +877,8 @@
 
 @media (max-width: 980px) {
   .teamGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* one member per row — a 2-up grid squeezed the photo + caption + button */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .aiRowBottom {
@@ -893,7 +897,7 @@
   }
 
   .teamGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 }

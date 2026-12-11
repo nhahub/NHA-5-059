@@ -27,6 +27,31 @@
 .active {
     --btn-bg: color-mix(in srgb, var(--neon) 10%, transparent);
 }
+
+.buttonAuction {
+    --btn-radius: 999px;
+    --btn-padding: 8px 20px;
+    --btn-font: 15px;
+    --btn-weight: 800;
+    --btn-line: var(--neon);
+    --btn-bg: transparent;
+    width: 100%;
+    min-height: 50px;
+    height: auto;
+    margin-top: 0;
+    white-space: normal;
+}
+
+.buttonAuction:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+    .buttonAuction {
+        --btn-font: 13px;
+    }
+}
 /* end action */
 
 /* start overlay */

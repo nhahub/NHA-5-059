@@ -37,7 +37,7 @@ export default function AddressPicker({ enabled, value, onChange, t }) {
     return () => {
       alive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [enabled]);
 
   if (!enabled || !addresses) return null;

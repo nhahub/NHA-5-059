@@ -52,16 +52,26 @@
     position: absolute;
     inset-block: 5px;
     inset-inline-start: 5px;
-    width: calc(50% - 5px);
+    width: 205px;
     border-radius: 9px;
     background: var(--bikia-primary);
     box-shadow: 0 8px 18px -8px rgba(0, 29, 57, .75);
-    transform: translateX(calc(var(--i, 0) * 100%));
+    transform: translateX(0);
     transition: transform .4s cubic-bezier(.3, 1.15, .5, 1);
 }
 
-:global([dir="rtl"]) .thumb {
-    transform: translateX(calc(var(--i, 0) * -100%));
+.tabs:has(#bs-tab-seller[aria-selected="true"]) .thumb {
+    transform: translateX(100%);
+}
+
+:global([dir="rtl"]) .tabs:has(#bs-tab-seller[aria-selected="true"]) .thumb {
+    transform: translateX(-100%);
+}
+
+@media (max-width: 480px) {
+    .thumb {
+        width: 48%;
+    }
 }
 
 .tab {
@@ -156,7 +166,15 @@
     opacity: 1;
     transform: none;
     transition: opacity .55s ease, transform .6s cubic-bezier(.2, .8, .2, 1), border-color .3s ease, box-shadow .3s ease;
-    transition-delay: calc(var(--n) * 110ms + 80ms);
+    transition-delay: 80ms;
+}
+
+.panel[data-active] .step:nth-child(2) {
+    transition-delay: 190ms;
+}
+
+.panel[data-active] .step:nth-child(3) {
+    transition-delay: 300ms;
 }
 
 .panel[data-active] .step:hover {

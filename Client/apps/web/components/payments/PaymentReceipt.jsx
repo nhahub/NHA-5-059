@@ -230,7 +230,7 @@ export default function PaymentReceipt({
 
   return createPortal(
     <div className={s.overlay} role="dialog" aria-modal="true" aria-label={t.receipt}>
-      <div className={s.popup}>
+      <div className={compact ? `${s.popup} ${s.popupCompact}` : s.popup}>
       {showClose && onClose ? (
         <span className={s.closeWrap}>
           <FlairButton className={s.closeBtn} onClick={onClose} aria-label="Close">

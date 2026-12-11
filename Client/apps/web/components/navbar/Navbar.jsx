@@ -45,6 +45,7 @@ function resolveNavbarRole(roles = []) {
 
 export default function Navbar({ authenticated: initialAuthenticated = false, userName = '', role = '' }) {
   const [clientAuthed, setClientAuthed] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
   const [sessionUser, setSessionUser] = useState(null);
   const notifications = useUserNotificationsState();
 
@@ -54,6 +55,7 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
       const token = (await ensureAccessToken().catch(() => null)) || getAccessToken();
       if (!alive) return;
       setClientAuthed(Boolean(token));
+      setAuthReady(true);
       if (!token) {
         setSessionUser(null);
         return;
@@ -154,20 +156,28 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
   }, []);
 
   useEffect(() => {
+    const root = document.documentElement;
+    const clearState = (bar) => {
+      if (!bar) return;
+      delete bar.dataset.scroll;
+    };
     if (!clearOnTop) {
-      document.querySelector('header')?.style.removeProperty('--bar-fade');
+      clearState(document.querySelector('header'));
+      root.removeAttribute('data-hero-page');
       return undefined;
     }
+
+    root.setAttribute('data-hero-page', '');
     let raf = 0;
     const update = () => {
       raf = 0;
-      const hero = document.querySelector('section[class*="hero"]');
-      const threshold = hero ? hero.offsetHeight : Math.min(window.innerHeight, 900);
-      const from = threshold * 0.55;
-      const t = Math.min(1, Math.max(0, (window.scrollY - from) / (threshold * 0.45 || 1)));
-      const fade = (t * t).toFixed(3);
       const bar = document.querySelector('header');
-      if (bar && bar.style.getPropertyValue('--bar-fade') !== fade) bar.style.setProperty('--bar-fade', fade);
+      const hero = document.querySelector('section[data-hero], section[class*="hero"]');
+      const y = window.scrollY;
+      const navH = bar?.offsetHeight || 64;
+      const heroBottom = hero ? hero.getBoundingClientRect().top + y + hero.offsetHeight : window.innerHeight;
+      const state = y <= 6 ? 'top' : y + navH >= heroBottom ? 'past' : 'hero';
+      if (bar && bar.dataset.scroll !== state) bar.dataset.scroll = state;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -179,6 +189,8 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       if (raf) cancelAnimationFrame(raf);
+      clearState(document.querySelector('header'));
+      root.removeAttribute('data-hero-page');
     };
   }, [clearOnTop]);
 
@@ -297,10 +309,12 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
                 <div data-tour="nav-account">
                   {authenticated ? (
                     <ProfileMenu open={menu === 'profile-menu'} onToggle={setMenu} activeHref={activeProfileHref} onNavigate={() => setMenu(null)} userName={resolvedUserName} role={resolvedRole} avatarUrl={resolvedAvatar} />
-                  ) : (
+                  ) : authReady ? (
                     <FlairButton href="/login" className={styles.navLogin}>
                       {t('nav.login') || 'Login'}
                     </FlairButton>
+                  ) : (
+                    <span className={styles.navAuthSkeleton} aria-hidden="true" />
                   )}
                 </div>
               </>
@@ -390,14 +404,14 @@ export default function Navbar({ authenticated: initialAuthenticated = false, us
                   </button>
                 </form>
               </>
-            ) : (
+            ) : authReady ? (
               <Link href="/login" className={styles.sheetLink} onClick={close}>
                 <span className={styles.sheetIcon}>
                   <Icon name="user" />
                 </span>
                 {t('nav.profile')}
               </Link>
-            )}
+            ) : null}
           </div>
           )}
 

@@ -55,7 +55,7 @@ export default function SupportTicketClient({ ticketId }) {
     return () => window.removeEventListener('bikia:data-refresh', onRefresh);
   }, [load]);
 
-  // Socket.io: join the ticket room for instant staff replies and status changes.
+
   useEffect(() => {
     let disposed = false;
     let sock = null;

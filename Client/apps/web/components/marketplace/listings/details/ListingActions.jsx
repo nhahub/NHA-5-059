@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { deleteListing } from '@/api/listings';
 import { ensureAccessToken } from '@/api/client';
@@ -12,6 +11,7 @@ import { getSessionUser, useCompanyVerified } from '@/lib/auth/client';
 import { useLoginGate } from '@/components/auth/LoginGate';
 import { useVerificationGate } from '@/components/auth/VerificationGate';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import { orderErrorText } from '@/lib/order-errors';
 import FlairButton from '@bikia/ui/FlairButton';
 import InspectionAction from '@/components/marketplace/shared/InspectionAction/InspectionAction';
 import { logAction } from '@/lib/log';
@@ -107,7 +107,7 @@ export default function ListingActions({ listing, viewerInspection }) {
         return;
       }
       setBuyError(
-        err?.data?.code ? t(`orders.err.${err.data.code}`) : err?.message || t('orders.err.unavailableService')
+        orderErrorText(t, err?.data?.code) || err?.message || t('orders.err.unavailableService')
       );
       setBuyState('idle');
     }
@@ -168,7 +168,7 @@ export default function ListingActions({ listing, viewerInspection }) {
 
   return (
     <div className={styles.panelCard}>
-      {/* Pricing Header */}
+      { }
       <div className={styles.pricingHeader}>
         <div>
           <span className={styles.priceLabel}>
@@ -241,7 +241,7 @@ export default function ListingActions({ listing, viewerInspection }) {
         <div className={styles.feedbackSuccess}>{t('listings.manage.status.SOLD')}</div>
       ) : (
         <form onSubmit={confirmBuy} className={styles.actionStack}>
-          {/* Quantity Selector */}
+          { }
           <div className={styles.qtyWrap}>
             <div className={styles.qtyHeader}>
               <label htmlFor="listing-qty-input" className={styles.qtyLabel}>
@@ -284,7 +284,7 @@ export default function ListingActions({ listing, viewerInspection }) {
             </div>
           </div>
 
-          {/* Cost Breakdown */}
+          { }
           <div className={styles.breakdownBox}>
             <div className={styles.breakdownRow}>
               <span>{t('listings.quantity')}</span>
@@ -300,7 +300,7 @@ export default function ListingActions({ listing, viewerInspection }) {
             </div>
           </div>
 
-          {/* Note to Seller */}
+          { }
           <label className={styles.noteField}>
             <span className={styles.qtyLabel}>{t('orders.noteLabel')}</span>
             <textarea
@@ -324,14 +324,14 @@ export default function ListingActions({ listing, viewerInspection }) {
           <span title={unverified ? t('listings.lockedVerification') : undefined}>
             <FlairButton
               type="submit"
-              className={styles.primaryBtn}
+              className={styles.buyBtn}
               disabled={unverified || buyState === 'sending' || buyState === 'sent'}
             >
               {buyState === 'sending' ? t('orders.sending') : t('listings.buy')}
             </FlairButton>
           </span>
 
-          <InspectionAction title={listing.title} inspection={viewerInspection} onRequest={requestInspection} />
+          <InspectionAction title={listing.title} inspection={viewerInspection} onRequest={requestInspection} buttonClassName={styles.buyBtn} />
 
           <div className={styles.trustFooter}>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2, color: 'var(--neon)' }}>

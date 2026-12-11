@@ -3,8 +3,7 @@ import path from 'node:path';
 import { NextResponse } from 'next/server';
 
 const AI_SERVICE_URL = (
-  process.env.AI_SERVICE_URL ||
-  'https://bikia-ai.livelyplant-d5aa6c4e.francecentral.azurecontainerapps.io'
+  process.env.AI_SERVICE_URL || 'https://bikia-ai.livelyplant-d5aa6c4e.francecentral.azurecontainerapps.io'
 ).replace(/\/+$/, '');
 
 let cachedAiKey = null;
@@ -12,7 +11,11 @@ function resolveAiApiKey() {
   const fromEnv = (process.env.AI_SERVICE_API_KEY || '').trim();
   if (fromEnv) return fromEnv;
   if (cachedAiKey !== null) return cachedAiKey;
-  for (const rel of ['../../../chatbot/keys/ai_key.txt', '../../chatbot/keys/ai_key.txt', '../chatbot/keys/ai_key.txt']) {
+  for (const rel of [
+    '../../../chatbot/keys/ai_key.txt',
+    '../../chatbot/keys/ai_key.txt',
+    '../chatbot/keys/ai_key.txt',
+  ]) {
     try {
       const val = readFileSync(path.resolve(process.cwd(), rel), 'utf8').trim();
       if (val) {
@@ -28,10 +31,7 @@ function resolveAiApiKey() {
 export async function POST(request) {
   const apiKey = resolveAiApiKey();
   if (!apiKey) {
-    return NextResponse.json(
-      { error: 'AI_SERVICE_API_KEY is not configured on the server' },
-      { status: 503 },
-    );
+    return NextResponse.json({ error: 'AI_SERVICE_API_KEY is not configured on the server' }, { status: 503 });
   }
 
   let incoming;

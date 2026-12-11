@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import { orderErrorText } from '@/lib/order-errors';
 import PaymentReceipt from '@/components/payments/PaymentReceipt';
 import receiptStyles from '@/components/payments/PaymentReceipt.module.css';
-import FlairButton from '@bikia/ui/FlairButton';
 import { purchaseRequestAction, getPurchasePayQuote } from '@/api/purchaseRequests';
 import { auctionAction, getAuctionPayQuote } from '@/api/auctions';
 import AddressPicker from './AddressPicker';
@@ -124,7 +124,7 @@ export default function OrderPaymentGate({
       if (err?.data?.code === 'insufficientBalance' || /SPX|enough/i.test(err?.message ?? '')) {
         setInsufficient(true);
       } else {
-        setError(err?.data?.code ? t(`orders.err.${err.data.code}`) : err?.message || t('orders.err.unavailableService'));
+        setError(orderErrorText(t, err?.data?.code) || err?.message || t('orders.err.unavailableService'));
       }
     } finally {
       setBusy(false);
@@ -181,25 +181,25 @@ export default function OrderPaymentGate({
             </p>
           )}
           <div className={`${receiptStyles.actions} ${styles.gateActions}`}>
-            {!paid ? (
+            {paid ? (
+              <button type="button" className={receiptStyles.primaryBtn} onClick={handleDone}>
+                {t('orders.receipt.done')}
+              </button>
+            ) : agreed ? (
               <>
                 <button type="button" className={receiptStyles.ghostBtn} onClick={onClose} disabled={busy}>
                   {t('orders.terms.cancel')}
                 </button>
-                <FlairButton
+                <button
                   type="button"
                   className={receiptStyles.primaryBtn}
-                  disabled={!agreed || busy || (platformShips && !addressId)}
+                  disabled={busy || (platformShips && !addressId)}
                   onClick={pay}
                 >
                   {busy ? t('orders.terms.confirm') : t('orders.pay')}
-                </FlairButton>
+                </button>
               </>
-            ) : (
-              <button type="button" className={receiptStyles.primaryBtn} onClick={handleDone}>
-                {t('orders.receipt.done')}
-              </button>
-            )}
+            ) : null}
           </div>
         </div>
       }

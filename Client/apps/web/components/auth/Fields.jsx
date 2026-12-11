@@ -305,7 +305,7 @@ export function PasswordField({
       <div className="lf-pw">
         <Icon>{FIELD_ICONS.lock}</Icon>
         <input ref={inputRef} id={id} name={autoComplete === 'new-password' ? 'new-password' : 'password'} type={show ? 'text' : 'password'} autoComplete={autoComplete} placeholder="••••••••" disabled={disabled} value={value} onChange={(e) => onChange(e.target.value)} onBlur={onBlur} aria-invalid={!!error} aria-describedby={desc} />
-        <button type="button" onClick={() => setShow(!show)} aria-pressed={show} aria-label={show ? t('auth.hideLabel') : t('auth.showLabel')}>
+        <button type="button" className="lf-pwToggle" onClick={() => setShow(!show)} aria-pressed={show} aria-label={show ? t('auth.hideLabel') : t('auth.showLabel')}>
           {show ? t('auth.hide') : t('auth.show')}
         </button>
       </div>

@@ -1,6 +1,7 @@
 import asyncWrapper from "../../middlewares/async.wrapper.js";
 import generateError from "../../utils/generate.error.js";
 import {
+    cancelSellerAuction,
     getAuctionBids,
     getAuctionDetails,
     joinAuction,
@@ -10,6 +11,7 @@ import {
     quoteAuctionPayment,
     placeBid,
     requestInspection,
+    setAuctionArchived,
 } from "./auction.lifecycle.service.js";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -36,6 +38,30 @@ const listMyAuctionsController = asyncWrapper(async (req, res) => {
         status: req.query.status,
         page: req.query.page,
         limit: req.query.limit,
+        archived: req.query.archived === "true" || req.query.archived === "1",
+    });
+
+    res.status(200).json({ success: true, data: result });
+});
+
+const cancelAuctionController = asyncWrapper(async (req, res) => {
+    const result = await cancelSellerAuction({
+        auctionId: requireAuctionId(req.params.auctionId),
+        userId: req.userData.userId,
+        companyId: req.userData.companyId,
+        roles: req.userData.roles ?? [],
+    });
+
+    res.status(200).json({ success: true, data: result });
+});
+
+const archiveAuctionController = asyncWrapper(async (req, res) => {
+    const result = await setAuctionArchived({
+        auctionId: requireAuctionId(req.params.auctionId),
+        userId: req.userData.userId,
+        companyId: req.userData.companyId,
+        roles: req.userData.roles ?? [],
+        archived: req.body?.archived !== false,
     });
 
     res.status(200).json({ success: true, data: result });
@@ -144,6 +170,8 @@ const validateAuctionStatus = (req, res, next) => {
 };
 
 export {
+    archiveAuctionController,
+    cancelAuctionController,
     getAuctionBidsController,
     getAuctionController,
     joinAuctionController,

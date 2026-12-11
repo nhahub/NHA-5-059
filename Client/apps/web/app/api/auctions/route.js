@@ -49,7 +49,7 @@ export async function POST(request) {
   if (result.status >= 200 && result.status < 300) {
     const raw = result.data?.data ?? result.data;
     const normalized = normalizeAuction(raw) ?? raw;
-    const enriched = normalized?.id ? (await getAuction(normalized.id, Date.now(), auth).catch(() => null)) : null;
+    const enriched = normalized?.id ? await getAuction(normalized.id, Date.now(), auth).catch(() => null) : null;
     return NextResponse.json({ data: enriched ?? normalized }, { status: result.status });
   }
 

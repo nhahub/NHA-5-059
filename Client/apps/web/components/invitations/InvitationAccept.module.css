@@ -601,7 +601,7 @@
     min-width: 180px;
     padding: 13px 24px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #49769F, #001D39);
+    background: linear-gradient(135deg, #11222f, #001D39);
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 700;
@@ -613,7 +613,6 @@
 
 .primaryLink:hover {
     transform: translateY(-2px);
-    filter: brightness(1.07);
 }
 
 .decline,

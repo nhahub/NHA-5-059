@@ -1,4 +1,4 @@
-// Shown where order cards normally appear. No records are ever invented.
+
 export default function EmptyState({ title, description }) {
   return (
     <div className="so-empty">

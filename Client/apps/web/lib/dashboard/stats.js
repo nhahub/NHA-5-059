@@ -529,27 +529,20 @@ export async function loadPurchaseRequests(authHeader) {
 }
 
 export async function loadDashboardStats(subject, now = Date.now(), auth = {}) {
-  const [
-    buyer,
-    seller,
-    backendOrders,
-    listingsResult,
-    myListingsResult,
-    auctionsResult,
-    backendAuctions,
-  ] = await Promise.all([
-    auth.authHeader ? Promise.resolve({ ok: false }) : listBuyerRequests(subject).catch(() => ({ ok: false })),
-    auth.authHeader ? Promise.resolve({ ok: false }) : listSellerRequests(subject).catch(() => ({ ok: false })),
-    fetchBackendOrdersAndRequests(auth.authHeader, auth.companyId, String(subject)).catch(() => ({
-      ok: false,
-      buyer: [],
-      seller: [],
-    })),
-    searchListings({}).catch(() => null),
-    fetchBackendMyListings(auth.authHeader).catch(() => ({ ok: false, items: null })),
-    listAuctions(now).catch(() => null),
-    fetchBackendAuctions(auth.authHeader).catch(() => ({ ok: false, items: [] })),
-  ]);
+  const [buyer, seller, backendOrders, listingsResult, myListingsResult, auctionsResult, backendAuctions] =
+    await Promise.all([
+      auth.authHeader ? Promise.resolve({ ok: false }) : listBuyerRequests(subject).catch(() => ({ ok: false })),
+      auth.authHeader ? Promise.resolve({ ok: false }) : listSellerRequests(subject).catch(() => ({ ok: false })),
+      fetchBackendOrdersAndRequests(auth.authHeader, auth.companyId, String(subject)).catch(() => ({
+        ok: false,
+        buyer: [],
+        seller: [],
+      })),
+      searchListings({}).catch(() => null),
+      fetchBackendMyListings(auth.authHeader).catch(() => ({ ok: false, items: null })),
+      listAuctions(now).catch(() => null),
+      fetchBackendAuctions(auth.authHeader).catch(() => ({ ok: false, items: [] })),
+    ]);
   const rawAuctions = backendAuctions.ok
     ? Array.from(
         new Map(

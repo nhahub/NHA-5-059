@@ -42,7 +42,7 @@
 
 .nav {
     position: sticky;
-    inset-block-start: calc(var(--nav-h, 64px) + 24px);
+    inset-block-start: 88px;
     display: grid;
     gap: 4px;
     padding: 8px;

@@ -10,6 +10,22 @@ export default function ListingsPageSkeleton() {
       <div className={styles.workspace}>
         <input type="checkbox" id="filters-toggle" className={filterStyles.toggleInput} />
 
+        <section className={styles.head}>
+          <div className={styles.headTop}>
+            <div className={styles.headText}>
+              <Placeholder className={sk.uPageTitle} />
+              <Placeholder className={sk.uPageSub} />
+            </div>
+            <div className={styles.headActions}>
+              <Placeholder className={sk.uBtn54} />
+            </div>
+          </div>
+          <div className={styles.searchCard}>
+            <Placeholder className={sk.uSearchPill} />
+            <Placeholder className={sk.uBtn44} />
+          </div>
+        </section>
+
         <div className={styles.mainGrid}>
           <aside className={filterStyles.sidebar}>
             <div className={filterStyles.filterCollapse}>
@@ -57,24 +73,6 @@ export default function ListingsPageSkeleton() {
           </aside>
 
           <section className={styles.results}>
-            <section className={styles.head}>
-              <div className={styles.headTop}>
-                <div className={styles.headText}>
-                  <Placeholder className={sk.uPageTitle} />
-                  <Placeholder className={sk.uPageSub} />
-                </div>
-                <div className={styles.headActions}>
-                  <Placeholder className={sk.uBtn54} />
-                </div>
-              </div>
-              <div className={styles.searchCard}>
-                <div className={styles.searchBar}>
-                  <Placeholder className={sk.uSearchPill} />
-                  <Placeholder className={sk.uBtn44} />
-                </div>
-              </div>
-            </section>
-
             <ListingSkeletons count={8} />
             <div className={styles.pagerBar}>
               <div className={sk.uBtnRow}>

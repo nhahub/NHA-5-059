@@ -151,12 +151,12 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
         setMessages((data.messages ?? []).map((message) => toBubble(message, meIdRef.current)));
         setTicket((prev) => ({ ...prev, status: data.status ?? prev?.status }));
         if (!OPEN_STATUSES.has(status)) {
-          // ticket closed -> chat is cleared for the user
+
           setTicket(null);
           setMessages([]);
         }
       } catch {
-        // keep last known state on transient failures
+
       }
     }, POLL_MS);
     return () => clearInterval(timer);
@@ -166,7 +166,7 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
     scrollToBottom();
   }, [messages, open, scrollToBottom]);
 
-  // Socket.io: join the ticket room for instant staff replies and status changes.
+
   useEffect(() => {
     if (!open || !ticket?.id) return undefined;
     const ticketId = ticket.id;
@@ -280,7 +280,7 @@ export default function SupportChatWidget({ className = "", orderId = null, labe
       scrollToBottom();
     } catch (err) {
       if (err?.status === 409) {
-        // An active ticket already exists — reopen it instead of failing silently.
+
         try {
           const listRes = await listMyTickets();
           const items = Array.isArray(listRes?.data?.items) ? listRes.data.items : Array.isArray(listRes?.data) ? listRes.data : [];

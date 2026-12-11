@@ -24,10 +24,7 @@ export function runThemeTransition(applyTheme, event) {
       .then(() =>
         document.documentElement.animate(
           {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${reach}px at ${x}px ${y}px)`,
-            ],
+            clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`],
           },
           {
             duration: 700,

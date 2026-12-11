@@ -20,7 +20,5 @@ export function playMessageSound() {
     gain.connect(audioContext.destination);
     osc.start(now);
     osc.stop(now + 0.25);
-  } catch {
-    // audio unavailable — ignore
-  }
+  } catch {}
 }

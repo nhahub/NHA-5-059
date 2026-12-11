@@ -2,11 +2,10 @@
 .loader {
     --color-1: var(--neon);
     --color-2: var(--neon-soft);
-    --size: 1px;
 
-    width: calc(48 * var(--size));
-    height: calc(48 * var(--size));
-    border: calc(3 * var(--size)) dotted var(--color-1);
+    width: 48px;
+    height: 48px;
+    border: 3px dotted var(--color-1);
     border-style: solid solid dotted dotted;
     border-radius: 50%;
     display: inline-block;
@@ -25,10 +24,10 @@
     top: 0;
     bottom: 0;
     margin: auto;
-    border: calc(3 * var(--size)) dotted var(--color-2);
+    border: 3px dotted var(--color-2);
     border-style: solid solid dotted;
-    width: calc(24 * var(--size));
-    height: calc(24 * var(--size));
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     animation: rotationBack 1s linear infinite;
     transform-origin: center center;

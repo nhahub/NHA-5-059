@@ -69,7 +69,7 @@ export default function SellerOrders() {
   const [detailId, setDetailId] = useState(null);
   const [confirm, setConfirm] = useState(null);
 
-  // Mock data + clock are created on the client to avoid hydration differences.
+
   useEffect(() => {
     setOrders(buildMockOrders());
     setNow(Date.now());
@@ -83,14 +83,14 @@ export default function SellerOrders() {
   const patch = useCallback((id, changes) => setOrders((list) => list.map((o) => (o.id === id ? { ...o, ...changes } : o))), []);
   const say = useCallback((text, type) => setToast({ text, type, k: Date.now() }), []);
 
-  // Automatic expiry of unpaid orders once the 24h deadline passes.
+
   useEffect(() => {
     if (!orders || !now) return;
     const lapsed = orders.filter((o) => o.status === 'awaiting' && o.deadline <= now);
     if (!lapsed.length) return;
     setOrders((list) => list.map((o) => (lapsed.some((l) => l.id === o.id) ? { ...o, status: 'expired', payment: 'expired' } : o)));
     say(s('expiredToast', { id: lapsed[0].id }), 'error');
-  }, [now, orders, say]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [now, orders, say]);
 
   const accept = (o) => {
     patch(o.id, { status: 'awaiting', deadline: Date.now() + DAY, payment: 'pending' });

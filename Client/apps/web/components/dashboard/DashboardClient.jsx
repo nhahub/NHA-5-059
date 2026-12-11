@@ -7,6 +7,7 @@ import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { ensureAccessToken, getAccessToken } from '@/api/client';
 import { getDashboardStats } from '@/api/dashboard';
 import { deleteListing, getArchivedListings, unarchiveListing } from '@/api/listings';
+import { cancelAuction, getMyArchivedAuctions, setAuctionArchived } from '@/api/auctions';
 import FlairButton from '@bikia/ui/FlairButton';
 import {
   getAddresses,
@@ -566,23 +567,21 @@ function NavList({ activeSection, onNavigate, role }) {
   return (
     <nav className={"db-nav"} aria-label={t('bd.nav.label')}>
       <ul className={"db-list"}>
-        {navItems.map((item) => (
-          <NavItem key={item.key} item={item} active={isActive(item, pathname, activeSection)} onNavigate={onNavigate} unread={Boolean(item.section && unreadSections.has(item.section))} />
-        ))}
+        {navItems.map((item) => {
+          const active = isActive(item, pathname, activeSection);
+          return (
+            <NavItem
+              key={item.key}
+              item={item}
+              active={active}
+              onNavigate={onNavigate}
+              unread={!active && Boolean(item.section && unreadSections.has(item.section))}
+            />
+          );
+        })}
       </ul>
       <div className={"db-divider"} role="presentation" />
-      {role === 'SUPPORT' ? (
-        <button type="button" className={"db-sideHelp"} onClick={() => onNavigate('messages')}>
-          <span className={"db-sideHelpIcon"}>
-            <DashIcon name="chat" size={18} />
-          </span>
-          <span className={"db-sideHelpText"}>
-            <strong>{t('bd.nav.chat')}</strong>
-            <small>{t('bd.act.viewAll')}</small>
-          </span>
-          <DashIcon name="chevron" size={16} className={"db-flipIcon"} />
-        </button>
-      ) : (
+      {role !== 'SUPPORT' && role !== 'COMPANY_ADMIN' && (
         <Link href="/dashboard/chats" className={"db-sideHelp"} onClick={() => onNavigate(null)}>
           <span className={"db-sideHelpIcon"}>
             <DashIcon name="chat" size={18} />
@@ -608,7 +607,7 @@ function NavList({ activeSection, onNavigate, role }) {
 
 function DashboardSidebar({ activeSection, onNavigate, role, profile, collapsed, onToggleCollapse }) {
   const { t } = usePreferences();
-  const companyName = profile?.company?.name || t('nav.home');
+  const accountName = profile?.name || profile?.company?.name || 'Bikia';
   return (
     <aside className={"db-rail"}>
       <div className={"db-dock"}>
@@ -617,7 +616,7 @@ function DashboardSidebar({ activeSection, onNavigate, role, profile, collapsed,
             <SidebarBrandBadge />
             <div className={"db-sideMeta"}>
               <strong>BIKIA</strong>
-              <span>{companyName}</span>
+              <span>{accountName}</span>
             </div>
           </Link>
           <button type="button" className={"db-sideToggle"} aria-label={t('bd.nav.menu')} aria-pressed={collapsed} onClick={onToggleCollapse}>
@@ -731,10 +730,10 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
       await deleteListing(targetId);
       setConfirmTarget(null);
       onDeleted?.(targetId);
-      setToast({ text: t('listings.manage.deleted'), k: Date.now() });
+      setToast({ text: t('listings.manage.archive.archived'), k: Date.now() });
       loadArchived();
     } catch (err) {
-      setToast({ text: err?.message || t('listings.manage.deleteError'), type: 'error', k: Date.now() });
+      setToast({ text: err?.message || t('listings.manage.archive.archiveError'), type: 'error', k: Date.now() });
     } finally {
       setBusyId('');
     }
@@ -772,9 +771,9 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
     const tone = LISTING_STATUS_TONE[status] ?? 'pending';
     const cardListing = archivedView
       ? normalizeArchivedCard(listing)
-      : status === 'PUBLISHED' || status === 'SOLD'
-        ? listing
-        : { ...listing, href: `/listings/${listing.id}/edit` };
+      : canEdit
+        ? { ...listing, href: `/listings/${listing.id}/edit` }
+        : listing;
     const footer = (
       <div className="db-myListingFoot">
         <div className="db-myListingMeta">
@@ -791,13 +790,19 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
               </FlairButton>
             </div>
           )
-        ) : canEdit && (
+        ) : canEdit ? (
           <div className="db-myListingBtns">
             <FlairButton href={`/listings/${encodeURIComponent(listing.id)}/edit`} className="ux-btnFlair ux-btnFlairSm">
               {t('listings.manage.edit')}
             </FlairButton>
-            <FlairButton type="button" className="ux-btnFlair ux-btnFlairSm ux-btnFlairDanger" disabled={busyId === listing.id} onClick={() => setConfirmTarget(listing)}>
-              {busyId === listing.id ? t('listings.manage.deleting') : t('listings.manage.delete')}
+            <FlairButton type="button" className="ux-btnFlair ux-btnFlairSm" disabled={busyId === listing.id} onClick={() => setConfirmTarget(listing)}>
+              {busyId === listing.id ? t('listings.manage.archive.busy') : t('listings.manage.archive.action')}
+            </FlairButton>
+          </div>
+        ) : (
+          <div className="db-myListingBtns">
+            <FlairButton href={`/listings/${encodeURIComponent(listing.id)}`} className="ux-btnFlair ux-btnFlairSm">
+              {t('listings.viewDetails')}
             </FlairButton>
           </div>
         )}
@@ -891,42 +896,232 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
         </>
       )}
       {confirmTarget && (
-        <ConfirmDialog danger title={t('listings.manage.deleteTitle')} text={t('listings.manage.deleteText')} confirmLabel={busyId ? t('listings.manage.deleting') : t('listings.manage.confirmDelete')} cancelLabel={t('listings.manage.keep')} confirmDisabled={Boolean(busyId)} onConfirm={confirmDelete} onCancel={() => (!busyId ? setConfirmTarget(null) : null)} />
+        <ConfirmDialog title={t('listings.manage.archive.confirmTitle')} text={t('listings.manage.archive.confirmText')} confirmLabel={busyId ? t('listings.manage.archive.busy') : t('listings.manage.archive.confirm')} cancelLabel={t('listings.manage.keep')} confirmDisabled={Boolean(busyId)} onConfirm={confirmDelete} onCancel={() => (!busyId ? setConfirmTarget(null) : null)} />
       )}
       <Toast toast={toast} onClose={() => setToast(null)} />
     </>
   );
 }
 
-function MyAuctions({ auctions = [], loading = false }) {
+const AUCTION_GROUP_ORDER = ['upcoming', 'live', 'ending', 'ended'];
+
+function groupAuctionsByState(auctions) {
+  const buckets = new Map();
+  auctions.forEach((auction) => {
+    const key = auctionState(auction);
+    const bucket = buckets.get(key) ?? [];
+    bucket.push(auction);
+    buckets.set(key, bucket);
+  });
+  return AUCTION_GROUP_ORDER.filter((key) => buckets.has(key)).map((key) => ({ key, items: buckets.get(key) }));
+}
+
+const AUCTION_LOCKED_STATUSES = ['SOLD', 'NO_SALE', 'CANCELLED'];
+
+function auctionLocked(auction) {
+  return AUCTION_LOCKED_STATUSES.includes(String(auction?.status ?? '').toUpperCase());
+}
+
+function MyAuctions({ auctions = [], loading = false, onChanged }) {
   const { t, date } = useFormat();
+  const [confirmTarget, setConfirmTarget] = useState(null);
+  const [busyId, setBusyId] = useState('');
+  const [toast, setToast] = useState(null);
+  const [inArchive, setInArchive] = useState(false);
+  const [activeGroup, setActiveGroup] = useState('ALL');
+  const [archived, setArchived] = useState([]);
+  const [archiveLoading, setArchiveLoading] = useState(false);
+  const [unarchivingId, setUnarchivingId] = useState('');
+
+  const loadArchived = useCallback(async () => {
+    setArchiveLoading(true);
+    try {
+      setArchived(await getMyArchivedAuctions());
+    } catch {
+      setArchived([]);
+    } finally {
+      setArchiveLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadArchived();
+  }, [loadArchived]);
+
+  const runAction = async () => {
+    if (!confirmTarget || busyId) return;
+    const { auction, kind } = confirmTarget;
+    const isDelete = kind === 'delete';
+    setBusyId(auction.id);
+    try {
+      if (isDelete) await cancelAuction(auction.id);
+      else await setAuctionArchived(auction.id, true);
+      setConfirmTarget(null);
+      setToast({ text: t(isDelete ? 'auc.manage.deleted' : 'auc.manage.archived'), k: Date.now() });
+      onChanged?.();
+      loadArchived();
+    } catch (err) {
+      setToast({
+        text: err?.message || t(isDelete ? 'auc.manage.deleteError' : 'auc.manage.archiveError'),
+        type: 'error',
+        k: Date.now(),
+      });
+    } finally {
+      setBusyId('');
+    }
+  };
+
+  const restoreAuction = async (auction) => {
+    if (unarchivingId) return;
+    setUnarchivingId(auction.id);
+    try {
+      await setAuctionArchived(auction.id, false);
+      setArchived((current) => current.filter((item) => String(item.id) !== String(auction.id)));
+      setToast({ text: t('auc.manage.unarchived'), k: Date.now() });
+      onChanged?.();
+    } catch (err) {
+      setToast({ text: err?.message || t('auc.manage.archiveError'), type: 'error', k: Date.now() });
+    } finally {
+      setUnarchivingId('');
+    }
+  };
+
+  const endsLabel = (auction, state) => {
+    if (!Number.isFinite(Date.parse(auction.endAt ?? ''))) return t(`auc.state.${state}`);
+    return date(auction.endAt, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  };
+
+  const actionsFor = (auction, archivedView) => {
+    if (archivedView) {
+      return (
+        <FlairButton type="button" className="ux-btnFlair ux-btnFlairSm" disabled={unarchivingId === auction.id} onClick={() => restoreAuction(auction)}>
+          {unarchivingId === auction.id ? t('auc.manage.unarchiving') : t('auc.manage.unarchive')}
+        </FlairButton>
+      );
+    }
+    if (auctionLocked(auction)) return null;
+    return (
+      <>
+        {auction.listingId && (
+          <FlairButton href={`/listings/${encodeURIComponent(auction.listingId)}/edit`} className="ux-btnFlair ux-btnFlairSm">
+            {t('auc.manage.edit')}
+          </FlairButton>
+        )}
+        <FlairButton type="button" className="ux-btnFlair ux-btnFlairSm" disabled={Boolean(busyId)} onClick={() => setConfirmTarget({ auction, kind: 'archive' })}>
+          {t('auc.manage.archive')}
+        </FlairButton>
+      </>
+    );
+  };
+
+  const groups = useMemo(() => groupAuctionsByState(auctions), [auctions]);
+  const tabs = useMemo(() => [{ key: 'ALL', items: auctions }, ...groups], [auctions, groups]);
+  const visibleGroup = tabs.some((tab) => tab.key === activeGroup) ? activeGroup : 'ALL';
+  const visibleItems = tabs.find((tab) => tab.key === visibleGroup)?.items ?? [];
+
+  const renderCard = (auction, archivedView) => {
+    const state = auctionState(auction);
+    const endsOn = endsLabel(auction, state);
+    const editable =
+      !archivedView && !auctionLocked(auction) && Boolean(auction.listingId);
+    const cardAuction = editable
+      ? {
+          ...auction,
+          href: `/listings/${encodeURIComponent(auction.listingId)}/edit`,
+        }
+      : auction;
+    return (
+      <li key={auction.id}>
+        <AuctionCard auction={cardAuction} state={state} endsOn={endsOn} actions={actionsFor(auction, archivedView)} />
+      </li>
+    );
+  };
 
   if (loading) {
     return <SkeletonCards count={4} grid />;
   }
 
-  if (!auctions.length) {
-    return (
-      <div className="db-centeredEmpty">
-        <EmptySection title={t('bd.nav.auctions')} message={t('dash.common.noData')} t={t} />
-      </div>
-    );
-  }
-
   return (
-    <ul className="db-auctionGrid">
-      {auctions.map((auction) => {
-        const state = auctionState(auction);
-        const endsOn = Number.isFinite(Date.parse(auction.endAt ?? ''))
-          ? date(auction.endAt, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-          : t(`auc.state.${state}`);
-        return (
-          <li key={auction.id}>
-            <AuctionCard auction={auction} state={state} endsOn={endsOn} />
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {inArchive ? (
+        <div className="db-archiveView">
+          <div className="db-archiveHead">
+            <button type="button" className="db-archiveBack" onClick={() => setInArchive(false)}>
+              <svg className="db-flipIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 18l-6-6 6-6" />
+              </svg>
+              {t('auc.manage.back')}
+            </button>
+            <h3 className="db-sectionTitle">{t('auc.manage.archiveView')}</h3>
+          </div>
+          {archiveLoading ? (
+            <SkeletonCards count={4} grid />
+          ) : archived.length ? (
+            <ul className="db-auctionGrid">
+              {archived.map((auction) => renderCard(auction, true))}
+            </ul>
+          ) : (
+            <EmptySection title={t('auc.manage.archiveView')} message={t('auc.manage.archiveEmpty')} t={t} />
+          )}
+        </div>
+      ) : (
+        <>
+          <button type="button" className="db-archiveRow" onClick={() => setInArchive(true)}>
+            <span className="db-archiveIcon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 7h18v4H3zM5 11v8h14v-8M10 15h4" />
+              </svg>
+            </span>
+            <span className="db-archiveText">
+              <b>{t('auc.manage.archiveView')}</b>
+              <small>{t('auc.manage.archiveText')}</small>
+            </span>
+            <span className="db-archiveCount">{archived.length}</span>
+          </button>
+          {tabs.length > 1 && (
+            <div className="db-listingTabs" role="tablist">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={visibleGroup === tab.key}
+                  className={`db-listingTab${visibleGroup === tab.key ? ' isActive' : ''}`}
+                  onClick={() => setActiveGroup(tab.key)}
+                >
+                  <span>{tab.key === 'ALL' ? t('common.all') : t(`auc.state.${tab.key}`)}</span>
+                  <span className="db-listingTabCount">{tab.items.length}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {!visibleItems.length ? (
+            <div className="db-centeredEmpty">
+              <EmptySection title={t('bd.nav.auctions')} message={t('dash.common.noData')} t={t} />
+            </div>
+          ) : (
+            <ul key={visibleGroup} className="db-auctionGrid">
+              {visibleItems.map((auction) => renderCard(auction, false))}
+            </ul>
+          )}
+        </>
+      )}
+      {confirmTarget && (
+        <ConfirmDialog
+          danger={confirmTarget.kind === 'delete'}
+          title={t(confirmTarget.kind === 'delete' ? 'auc.manage.deleteTitle' : 'auc.manage.archiveTitle')}
+          text={t(confirmTarget.kind === 'delete' ? 'auc.manage.deleteText' : 'auc.manage.archiveText')}
+          confirmLabel={busyId
+            ? t(confirmTarget.kind === 'delete' ? 'auc.manage.deleting' : 'auc.manage.archiving')
+            : t(confirmTarget.kind === 'delete' ? 'auc.manage.confirmDelete' : 'auc.manage.confirmArchive')}
+          cancelLabel={t('listings.manage.keep')}
+          confirmDisabled={Boolean(busyId)}
+          onConfirm={runAction}
+          onCancel={() => (!busyId ? setConfirmTarget(null) : null)}
+        />
+      )}
+      <Toast toast={toast} onClose={() => setToast(null)} />
+    </>
   );
 }
 
@@ -2229,22 +2424,24 @@ function PerformanceChart({ chart, available }) {
           <p className={"db-sectionSub"}>{t('bd.chart.sub')}</p>
         </div>
         {available && (
-          <div className={"db-controls"}>
-            <div className={"db-segment"} role="group" aria-label={t('bd.chart.metric')}>
-              {Object.keys(METRICS).map((key) => (
-                <button key={key} type="button" className={"db-segBtn"} aria-pressed={metric === key} onClick={() => setMetric(key)}>
-                  {key === 'overview' ? t('bd.chart.overview') : t(SERIES[key].labelKey)}
-                </button>
-              ))}
+          <>
+            <div className={"db-controls"}>
+              <div className={"db-segment"} role="group" aria-label={t('bd.chart.metric')}>
+                {Object.keys(METRICS).map((key) => (
+                  <button key={key} type="button" className={"db-segBtn"} aria-pressed={metric === key} onClick={() => setMetric(key)}>
+                    {key === 'overview' ? t('bd.chart.overview') : t(SERIES[key].labelKey)}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className={"db-segment"} role="group" aria-label={t('bd.chart.range')}>
+            <div className={"db-segment db-segmentRange"} role="group" aria-label={t('bd.chart.range')}>
               {['monthly', 'weekly'].map((key) => (
                 <button key={key} type="button" className={"db-segBtn"} aria-pressed={range === key} onClick={() => setRange(key)}>
                   {t(`bd.chart.${key}`)}
                 </button>
               ))}
             </div>
-          </div>
+          </>
         )}
       </div>
 
@@ -3332,7 +3529,7 @@ export default function DashboardClient({
         )}
         {kind === 'SELLER' && activeSection === 'auctions' && (
           <DashboardView title={t('bd.nav.auctions')} role={activeRole} t={t}>
-            <MyAuctions auctions={activeStats.myAuctions ?? []} loading={!statsReady} />
+            <MyAuctions auctions={activeStats.myAuctions ?? []} loading={!statsReady} onChanged={handleListingsChanged} />
           </DashboardView>
         )}
         {activeSection === 'delivery' && (

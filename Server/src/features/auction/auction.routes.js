@@ -4,6 +4,8 @@ import upload from "../../middlewares/upload.middleware.js";
 import allowedTo from "../../middlewares/allowed.to.js";
 import { optionalAccessToken, verifyAccessToken } from "../../middlewares/verify.tokens.js";
 import {
+    archiveAuctionController,
+    cancelAuctionController,
     getAuctionBidsController,
     getAuctionController,
     joinAuctionController,
@@ -34,6 +36,18 @@ router.post("/:auctionId/bids", verifyAccessToken, placeBidController);
 router.post("/:auctionId/inspections", verifyAccessToken, requestInspectionController);
 router.post("/:auctionId/pay", verifyAccessToken, payAuctionWinnerController);
 router.get("/:auctionId/pay-quote", verifyAccessToken, quoteAuctionPaymentController);
+router.post(
+    "/:auctionId/cancel",
+    verifyAccessToken,
+    allowedTo("OWNER", "ADMIN", "SELLER"),
+    cancelAuctionController
+);
+router.post(
+    "/:auctionId/archive",
+    verifyAccessToken,
+    allowedTo("OWNER", "ADMIN", "SELLER"),
+    archiveAuctionController
+);
 
 router.post(
     "/",

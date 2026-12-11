@@ -21,7 +21,7 @@ export function Toast({ toast, onClose }) {
   return null;
 }
 
-// Generic modal: used for confirmations and the order details view.
+
 export function Modal({ title, onClose, children, footer, wide = false, closeLabel = 'Close' }) {
   const ref = useRef(null);
   useEffect(() => {

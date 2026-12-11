@@ -13,7 +13,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 32px;
-    padding: clamp(24px, 4vw, 48px);
+    padding: 48px;
     background: #0A0E14;
     color: #E2E8F0;
     border-inline-end: 1px solid rgba(148, 163, 184, .16);
@@ -62,7 +62,7 @@
 
 .auth-headline {
     margin: 0;
-    font-size: clamp(32px, 3.6vw, 48px);
+    font-size: 48px;
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -.02em;
@@ -97,13 +97,13 @@
 .auth-formPanel {
     display: grid;
     place-items: center;
-    padding: clamp(24px, 4vw, 48px);
+    padding: 48px;
     background: var(--bg);
 }
 
 .auth-card {
     width: min(440px, 100%);
-    padding: clamp(24px, 3vw, 34px);
+    padding: 34px;
     border: 1px solid var(--card-border);
     border-radius: 20px;
     background: var(--card);
@@ -112,6 +112,17 @@
 
 .auth-card.is-wide {
     width: min(520px, 100%);
+}
+
+@media (max-width: 1160px) {
+    .auth-brandPanel,
+    .auth-formPanel {
+        padding: 32px;
+    }
+
+    .auth-headline {
+        font-size: 38px;
+    }
 }
 
 @media (max-width: 900px) {
@@ -123,6 +134,18 @@
         border-inline-end: 0;
         border-bottom: 1px solid rgba(73, 118, 159, .3);
         padding: 20px 20px 28px;
+    }
+
+    .auth-headline {
+        font-size: 32px;
+    }
+
+    .auth-formPanel {
+        padding: 24px;
+    }
+
+    .auth-card {
+        padding: 24px;
     }
 
     .auth-brandFoot {
@@ -188,10 +211,10 @@
 /* start hero */
 .hero {
     position: absolute;
-    left: clamp(24px, 6vw, 96px);
+    left: 96px;
     top: 50%;
     transform: translateY(-50%);
-    max-width: min(32vw, calc(50vw - 310px));
+    max-width: 460px;
     z-index: 2;
     transition: opacity 1.2s ease .3s, transform 1.2s ease .3s
 }
@@ -208,7 +231,7 @@
 .hero h1 {
     margin: 0;
     font-weight: 800;
-    font-size: clamp(38px, 4.4vw, 68px);
+    font-size: 68px;
     line-height: 1.06;
     letter-spacing: -.02em
 }
@@ -236,7 +259,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity .9s ease;
-    max-height: calc(100dvh - 16px)
+    max-height: 760px
 }
 
 .login-anchor.is-in {
@@ -541,7 +564,8 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(100% + 6px);
+    top: 100%;
+    margin-top: 6px;
     z-index: 30;
     padding: 8px;
     border-radius: 12px;
@@ -701,6 +725,19 @@
 
 .lf-pw button:hover {
     color: var(--neon-soft)
+}
+
+.lf-pw button.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--neon) !important;
+    text-decoration: none !important;
+}
+
+.lf-pw button.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle.lf-pwToggle:hover {
+    color: var(--neon-soft) !important;
+    text-decoration: underline !important;
 }
 
 .lf-pw button:focus-visible,
@@ -880,7 +917,7 @@
     height: auto;
     max-height: none;
     margin: auto;
-    padding: clamp(10px, 2vw, 18px) 4px;
+    padding: 18px 4px;
     transform: none;
     transition: none;
     overflow: visible
@@ -907,8 +944,8 @@
     transform: none;
     width: 100%;
     max-width: 380px;
-    margin: 0 0 clamp(8px, 1.4vh, 14px);
-    padding-bottom: clamp(8px, 1.4vh, 14px);
+    margin: 0 0 14px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--line);
     text-align: center;
     transition: none;
@@ -918,7 +955,7 @@
 .hero.hero-static .hero-brand {
     display: flex;
     justify-content: center;
-    margin-bottom: clamp(4px, 1vh, 10px)
+    margin-bottom: 10px
 }
 
 .hero.hero-static .brand {
@@ -927,11 +964,11 @@
 }
 
 .hero.hero-static .brand-mark {
-    width: clamp(92px, 15vh, 148px)
+    width: 148px
 }
 
 .hero.hero-static h1 {
-    font-size: clamp(20px, 3.2vw, 28px);
+    font-size: 28px;
     line-height: 1.1
 }
 
@@ -939,6 +976,12 @@
     background: var(--field-bg);
     border-color: var(--field-line);
     color: var(--ink)
+}
+
+.stage.is-compact .login-anchor.login-static .login-card .lf-register .lf-chip-on {
+    background: color-mix(in srgb, var(--accent2) 16%, transparent);
+    border-color: var(--accent2);
+    color: var(--accent2)
 }
 
 .stage.is-compact .login-anchor.login-static .login-card .lf-register .lf-back {
@@ -967,37 +1010,37 @@
 }
 
 .stage.is-compact .login-card .hero.hero-static {
-    margin-bottom: clamp(8px, 1.6vh, 16px);
-    padding-bottom: clamp(8px, 1.6vh, 16px)
+    margin-bottom: 16px;
+    padding-bottom: 16px
 }
 
 .stage.is-compact .login-card .hero-static .hero-brand {
-    margin-bottom: clamp(6px, 1.2vh, 12px)
+    margin-bottom: 12px
 }
 
 .stage.is-compact .login-card .brand-mark {
-    width: clamp(84px, 20vh, 176px)
+    width: 148px
 }
 
 .stage.is-compact .login-card .hero-static h1 {
-    font-size: clamp(20px, 4.2vh, 30px)
+    font-size: 28px
 }
 
 .stage.is-compact .login-card .lf h2 {
-    font-size: clamp(20px, 3.4vh, 24px)
+    font-size: 24px
 }
 
 .stage.is-compact .login-card .lf-sub {
     margin: 2px 0 8px;
-    font-size: clamp(13px, 1.8vh, 15px)
+    font-size: 15px
 }
 
 .stage.is-compact .login-card .lf-field {
-    margin-bottom: clamp(6px, 1.2vh, 10px)
+    margin-bottom: 10px
 }
 
 .stage.is-compact .login-card .lf-field label {
-    margin-bottom: clamp(3px, .8vh, 6px)
+    margin-bottom: 6px
 }
 
 .stage.is-compact .login-card .lf input[type=email],
@@ -1006,19 +1049,19 @@
 .stage.is-compact .login-card .lf input[type=password],
 .stage.is-compact .login-card .lf-phone,
 .stage.is-compact .login-card .lf-select select {
-    height: clamp(40px, 5.6vh, 46px)
+    height: 46px
 }
 
 .stage.is-compact .login-card .lf-row {
-    margin: clamp(2px, .8vh, 10px) 0 clamp(6px, 1.2vh, 12px)
+    margin: 8px 0 12px
 }
 
 .stage.is-compact .login-card .lf-submit {
-    height: clamp(42px, 6vh, 48px)
+    height: 48px
 }
 
 .stage.is-compact .login-card .lf-signup {
-    margin-top: clamp(8px, 1.6vh, 10px)
+    margin-top: 10px
 }
 
 /* start flat create account */
@@ -1029,7 +1072,7 @@
 }
 
 .stage.is-compact .login-card.is-account .brand-mark {
-    width: clamp(78px, 14vw, 118px)
+    width: 118px
 }
 
 .stage.is-compact .login-card.is-account .hero.hero-static {
@@ -1345,7 +1388,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: center;
-        gap: clamp(20px, 4vw, 44px)
+        gap: 32px
     }
 
     .stage.is-compact .login-card:not(.is-account) .hero.hero-static {
@@ -1353,7 +1396,7 @@
         width: auto;
         max-width: 280px;
         margin: 0;
-        padding: 0 clamp(16px, 3vw, 32px) 0 0;
+        padding: 0 24px 0 0;
         border-bottom: 0;
         border-right: 1px solid var(--line)
     }
@@ -1364,7 +1407,7 @@
     }
 
     .stage.is-compact .brand-mark {
-        width: clamp(96px, 26vh, 140px)
+        width: 120px
     }
 
     .stage.is-compact .lf-sub {
@@ -1750,9 +1793,9 @@
 }
 
 .lf-register .lf-chip-on {
-    background: rgba(var(--glow-rgb), .18);
-    border-color: var(--neon);
-    color: var(--ink-strong);
+    background: color-mix(in srgb, var(--accent2) 16%, transparent);
+    border-color: var(--accent2);
+    color: var(--accent2)
 }
 
 .lf-register .lf-submit:not(.lf-back) {
@@ -1987,12 +2030,12 @@
 
 .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="given-name"]),
 .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="family-name"]) {
-    flex: 0 0 calc(50% - 6px)
+    flex: 1 1 45%
 }
 
 .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(.lf-phone),
 .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(input[type="email"]) {
-    flex: 0 0 calc(50% - 6px)
+    flex: 1 1 45%
 }
 
 .login-card.is-account .lf-register .lf-intro h2 br,
@@ -2046,16 +2089,128 @@
 }
 
 [data-theme="light"] .stage.is-compact .login-anchor.login-static .login-card .lf-register .lf-chip-on {
-    background: var(--panel);
-    border-color: var(--neon);
-    color: var(--ink-strong)
+    background: color-mix(in srgb, var(--accent2) 14%, transparent);
+    border-color: var(--accent2);
+    color: var(--accent2)
 }
 
 /* end light theme */
 
 /* start responsive */
 /* start mobile */
+@media (max-width:1440px) {
+    .hero {
+        left: 64px;
+        max-width: 380px
+    }
+
+    .hero h1 {
+        font-size: 54px
+    }
+}
+
+@media (max-width:1160px) {
+    .hero {
+        left: 32px;
+        max-width: 280px
+    }
+
+    .hero h1 {
+        font-size: 42px
+    }
+}
+
+@media (max-height:800px) {
+    .login-anchor {
+        max-height: 640px
+    }
+}
+
+@media (max-height:720px) {
+    .hero.hero-static {
+        margin: 0 0 8px;
+        padding-bottom: 8px
+    }
+
+    .hero.hero-static .hero-brand {
+        margin-bottom: 4px
+    }
+
+    .hero.hero-static .brand-mark {
+        width: 104px
+    }
+
+    .stage.is-compact .login-card .hero.hero-static {
+        margin-bottom: 8px;
+        padding-bottom: 8px
+    }
+
+    .stage.is-compact .login-card .hero-static .hero-brand {
+        margin-bottom: 6px
+    }
+
+    .stage.is-compact .login-card .brand-mark {
+        width: 104px
+    }
+
+    .stage.is-compact .login-card .hero-static h1 {
+        font-size: 22px
+    }
+
+    .stage.is-compact .login-card .lf h2 {
+        font-size: 20px
+    }
+
+    .stage.is-compact .login-card .lf-sub {
+        font-size: 13px
+    }
+
+    .stage.is-compact .login-card .lf-field {
+        margin-bottom: 6px
+    }
+
+    .stage.is-compact .login-card .lf-field label {
+        margin-bottom: 3px
+    }
+
+    .stage.is-compact .login-card .lf input[type=email],
+    .stage.is-compact .login-card .lf input[type=text],
+    .stage.is-compact .login-card .lf input[type=tel],
+    .stage.is-compact .login-card .lf input[type=password],
+    .stage.is-compact .login-card .lf-phone,
+    .stage.is-compact .login-card .lf-select select {
+        height: 40px
+    }
+
+    .stage.is-compact .login-card .lf-row {
+        margin: 4px 0 8px
+    }
+
+    .stage.is-compact .login-card .lf-submit {
+        height: 42px
+    }
+
+    .stage.is-compact .login-card .lf-signup {
+        margin-top: 8px
+    }
+}
+
+@media (max-height:660px) {
+    .login-anchor {
+        max-height: 520px
+    }
+
+    .hero.hero-static .brand-mark {
+        width: 92px
+    }
+}
+
 @media (max-width:768px) {
+    .hero {
+        left: 24px;
+        max-width: 320px
+    }
+
     .hero-brand {
         margin-bottom: 16px
     }
@@ -2141,9 +2296,9 @@
 }
 
 .lf-chip-on {
-    border-color: var(--neon);
-    background: rgba(var(--glow-rgb),.14);
-    color: var(--neon)
+    border-color: var(--accent2);
+    background: color-mix(in srgb, var(--accent2) 14%, transparent);
+    color: var(--accent2)
 }
 
 .lf-chip:disabled {
@@ -2309,13 +2464,13 @@
 
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="organization"]),
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(.lf-phone) {
-        flex-basis: calc(50% - 8px)
+        flex: 1 1 45%
     }
 
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]),
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-line1"]) {
-        flex-basis: calc(33.333% - 11px)
+        flex: 1 1 30%
     }
 
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="company-email"]),
@@ -2374,11 +2529,23 @@
 
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="country-name"]),
     .login-card.is-account .lf-register:has(.lf-textarea) .lf-fields>.lf-field:has(input[name="address-level2"]) {
-        flex-basis: calc(50% - 5px)
+        flex: 1 1 45%
     }
 }
 
 @media (max-width:600px) {
+    .login-anchor.login-static .login-card {
+        padding: 10px 4px
+    }
+
+    .hero.hero-static h1 {
+        font-size: 22px
+    }
+
+    .stage.is-compact .login-card.is-account .brand-mark {
+        width: 78px
+    }
+
     .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="given-name"]),
     .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="family-name"]),
     .login-card.is-account .lf-register .lf-fields:not(:has(.lf-textarea))>.lf-field:has(.lf-phone),

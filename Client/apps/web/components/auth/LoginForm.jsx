@@ -125,7 +125,7 @@ export default function LoginForm({ onAuthenticated, onNavigate, lang = 'en' }) 
         <div className="lf-pw">
           <Icon>{FIELD_ICONS.lock}</Icon>
           <input ref={passRef} id={`${id}-p`} type={show ? 'text' : 'password'} autoComplete="current-password" placeholder="••••••••" disabled={busy} readOnly={editing !== 'password'} onFocus={() => setEditing('password')} onBlur={blurField('password')} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} aria-invalid={!!shownError('password')} aria-describedby={shownError('password') ? `${id}-pe` : undefined} />
-          <button type="button" onClick={() => setShow(!show)} aria-pressed={show} aria-label={show ? t('login.hideLabel') : t('login.showLabel')}>
+          <button type="button" className="lf-pwToggle" onClick={() => setShow(!show)} aria-pressed={show} aria-label={show ? t('login.hideLabel') : t('login.showLabel')}>
             {show ? t('login.hide') : t('login.show')}
           </button>
         </div>

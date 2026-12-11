@@ -168,7 +168,6 @@ export default function EditListingClient({ listingId }) {
   const [leaving, setLeaving] = useState(false);
   const [addresses, setAddresses] = useState([]);
   const [selectedAddressId, setSelectedAddressId] = useState('');
-  const draftConvertedRef = useRef(false);
   const mediaUrlsRef = useRef([]);
 
   useEffect(() => {
@@ -235,13 +234,6 @@ export default function EditListingClient({ listingId }) {
         setInitial(seed);
         if (String(item.status) === 'DRAFT') {
           setIsDraft(true);
-        } else if (!draftConvertedRef.current) {
-          draftConvertedRef.current = true;
-          saveDraftListing(listingId, {})
-            .then(() => {
-              if (alive) setIsDraft(true);
-            })
-            .catch(() => {});
         }
       } catch (err) {
         if (!alive) return;
@@ -430,6 +422,10 @@ export default function EditListingClient({ listingId }) {
     setSaving(true);
     setBanner('');
     try {
+      const currentStatus = String(listing?.status ?? '').toUpperCase();
+      if (!['DRAFT', 'REJECTED'].includes(currentStatus)) {
+        await saveDraftListing(listingId, {});
+      }
       await updateListing(listingId, fd);
       setSaved(true);
     } catch (err) {

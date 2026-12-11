@@ -18,7 +18,7 @@ export default function ChatMessaging({ lang = 'en' }) {
 
   return (
     <div className={`ch-root ${infoOpen ? 'ch-infoShown' : ''}`} dir={dir}>
-      {/* Conversation list */}
+      { }
       <section className="ch-list" aria-label={s('conversations')}>
         <header className="ch-listHead">
           <h2>{s('conversations')}</h2>
@@ -47,7 +47,7 @@ export default function ChatMessaging({ lang = 'en' }) {
         </footer>
       </section>
 
-      {/* Chat window */}
+      { }
       <section className="ch-window" aria-label={s('title')}>
         <header className="ch-winHead">
           <span className="ch-avatar" aria-hidden="true"><Icon name="user" size={22} /></span>
@@ -108,7 +108,7 @@ export default function ChatMessaging({ lang = 'en' }) {
         </form>
       </section>
 
-      {/* Conversation info */}
+      { }
       <aside className="ch-info" aria-label={s('info')}>
         <header className="ch-infoHead">
           <h2>{s('info')}</h2>

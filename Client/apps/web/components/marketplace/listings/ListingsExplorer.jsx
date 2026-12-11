@@ -302,41 +302,39 @@ export default function ListingsExplorer(props) {
     <div className={styles.workspace}>
       <input type="checkbox" id="filters-toggle" className={filterStyles.toggleInput} />
 
+      <section className={styles.head}>
+        <div className={styles.headTop}>
+          <div className={styles.headText}>
+            <h1 className={styles.title}>
+              {t('listings.title')
+                .split(' ')
+                .map((word, index) =>
+                  index === 0 ? (
+                    word + ' '
+                  ) : (
+                    <span key={index} className={styles.highlight}>
+                      {word}
+                    </span>
+                  ),
+                )}
+            </h1>
+            <p className={styles.sub}>{t('listings.sub')}</p>
+          </div>
+          <div className={styles.headActions}>
+            <FilterToggle label={t('listings.filters')} />
+            <CreateListingButton className={filterStyles.createBtn} />
+          </div>
+        </div>
+
+        <div className={styles.searchCard}>
+          <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
+        </div>
+      </section>
+
       <div className={styles.mainGrid}>
         <FilterPanel key={panelEpoch} f={f} options={opts ?? { categories: [], conditions: [], priceMax: 0 }} ceiling={ceilingState} onApply={onFormSubmit('listings.filters')} onReset={resetAll} />
 
         <section className={styles.results} aria-busy={loading} aria-label={t('listings.title')}>
-          <section className={styles.head}>
-            <div className={styles.headTop}>
-              <div className={styles.headText}>
-                <h1 className={styles.title}>
-                  {t('listings.title')
-                    .split(' ')
-                    .map((word, index) =>
-                      index === 0 ? (
-                        word + ' '
-                      ) : (
-                        <span key={index} className={styles.highlight}>
-                          {word}
-                        </span>
-                      ),
-                    )}
-                </h1>
-                <p className={styles.sub}>{t('listings.sub')}</p>
-              </div>
-              <div className={styles.headActions}>
-                <FilterToggle label={t('listings.filters')} />
-                <CreateListingButton className={filterStyles.createBtn} />
-              </div>
-            </div>
-
-            <div className={styles.searchCard}>
-              <div className={styles.searchBar}>
-                <SearchForm key={`${f.q}-${f.image}`} f={f} ceiling={bound} bare onSubmit={onFormSubmit('listings.search')} />
-              </div>
-            </div>
-          </section>
-
           {activeFilters.length > 0 && <ActiveFilters items={activeFilters} label={t('listings.filter.active')} />}
 
           {loading ? (

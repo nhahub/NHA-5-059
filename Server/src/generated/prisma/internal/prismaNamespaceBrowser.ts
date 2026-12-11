@@ -87,7 +87,8 @@ export const ModelName = {
   SupportTeam: 'SupportTeam',
   ListingReview: 'ListingReview',
   ShippingRate: 'ShippingRate',
-  MaterialCategory: 'MaterialCategory'
+  MaterialCategory: 'MaterialCategory',
+  Favorite: 'Favorite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -293,6 +294,7 @@ export const AuctionScalarFieldEnum = {
   offeredToBidId: 'offeredToBidId',
   winnerPaymentDeadline: 'winnerPaymentDeadline',
   secondBidderPaymentDeadline: 'secondBidderPaymentDeadline',
+  archivedAt: 'archivedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -754,6 +756,17 @@ export const MaterialCategoryScalarFieldEnum = {
 } as const
 
 export type MaterialCategoryScalarFieldEnum = (typeof MaterialCategoryScalarFieldEnum)[keyof typeof MaterialCategoryScalarFieldEnum]
+
+
+export const FavoriteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  listingId: 'listingId',
+  auctionId: 'auctionId',
+  createdAt: 'createdAt'
+} as const
+
+export type FavoriteScalarFieldEnum = (typeof FavoriteScalarFieldEnum)[keyof typeof FavoriteScalarFieldEnum]
 
 
 export const SortOrder = {

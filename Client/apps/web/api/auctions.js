@@ -23,6 +23,20 @@ export function auctionAction(id, body) {
   return post(`/api/auctions/${encodeURIComponent(id)}`, body);
 }
 
+export function cancelAuction(id) {
+  return auctionAction(id, { action: 'cancel' });
+}
+
+export function setAuctionArchived(id, archived = true) {
+  return auctionAction(id, { action: 'archive', archived });
+}
+
+export async function getMyArchivedAuctions() {
+  const res = await get('/api/auctions/mine?archived=true');
+  const items = res?.data?.items ?? res?.data?.data?.items ?? [];
+  return Array.isArray(items) ? items : [];
+}
+
 export function getAuctionPayQuote(id, addressId) {
   const query = addressId ? `?addressId=${encodeURIComponent(addressId)}` : '';
   return get(`/api/auctions/${encodeURIComponent(id)}/pay-quote${query}`);

@@ -163,6 +163,7 @@ export function normalizeAuction(raw) {
     startedAt,
     endAt,
     createdAt: raw.createdAt ?? null,
+    archivedAt: raw.archivedAt ?? null,
     viewerDeposit,
     participants: asArray(raw.participants),
     settlement: buildSettlement(raw),

@@ -24,8 +24,8 @@
     inset-block-start: 0;
     inset-inline: 0;
     z-index: 100;
-    height: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px));
-    padding-top: env(safe-area-inset-top, 0px);
+    height: 64px;
+    padding-top: 0;
     background: var(--surface-low);
     color: var(--on-surface);
     border-block-end: 1px solid var(--outline-variant);
@@ -56,17 +56,92 @@
     background: var(--surface-lowest);
 }
 
-/* start clear-on-hero surface: transparent -> blur -> brand blue, driven by --bar-fade (0..1) */
+/* start clear-on-hero surface: transparent -> glass blur inside the hero ->
+   solid brand navy past it, driven by data-scroll (top | hero | past).
+   Token overrides below are scoped to the header so every link/panel inside it
+   keeps light ink over the dark hero — in BOTH themes. */
 .bar[data-surface="clear"] {
-    --dock-ink: color-mix(in srgb, #E6F2FF calc((1 - var(--bar-fade, 0)) * 100%), var(--on-primary));
-    --dock-mut: color-mix(in srgb, #B5CEE3 calc((1 - var(--bar-fade, 0)) * 100%), color-mix(in srgb, var(--on-primary) 72%, transparent));
-    --accent: color-mix(in srgb, #7BBDE8 calc((1 - var(--bar-fade, 0)) * 100%), var(--on-primary));
-    --dock-accent: color-mix(in srgb, #7BBDE8 calc((1 - var(--bar-fade, 0)) * 100%), var(--on-primary));
+    color: #E6F2FF;
 
-    background: color-mix(in srgb, var(--primary) calc(var(--bar-fade, 0) * 100%), transparent);
-    border-block-end-color: color-mix(in srgb, var(--primary) calc(var(--bar-fade, 0) * 100%), transparent);
-    -webkit-backdrop-filter: blur(calc(var(--bar-fade, 0) * 14px)) saturate(1.15);
-    backdrop-filter: blur(calc(var(--bar-fade, 0) * 14px)) saturate(1.15);
+    /* ink for the navy hero — identical in BOTH themes */
+    --dock-ink: #E6F2FF;
+    --dock-mut: #B5CEE3;
+    --accent: #7BBDE8;
+    --dock-accent: #7BBDE8;
+    --dock-accent-ink: #001D39;
+    --dock-accent-glow: rgba(123, 189, 232, .3);
+    --dock-bg: #001D39;
+    --dock-line: rgba(123, 189, 232, .28);
+    --lime-a: #7BBDE8;
+    --on-surface: #E6F2FF;
+    --on-surface-variant: #B5CEE3;
+
+    /* Surfaces have to follow the ink. The light theme ships near-white tokens
+       (light pills, white dropdowns) which collided with the light ink above and
+       rendered the controls and menus blank — over the navy hero the whole bar is
+       dark chrome in both themes, so these mirror the dark theme exactly. */
+    --surface: #0A0E14;
+    --surface-lowest: #0A0E14;
+    --surface-low: #111720;
+    --surface-container: #1D2532;
+    --surface-high: #242E3D;
+    --tint: rgba(123, 189, 232, .14);
+    --tint-soft: rgba(15, 44, 76, .75);
+    --tint-line: rgba(123, 189, 232, .2);
+    --primary: #7BBDE8;
+    --on-primary: #0A0E14;
+    --primary-container: rgba(123, 189, 232, 0.18);
+    --on-primary-container: #FFFFFF;
+    --secondary: #E2AE4B;
+    --on-secondary: #241805;
+    --secondary-container: #4A3512;
+    --on-secondary-container: #F3D9A4;
+    --outline: #94A3B8;
+    --outline-variant: rgba(123, 189, 232, 0.26);
+    --error: #F28B7D;
+    --accent2: #E2AE4B;
+    --accent2-ink: #241805;
+    --card-shadow-hover: 0 18px 40px -20px rgba(0, 8, 18, .75), 0 4px 14px -6px rgba(0, 8, 18, .5);
+
+    background: transparent;
+    border-block-end-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition:
+        background-color 220ms ease-out,
+        border-color 220ms ease-out,
+        backdrop-filter 220ms ease-out;
+}
+
+/* keep the brand mark on its single-color treatment everywhere (darkened in globals) */
+.bar[data-surface="clear"] .logo:focus-visible {
+    outline-color: #7BBDE8;
+}
+
+.bar[data-surface="clear"][data-scroll="hero"] {
+    --surface-container: rgba(123, 189, 232, 0.16);
+    --surface-low: rgba(123, 189, 232, 0.12);
+    --primary-container: rgba(123, 189, 232, 0.2);
+    --outline-variant: rgba(123, 189, 232, 0.3);
+
+    background: rgba(0, 13, 28, 0.58);
+    border-block-end-color: rgba(123, 189, 232, 0.22);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+}
+
+/* hero finished — solid brand navy in both themes */
+.bar[data-surface="clear"][data-scroll="past"] {
+    --surface-container: rgba(123, 189, 232, 0.18);
+    --surface-low: rgba(123, 189, 232, 0.14);
+    --primary-container: rgba(123, 189, 232, 0.22);
+    --outline-variant: rgba(123, 189, 232, 0.3);
+
+    background: #001D39;
+    border-block-end-color: rgba(123, 189, 232, 0.28);
+    box-shadow: 0 12px 32px -24px rgba(0, 13, 28, 0.95);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
 }
 /* end clear-on-hero surface */
 
@@ -163,7 +238,8 @@
     inline-size: 7px;
     block-size: 7px;
     border-radius: 50%;
-    background: var(--secondary);
+    background: #E25461;
+    box-shadow: 0 0 0 3px rgba(226, 84, 97, 0.22);
 }
 
 /* Global actions cluster */
@@ -495,12 +571,13 @@
 
 .panel {
     position: absolute;
-    inset-block-start: calc(100% + 8px);
+    inset-block-start: 100%;
+    margin-top: 8px;
     inset-inline-end: 0;
     z-index: 60;
     padding: 8px;
     border: 1px solid var(--outline-variant);
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--surface-low);
     color: var(--on-surface);
     box-shadow: var(--card-shadow-hover);
@@ -531,7 +608,13 @@
 }
 
 .panelWide {
-    width: min(380px, calc(100vw - 24px));
+    width: 380px;
+}
+
+@media (max-width: 420px) {
+    .panelWide {
+        width: 320px;
+    }
 }
 
 .panelHead {
@@ -761,6 +844,7 @@
 .notifScroll {
     max-height: 320px;
     overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .notifList {
@@ -771,12 +855,17 @@
     list-style: none;
 }
 
+.notifList > * {
+    min-width: 0;
+}
+
 .notifItem {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     width: 100%;
-    padding: 8px 10px;
+    min-width: 0;
+    padding: 12px 14px;
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
@@ -857,6 +946,7 @@
     color: var(--on-surface-variant);
     font-size: 12px;
     line-height: 1.4;
+    overflow-wrap: anywhere;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -890,12 +980,22 @@
 
 /* Hamburger & Mobile Sheet */
 .burger {
+    position: relative;
+    appearance: none;
     display: none;
+    flex: none;
+    inline-size: 40px;
+    block-size: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
 }
 
 .burger span {
     position: absolute;
-    inset-inline-start: 9px;
+    inset-inline-start: 12px;
     width: 16px;
     height: 1.8px;
     border-radius: 2px;
@@ -904,19 +1004,19 @@
 }
 
 .burger span:nth-child(1) {
-    inset-block-start: 11px;
+    inset-block-start: 13px;
 }
 
 .burger span:nth-child(2) {
-    inset-block-start: 16.5px;
+    inset-block-start: 18.5px;
 }
 
 .burger span:nth-child(3) {
-    inset-block-start: 22px;
+    inset-block-start: 24px;
 }
 
 .burger[aria-expanded="true"] span:nth-child(1) {
-    inset-block-start: 16.5px;
+    inset-block-start: 18.5px;
     transform: rotate(45deg);
 }
 
@@ -925,7 +1025,7 @@
 }
 
 .burger[aria-expanded="true"] span:nth-child(3) {
-    inset-block-start: 16.5px;
+    inset-block-start: 18.5px;
     transform: rotate(-45deg);
 }
 
@@ -951,9 +1051,9 @@
     .sheet {
         display: block;
         position: fixed;
-        inset-block-start: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px) + 8px);
+        inset-block-start: 72px;
         inset-inline: 16px;
-        max-height: calc(100dvh - var(--nav-h, 64px) - 24px);
+        max-height: 680px;
         overflow-y: auto;
         padding: 12px;
         border: 1px solid var(--outline-variant);
@@ -1134,6 +1234,17 @@
     .smUp {
         display: none;
     }
+
+    /* tighten the shell so nothing spills past the viewport edge */
+    .row {
+        gap: 8px;
+        padding-inline: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    }
+
+    .start,
+    .end {
+        gap: 8px;
+    }
 }
 /* end persistent b2b app shell header */
 
@@ -1193,8 +1304,9 @@
 }
 .bubble:hover,
 .bubble:focus-visible {
+    background: var(--tint);
     border-color: var(--dock-accent);
-    color: var(--dock-accent-ink);
+    color: var(--dock-accent);
 }
 .bubble[data-open],
 .bubble[aria-expanded="true"] {
@@ -1281,7 +1393,8 @@
 .avatar:focus-visible { background: var(--tint); }
 .tip {
     position: absolute;
-    inset-block-start: calc(100% + 12px);
+    inset-block-start: 100%;
+    margin-top: 12px;
     inset-inline-start: 50%;
     padding: 6px 12px;
     border-radius: 999px;
@@ -1323,7 +1436,7 @@
     position: absolute;
     inset-block: 3px;
     left: 3px;
-    width: calc(50% - 3px);
+    width: 37px;
     border-radius: 999px;
     background: var(--dock-accent);
     box-shadow: 0 4px 10px -3px var(--dock-accent-glow);
@@ -1360,9 +1473,9 @@
     .sheet {
         display: block;
         position: fixed;
-        inset-block-start: calc(72px + env(safe-area-inset-top) + 8px);
+        inset-block-start: 80px;
         inset-inline: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
-        max-height: calc(100dvh - 72px - 28px);
+        max-height: 680px;
         overflow-y: auto;
         padding: 10px;
         border: 1px solid var(--dock-line);
@@ -1382,7 +1495,23 @@
         transition: opacity .22s ease, transform .3s cubic-bezier(.3, 1.2, .5, 1), visibility 0s linear .3s;
     }
 
-    :global([data-theme="light"]) .sheet { background: #0d2a47; }
+    /* light theme: the sheet is a normal light surface (the dark navy sheet was
+       unreadable-looking next to the light shell) — ink + hovers follow the theme */
+    :global([data-theme="light"]) .sheet {
+        background: var(--surface-lowest);
+        color: var(--on-surface);
+        border-color: var(--dock-line);
+        box-shadow: var(--card-shadow-hover);
+        --dock-ink: var(--on-surface);
+        --dock-mut: var(--on-surface-variant);
+        --tint: var(--surface-container);
+        --tint-line: var(--outline-variant);
+        --lime-a: var(--primary);
+    }
+
+    :global([data-theme="light"]) .sheetLink:hover { background: var(--surface-low); }
+    :global([data-theme="light"]) .sheetIcon { background: var(--surface-container); }
+    :global([data-theme="light"]) .sheetAccount { border-top-color: var(--outline-variant); }
 
     .sheet[data-open] {
         pointer-events: auto;
@@ -1454,17 +1583,30 @@
 
     .scrim[data-open] { opacity: 1; pointer-events: auto; }
 }
-@media (max-width: 380px) {
+/* narrow phones: compact brand + language controls, chat shortcut drops out
+   (chats stay reachable from the sheet and the dashboard) */
+@media (max-width: 480px) {
     .logo :global(.brand-mark) { width: 68px; }
     .langSwitch { width: 68px; }
-    .start { gap: 6px; }
+    .langThumb { width: 31px; }
+    .chatWrap { display: none; }
+}
+/* very narrow legacy devices (≤340px): drop the theme toggle so the shell never clips */
+@media (max-width: 340px) {
+    .bubble.themeBtn { display: none; }
+}
+@media (max-width: 380px) {
+    .row {
+        gap: 6px;
+        padding-inline: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    }
+    .start,
+    .end { gap: 6px; }
+    .navLogin { --btn-padding: 0 12px; }
+    .logo :global(.brand-mark) { width: 68px; }
+    .langSwitch { width: 68px; }
+    .langThumb { width: 31px; }
     .bubble, .navChat { width: 40px; height: 40px; }
-    .burger span { inset-inline-start: 11px; }
-    .burger span:nth-child(1) { inset-block-start: 13px; }
-    .burger span:nth-child(2) { inset-block-start: 19px; }
-    .burger span:nth-child(3) { inset-block-start: 25px; }
-    .burger[aria-expanded="true"] span:nth-child(1),
-    .burger[aria-expanded="true"] span:nth-child(3) { inset-block-start: 19px; }
 }
 .bubble.avatar[data-open] { box-shadow: 0 8px 18px -6px var(--dock-accent-glow); }
 .bubble[aria-expanded="true"] .tip { display: none; }
@@ -1520,6 +1662,25 @@
     .sheetAccount > .sheetLink { width: 100%; border: 0; background: transparent; font: inherit; font-size: 17px; font-weight: 700; text-align: start; cursor: pointer; }
     .sheetAccount > .sheetLink[aria-disabled="true"] { color: var(--dock-mut); cursor: default; }
 }
+@media (max-height: 760px) and (max-width: 1023px) {
+    .sheet {
+        max-height: 540px;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
     .bar, .bar::before, .navLink, .navLink::after, .navLink svg, .navLink span, .bubble, .bubble svg, .navChat, .navChat svg, .langThumb, .panel, .sheet, .sheetChevron, .notifItem, .notifList > li { transition: none; }
+}
+
+.navAuthSkeleton {
+    display: inline-block;
+    width: 72px;
+    height: 40px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--on-surface) 10%, transparent);
+    animation: navAuthPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes navAuthPulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
 }

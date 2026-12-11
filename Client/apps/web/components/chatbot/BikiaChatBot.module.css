@@ -1,8 +1,8 @@
 .root {
   position: fixed;
   bottom: max(20px, env(safe-area-inset-bottom));
-  right: max(20px, env(safe-area-inset-right));
-  left: auto;
+  inset-inline-end: max(20px, env(safe-area-inset-right));
+  inset-inline-start: auto;
   z-index: 360;
   display: flex;
   flex-direction: column;
@@ -240,7 +240,7 @@
 /* Idle robot standing at the bottom-right corner of the screen */
 .paneRobot {
   position: absolute;
-  right: 47px;
+  inset-inline-end: 47px;
   bottom: 26px;
   z-index: 5;
   display: flex;
@@ -306,8 +306,8 @@
   --ff-accent-ink: var(--neon-fill-ink, #0B0C0D);
   --ff-bubble-bot: rgba(255, 255, 255, 0.06);
 
-  width: min(640px, calc(100vw - 28px));
-  height: min(500px, calc(100vh - 96px));
+  width: 640px;
+  height: 500px;
   padding: 10px;
   border-radius: 28px;
   background: linear-gradient(145deg, #1B1E22 0%, #0E1012 55%, #16191C 100%);
@@ -324,7 +324,19 @@
 }
 
 .foldDeviceSingle {
-  width: min(360px, calc(100vw - 28px));
+  width: 360px;
+}
+
+@media (max-height: 600px) {
+  .foldDevice {
+    height: 420px;
+  }
+}
+
+@media (max-width: 400px) {
+  .foldDeviceSingle {
+    width: 320px;
+  }
 }
 
 :global([data-theme='light']) .foldDevice {
@@ -749,8 +761,8 @@
 
 @media (max-width: 680px) {
   .foldDevice {
-    width: min(360px, calc(100vw - 24px));
-    height: min(520px, calc(100vh - 88px));
+    width: 360px;
+    height: 520px;
   }
 
   .foldInnerScreen {
@@ -764,5 +776,17 @@
 
   .compactChips {
     display: flex;
+  }
+}
+
+@media (max-width: 680px) and (max-height: 620px) {
+  .foldDevice {
+    height: 440px;
+  }
+}
+
+@media (max-width: 400px) {
+  .foldDevice {
+    width: 320px;
   }
 }

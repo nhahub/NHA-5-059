@@ -242,7 +242,7 @@ export default function AdminAddresses({ lang = 'en', hideTitle = false }) {
   const sorted = [...list].sort((a, b) => Number(Boolean(b.isDefault)) - Number(Boolean(a.isDefault)));
 
   return (
-    <div className="ux-root" dir={dir}>
+    <div className="ux-root adr-root" dir={dir}>
       <PageIntro
         title={hideTitle ? null : s('title')}
         subtitle={s('subtitle')}

@@ -12,7 +12,7 @@
     align-items: flex-start;
     gap: 12px;
     width: 360px;
-    max-width: calc(100vw - 32px);
+    max-width: 360px;
     padding: 14px 16px 18px;
     overflow: hidden;
     border-radius: 18px;
@@ -145,5 +145,5 @@
 }
 
 @media (max-width: 480px) {
-    .ln-toast { width: calc(100vw - 24px); }
+    .ln-toast { width: 320px; max-width: 320px; }
 }

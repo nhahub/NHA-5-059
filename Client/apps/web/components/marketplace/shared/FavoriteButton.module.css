@@ -1,0 +1,37 @@
+.favoriteButton {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    inset-inline-end: 10px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface-lowest) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--outline-variant);
+    color: var(--on-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        color var(--dur-state, 120ms) ease,
+        border-color var(--dur-state, 120ms) ease,
+        background var(--dur-state, 120ms) ease;
+}
+
+.favoriteButton:hover {
+    border-color: var(--outline);
+}
+
+.favoriteButton[aria-pressed="true"] {
+    color: #E25461;
+    border-color: color-mix(in srgb, #E25461 55%, var(--outline-variant));
+    background: color-mix(in srgb, #E25461 12%, transparent);
+}
+
+.favoriteInline {
+    position: static;
+}

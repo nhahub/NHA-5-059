@@ -8,7 +8,7 @@
     width: 100%;
     max-width: var(--shell-max, 1360px);
     margin: 0 auto;
-    padding: calc(var(--nav-h, 64px) + 28px) var(--page-margin, 24px) 56px;
+    padding: 92px var(--page-margin, 24px) 56px;
     display: grid;
     gap: 16px;
 }

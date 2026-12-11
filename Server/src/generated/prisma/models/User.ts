@@ -314,6 +314,7 @@ export type UserWhereInput = {
   categoryInterests?: Prisma.UserInterestListRelationFilter
   interestRequests?: Prisma.InterestRequestListRelationFilter
   reviewedInterestRequests?: Prisma.InterestRequestListRelationFilter
+  favorites?: Prisma.FavoriteListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -370,6 +371,7 @@ export type UserOrderByWithRelationInput = {
   categoryInterests?: Prisma.UserInterestOrderByRelationAggregateInput
   interestRequests?: Prisma.InterestRequestOrderByRelationAggregateInput
   reviewedInterestRequests?: Prisma.InterestRequestOrderByRelationAggregateInput
+  favorites?: Prisma.FavoriteOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -429,6 +431,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   categoryInterests?: Prisma.UserInterestListRelationFilter
   interestRequests?: Prisma.InterestRequestListRelationFilter
   reviewedInterestRequests?: Prisma.InterestRequestListRelationFilter
+  favorites?: Prisma.FavoriteListRelationFilter
 }, "id" | "email" | "phone" | "resetPasswordToken">
 
 export type UserOrderByWithAggregationInput = {
@@ -530,6 +533,7 @@ export type UserCreateInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -585,6 +589,7 @@ export type UserUncheckedCreateInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -640,6 +645,7 @@ export type UserUpdateInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -695,6 +701,7 @@ export type UserUncheckedUpdateInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1420,6 +1427,20 @@ export type UserUpdateOneWithoutSupportListingReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSupportListingReviewsInput, Prisma.UserUpdateWithoutSupportListingReviewsInput>, Prisma.UserUncheckedUpdateWithoutSupportListingReviewsInput>
 }
 
+export type UserCreateNestedOneWithoutFavoritesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFavoritesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFavoritesInput
+  upsert?: Prisma.UserUpsertWithoutFavoritesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFavoritesInput, Prisma.UserUpdateWithoutFavoritesInput>, Prisma.UserUncheckedUpdateWithoutFavoritesInput>
+}
+
 export type UserCreateWithoutCompanyInput = {
   id?: string
   name: string
@@ -1472,6 +1493,7 @@ export type UserCreateWithoutCompanyInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCompanyInput = {
@@ -1526,6 +1548,7 @@ export type UserUncheckedCreateWithoutCompanyInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCompanyInput = {
@@ -1629,6 +1652,7 @@ export type UserCreateWithoutReviewedCompanyDocumentsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCompanyDocumentsInput = {
@@ -1683,6 +1707,7 @@ export type UserUncheckedCreateWithoutReviewedCompanyDocumentsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCompanyDocumentsInput = {
@@ -1753,6 +1778,7 @@ export type UserUpdateWithoutReviewedCompanyDocumentsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCompanyDocumentsInput = {
@@ -1807,6 +1833,7 @@ export type UserUncheckedUpdateWithoutReviewedCompanyDocumentsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCategoryInterestsInput = {
@@ -1861,6 +1888,7 @@ export type UserCreateWithoutCategoryInterestsInput = {
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCategoryInterestsInput = {
@@ -1915,6 +1943,7 @@ export type UserUncheckedCreateWithoutCategoryInterestsInput = {
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCategoryInterestsInput = {
@@ -1985,6 +2014,7 @@ export type UserUpdateWithoutCategoryInterestsInput = {
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCategoryInterestsInput = {
@@ -2039,6 +2069,7 @@ export type UserUncheckedUpdateWithoutCategoryInterestsInput = {
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInterestRequestsInput = {
@@ -2093,6 +2124,7 @@ export type UserCreateWithoutInterestRequestsInput = {
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInterestRequestsInput = {
@@ -2147,6 +2179,7 @@ export type UserUncheckedCreateWithoutInterestRequestsInput = {
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInterestRequestsInput = {
@@ -2206,6 +2239,7 @@ export type UserCreateWithoutReviewedInterestRequestsInput = {
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedInterestRequestsInput = {
@@ -2260,6 +2294,7 @@ export type UserUncheckedCreateWithoutReviewedInterestRequestsInput = {
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedInterestRequestsInput = {
@@ -2330,6 +2365,7 @@ export type UserUpdateWithoutInterestRequestsInput = {
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInterestRequestsInput = {
@@ -2384,6 +2420,7 @@ export type UserUncheckedUpdateWithoutInterestRequestsInput = {
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedInterestRequestsInput = {
@@ -2449,6 +2486,7 @@ export type UserUpdateWithoutReviewedInterestRequestsInput = {
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedInterestRequestsInput = {
@@ -2503,6 +2541,7 @@ export type UserUncheckedUpdateWithoutReviewedInterestRequestsInput = {
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAddressesInput = {
@@ -2557,6 +2596,7 @@ export type UserCreateWithoutAddressesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAddressesInput = {
@@ -2611,6 +2651,7 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAddressesInput = {
@@ -2681,6 +2722,7 @@ export type UserUpdateWithoutAddressesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -2735,6 +2777,7 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRolesInput = {
@@ -2789,6 +2832,7 @@ export type UserCreateWithoutRolesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -2843,6 +2887,7 @@ export type UserUncheckedCreateWithoutRolesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -2918,6 +2963,7 @@ export type UserCreateWithoutSentInvitationsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -2972,6 +3018,7 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -3042,6 +3089,7 @@ export type UserUpdateWithoutSentInvitationsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -3096,6 +3144,7 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedListingsInput = {
@@ -3150,6 +3199,7 @@ export type UserCreateWithoutCreatedListingsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedListingsInput = {
@@ -3204,6 +3254,7 @@ export type UserUncheckedCreateWithoutCreatedListingsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedListingsInput = {
@@ -3263,6 +3314,7 @@ export type UserCreateWithoutManagedListingsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutManagedListingsInput = {
@@ -3317,6 +3369,7 @@ export type UserUncheckedCreateWithoutManagedListingsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutManagedListingsInput = {
@@ -3387,6 +3440,7 @@ export type UserUpdateWithoutCreatedListingsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedListingsInput = {
@@ -3441,6 +3495,7 @@ export type UserUncheckedUpdateWithoutCreatedListingsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutManagedListingsInput = {
@@ -3506,6 +3561,7 @@ export type UserUpdateWithoutManagedListingsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedListingsInput = {
@@ -3560,6 +3616,7 @@ export type UserUncheckedUpdateWithoutManagedListingsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBidsInput = {
@@ -3614,6 +3671,7 @@ export type UserCreateWithoutBidsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBidsInput = {
@@ -3668,6 +3726,7 @@ export type UserUncheckedCreateWithoutBidsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBidsInput = {
@@ -3738,6 +3797,7 @@ export type UserUpdateWithoutBidsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBidsInput = {
@@ -3792,6 +3852,7 @@ export type UserUncheckedUpdateWithoutBidsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuctionDepositsInput = {
@@ -3846,6 +3907,7 @@ export type UserCreateWithoutAuctionDepositsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuctionDepositsInput = {
@@ -3900,6 +3962,7 @@ export type UserUncheckedCreateWithoutAuctionDepositsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuctionDepositsInput = {
@@ -3970,6 +4033,7 @@ export type UserUpdateWithoutAuctionDepositsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuctionDepositsInput = {
@@ -4024,6 +4088,7 @@ export type UserUncheckedUpdateWithoutAuctionDepositsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCoinPurchasesInput = {
@@ -4078,6 +4143,7 @@ export type UserCreateWithoutCoinPurchasesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCoinPurchasesInput = {
@@ -4132,6 +4198,7 @@ export type UserUncheckedCreateWithoutCoinPurchasesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCoinPurchasesInput = {
@@ -4202,6 +4269,7 @@ export type UserUpdateWithoutCoinPurchasesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCoinPurchasesInput = {
@@ -4256,6 +4324,7 @@ export type UserUncheckedUpdateWithoutCoinPurchasesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWalletTransactionsInput = {
@@ -4310,6 +4379,7 @@ export type UserCreateWithoutWalletTransactionsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWalletTransactionsInput = {
@@ -4364,6 +4434,7 @@ export type UserUncheckedCreateWithoutWalletTransactionsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWalletTransactionsInput = {
@@ -4434,6 +4505,7 @@ export type UserUpdateWithoutWalletTransactionsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
@@ -4488,6 +4560,7 @@ export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInspectionRequestsInput = {
@@ -4542,6 +4615,7 @@ export type UserCreateWithoutInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInspectionRequestsInput = {
@@ -4596,6 +4670,7 @@ export type UserUncheckedCreateWithoutInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInspectionRequestsInput = {
@@ -4655,6 +4730,7 @@ export type UserCreateWithoutAssignedInspectionsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedInspectionsInput = {
@@ -4709,6 +4785,7 @@ export type UserUncheckedCreateWithoutAssignedInspectionsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedInspectionsInput = {
@@ -4768,6 +4845,7 @@ export type UserCreateWithoutAssignedInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedInspectionRequestsInput = {
@@ -4822,6 +4900,7 @@ export type UserUncheckedCreateWithoutAssignedInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedInspectionRequestsInput = {
@@ -4892,6 +4971,7 @@ export type UserUpdateWithoutInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInspectionRequestsInput = {
@@ -4946,6 +5026,7 @@ export type UserUncheckedUpdateWithoutInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedInspectionsInput = {
@@ -5011,6 +5092,7 @@ export type UserUpdateWithoutAssignedInspectionsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedInspectionsInput = {
@@ -5065,6 +5147,7 @@ export type UserUncheckedUpdateWithoutAssignedInspectionsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedInspectionRequestsInput = {
@@ -5130,6 +5213,7 @@ export type UserUpdateWithoutAssignedInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedInspectionRequestsInput = {
@@ -5184,6 +5268,7 @@ export type UserUncheckedUpdateWithoutAssignedInspectionRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBuyerOrdersInput = {
@@ -5238,6 +5323,7 @@ export type UserCreateWithoutBuyerOrdersInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBuyerOrdersInput = {
@@ -5292,6 +5378,7 @@ export type UserUncheckedCreateWithoutBuyerOrdersInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBuyerOrdersInput = {
@@ -5362,6 +5449,7 @@ export type UserUpdateWithoutBuyerOrdersInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBuyerOrdersInput = {
@@ -5416,6 +5504,7 @@ export type UserUncheckedUpdateWithoutBuyerOrdersInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutChatMessagesInput = {
@@ -5470,6 +5559,7 @@ export type UserCreateWithoutChatMessagesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutChatMessagesInput = {
@@ -5524,6 +5614,7 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutChatMessagesInput = {
@@ -5594,6 +5685,7 @@ export type UserUpdateWithoutChatMessagesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatMessagesInput = {
@@ -5648,6 +5740,7 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOpenedDisputesInput = {
@@ -5702,6 +5795,7 @@ export type UserCreateWithoutOpenedDisputesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOpenedDisputesInput = {
@@ -5756,6 +5850,7 @@ export type UserUncheckedCreateWithoutOpenedDisputesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOpenedDisputesInput = {
@@ -5815,6 +5910,7 @@ export type UserCreateWithoutResolvedDisputesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutResolvedDisputesInput = {
@@ -5869,6 +5965,7 @@ export type UserUncheckedCreateWithoutResolvedDisputesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutResolvedDisputesInput = {
@@ -5939,6 +6036,7 @@ export type UserUpdateWithoutOpenedDisputesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOpenedDisputesInput = {
@@ -5993,6 +6091,7 @@ export type UserUncheckedUpdateWithoutOpenedDisputesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutResolvedDisputesInput = {
@@ -6058,6 +6157,7 @@ export type UserUpdateWithoutResolvedDisputesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedDisputesInput = {
@@ -6112,6 +6212,7 @@ export type UserUncheckedUpdateWithoutResolvedDisputesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSupportTicketsInput = {
@@ -6166,6 +6267,7 @@ export type UserCreateWithoutSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSupportTicketsInput = {
@@ -6220,6 +6322,7 @@ export type UserUncheckedCreateWithoutSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSupportTicketsInput = {
@@ -6279,6 +6382,7 @@ export type UserCreateWithoutAssignedSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedSupportTicketsInput = {
@@ -6333,6 +6437,7 @@ export type UserUncheckedCreateWithoutAssignedSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedSupportTicketsInput = {
@@ -6403,6 +6508,7 @@ export type UserUpdateWithoutSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportTicketsInput = {
@@ -6457,6 +6563,7 @@ export type UserUncheckedUpdateWithoutSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedSupportTicketsInput = {
@@ -6522,6 +6629,7 @@ export type UserUpdateWithoutAssignedSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedSupportTicketsInput = {
@@ -6576,6 +6684,7 @@ export type UserUncheckedUpdateWithoutAssignedSupportTicketsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSupportTicketMessagesInput = {
@@ -6630,6 +6739,7 @@ export type UserCreateWithoutSupportTicketMessagesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSupportTicketMessagesInput = {
@@ -6684,6 +6794,7 @@ export type UserUncheckedCreateWithoutSupportTicketMessagesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSupportTicketMessagesInput = {
@@ -6754,6 +6865,7 @@ export type UserUpdateWithoutSupportTicketMessagesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportTicketMessagesInput = {
@@ -6808,6 +6920,7 @@ export type UserUncheckedUpdateWithoutSupportTicketMessagesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSubmittedReportsInput = {
@@ -6862,6 +6975,7 @@ export type UserCreateWithoutSubmittedReportsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedReportsInput = {
@@ -6916,6 +7030,7 @@ export type UserUncheckedCreateWithoutSubmittedReportsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedReportsInput = {
@@ -6975,6 +7090,7 @@ export type UserCreateWithoutResolvedReportsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutResolvedReportsInput = {
@@ -7029,6 +7145,7 @@ export type UserUncheckedCreateWithoutResolvedReportsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutResolvedReportsInput = {
@@ -7099,6 +7216,7 @@ export type UserUpdateWithoutSubmittedReportsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedReportsInput = {
@@ -7153,6 +7271,7 @@ export type UserUncheckedUpdateWithoutSubmittedReportsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutResolvedReportsInput = {
@@ -7218,6 +7337,7 @@ export type UserUpdateWithoutResolvedReportsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedReportsInput = {
@@ -7272,6 +7392,7 @@ export type UserUncheckedUpdateWithoutResolvedReportsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDisputeEvidenceInput = {
@@ -7326,6 +7447,7 @@ export type UserCreateWithoutDisputeEvidenceInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDisputeEvidenceInput = {
@@ -7380,6 +7502,7 @@ export type UserUncheckedCreateWithoutDisputeEvidenceInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDisputeEvidenceInput = {
@@ -7450,6 +7573,7 @@ export type UserUpdateWithoutDisputeEvidenceInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDisputeEvidenceInput = {
@@ -7504,6 +7628,7 @@ export type UserUncheckedUpdateWithoutDisputeEvidenceInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSupportNotesInput = {
@@ -7558,6 +7683,7 @@ export type UserCreateWithoutSupportNotesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSupportNotesInput = {
@@ -7612,6 +7738,7 @@ export type UserUncheckedCreateWithoutSupportNotesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSupportNotesInput = {
@@ -7682,6 +7809,7 @@ export type UserUpdateWithoutSupportNotesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportNotesInput = {
@@ -7736,6 +7864,7 @@ export type UserUncheckedUpdateWithoutSupportNotesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAdminAuditLogsInput = {
@@ -7790,6 +7919,7 @@ export type UserCreateWithoutAdminAuditLogsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAdminAuditLogsInput = {
@@ -7844,6 +7974,7 @@ export type UserUncheckedCreateWithoutAdminAuditLogsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAdminAuditLogsInput = {
@@ -7914,6 +8045,7 @@ export type UserUpdateWithoutAdminAuditLogsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminAuditLogsInput = {
@@ -7968,6 +8100,7 @@ export type UserUncheckedUpdateWithoutAdminAuditLogsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAdminNotificationsInput = {
@@ -8022,6 +8155,7 @@ export type UserCreateWithoutAdminNotificationsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAdminNotificationsInput = {
@@ -8076,6 +8210,7 @@ export type UserUncheckedCreateWithoutAdminNotificationsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAdminNotificationsInput = {
@@ -8146,6 +8281,7 @@ export type UserUpdateWithoutAdminNotificationsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminNotificationsInput = {
@@ -8200,6 +8336,7 @@ export type UserUncheckedUpdateWithoutAdminNotificationsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -8254,6 +8391,7 @@ export type UserCreateWithoutNotificationsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -8308,6 +8446,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -8378,6 +8517,7 @@ export type UserUpdateWithoutNotificationsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -8432,6 +8572,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutListingHistoriesInput = {
@@ -8486,6 +8627,7 @@ export type UserCreateWithoutListingHistoriesInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutListingHistoriesInput = {
@@ -8540,6 +8682,7 @@ export type UserUncheckedCreateWithoutListingHistoriesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutListingHistoriesInput = {
@@ -8610,6 +8753,7 @@ export type UserUpdateWithoutListingHistoriesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutListingHistoriesInput = {
@@ -8664,6 +8808,7 @@ export type UserUncheckedUpdateWithoutListingHistoriesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPurchaseRequestsInput = {
@@ -8718,6 +8863,7 @@ export type UserCreateWithoutPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPurchaseRequestsInput = {
@@ -8772,6 +8918,7 @@ export type UserUncheckedCreateWithoutPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPurchaseRequestsInput = {
@@ -8831,6 +8978,7 @@ export type UserCreateWithoutRespondedPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRespondedPurchaseRequestsInput = {
@@ -8885,6 +9033,7 @@ export type UserUncheckedCreateWithoutRespondedPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRespondedPurchaseRequestsInput = {
@@ -8955,6 +9104,7 @@ export type UserUpdateWithoutPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPurchaseRequestsInput = {
@@ -9009,6 +9159,7 @@ export type UserUncheckedUpdateWithoutPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutRespondedPurchaseRequestsInput = {
@@ -9074,6 +9225,7 @@ export type UserUpdateWithoutRespondedPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRespondedPurchaseRequestsInput = {
@@ -9128,6 +9280,7 @@ export type UserUncheckedUpdateWithoutRespondedPurchaseRequestsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAdminListingReviewsInput = {
@@ -9182,6 +9335,7 @@ export type UserCreateWithoutAdminListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAdminListingReviewsInput = {
@@ -9236,6 +9390,7 @@ export type UserUncheckedCreateWithoutAdminListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAdminListingReviewsInput = {
@@ -9295,6 +9450,7 @@ export type UserCreateWithoutSupportListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSupportListingReviewsInput = {
@@ -9349,6 +9505,7 @@ export type UserUncheckedCreateWithoutSupportListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
   interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSupportListingReviewsInput = {
@@ -9419,6 +9576,7 @@ export type UserUpdateWithoutAdminListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminListingReviewsInput = {
@@ -9473,6 +9631,7 @@ export type UserUncheckedUpdateWithoutAdminListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutSupportListingReviewsInput = {
@@ -9538,6 +9697,7 @@ export type UserUpdateWithoutSupportListingReviewsInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSupportListingReviewsInput = {
@@ -9588,6 +9748,243 @@ export type UserUncheckedUpdateWithoutSupportListingReviewsInput = {
   disputeEvidence?: Prisma.DisputeEvidenceUncheckedUpdateManyWithoutSubmittedByNestedInput
   supportNotes?: Prisma.SupportNoteUncheckedUpdateManyWithoutActorNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
+  categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
+  interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutFavoritesInput = {
+  id?: string
+  name: string
+  email: string
+  createdAt?: Date | string
+  phone: string
+  updatedAt?: Date | string
+  password: string
+  status?: $Enums.UserStatus
+  refreshToken?: string | null
+  verifyMailToken?: string | null
+  passwordChangedAt?: Date | string | null
+  resetPasswordExpiresAt?: Date | string | null
+  resetPasswordToken?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  interests?: string | null
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
+  createdListings?: Prisma.ListingCreateNestedManyWithoutCreatedByInput
+  managedListings?: Prisma.ListingCreateNestedManyWithoutManagerInput
+  listingHistories?: Prisma.ListingHistoryCreateNestedManyWithoutChangedByInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutBuyerUserInput
+  respondedPurchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutRespondedByInput
+  company: Prisma.CompanyCreateNestedOneWithoutUsersInput
+  roles?: Prisma.RoleCreateNestedManyWithoutUsersInput
+  bids?: Prisma.BidCreateNestedManyWithoutUserInput
+  auctionDeposits?: Prisma.AuctionDepositCreateNestedManyWithoutUserInput
+  inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutRequesterInput
+  assignedInspections?: Prisma.InspectionRequestCreateNestedManyWithoutAssignedToInput
+  assignedInspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAssignedByInput
+  coinPurchases?: Prisma.CoinPurchaseCreateNestedManyWithoutPurchasedByInput
+  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutActorInput
+  adminAuditLogs?: Prisma.AdminAuditLogCreateNestedManyWithoutActorInput
+  adminNotifications?: Prisma.AdminNotificationCreateNestedManyWithoutUserInput
+  notifications?: Prisma.UserNotificationCreateNestedManyWithoutUserInput
+  openedDisputes?: Prisma.OrderDisputeCreateNestedManyWithoutOpenedByInput
+  resolvedDisputes?: Prisma.OrderDisputeCreateNestedManyWithoutResolvedByInput
+  reviewedCompanyDocuments?: Prisma.CompanyDocumentCreateNestedManyWithoutReviewedByAdminInput
+  adminListingReviews?: Prisma.ListingReviewCreateNestedManyWithoutReviewerAdminInput
+  buyerOrders?: Prisma.OrderCreateNestedManyWithoutBuyerInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutUserInput
+  assignedSupportTickets?: Prisma.SupportTicketCreateNestedManyWithoutAssignedToInput
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutSenderInput
+  submittedReports?: Prisma.SupportReportCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.SupportReportCreateNestedManyWithoutResolvedByInput
+  disputeEvidence?: Prisma.DisputeEvidenceCreateNestedManyWithoutSubmittedByInput
+  supportNotes?: Prisma.SupportNoteCreateNestedManyWithoutActorInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  supportListingReviews?: Prisma.ListingReviewCreateNestedManyWithoutReviewerSupportInput
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
+  categoryInterests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
+  interestRequests?: Prisma.InterestRequestCreateNestedManyWithoutUserInput
+  reviewedInterestRequests?: Prisma.InterestRequestCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutFavoritesInput = {
+  id?: string
+  name: string
+  email: string
+  createdAt?: Date | string
+  phone: string
+  updatedAt?: Date | string
+  password: string
+  status?: $Enums.UserStatus
+  refreshToken?: string | null
+  verifyMailToken?: string | null
+  passwordChangedAt?: Date | string | null
+  resetPasswordExpiresAt?: Date | string | null
+  resetPasswordToken?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  interests?: string | null
+  companyId: string
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  createdListings?: Prisma.ListingUncheckedCreateNestedManyWithoutCreatedByInput
+  managedListings?: Prisma.ListingUncheckedCreateNestedManyWithoutManagerInput
+  listingHistories?: Prisma.ListingHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutBuyerUserInput
+  respondedPurchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutRespondedByInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutUsersInput
+  bids?: Prisma.BidUncheckedCreateNestedManyWithoutUserInput
+  auctionDeposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutRequesterInput
+  assignedInspections?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedInspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAssignedByInput
+  coinPurchases?: Prisma.CoinPurchaseUncheckedCreateNestedManyWithoutPurchasedByInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutActorInput
+  adminAuditLogs?: Prisma.AdminAuditLogUncheckedCreateNestedManyWithoutActorInput
+  adminNotifications?: Prisma.AdminNotificationUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.UserNotificationUncheckedCreateNestedManyWithoutUserInput
+  openedDisputes?: Prisma.OrderDisputeUncheckedCreateNestedManyWithoutOpenedByInput
+  resolvedDisputes?: Prisma.OrderDisputeUncheckedCreateNestedManyWithoutResolvedByInput
+  reviewedCompanyDocuments?: Prisma.CompanyDocumentUncheckedCreateNestedManyWithoutReviewedByAdminInput
+  adminListingReviews?: Prisma.ListingReviewUncheckedCreateNestedManyWithoutReviewerAdminInput
+  buyerOrders?: Prisma.OrderUncheckedCreateNestedManyWithoutBuyerInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutUserInput
+  assignedSupportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutAssignedToInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutSenderInput
+  submittedReports?: Prisma.SupportReportUncheckedCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.SupportReportUncheckedCreateNestedManyWithoutResolvedByInput
+  disputeEvidence?: Prisma.DisputeEvidenceUncheckedCreateNestedManyWithoutSubmittedByInput
+  supportNotes?: Prisma.SupportNoteUncheckedCreateNestedManyWithoutActorInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  supportListingReviews?: Prisma.ListingReviewUncheckedCreateNestedManyWithoutReviewerSupportInput
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
+  categoryInterests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
+  interestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedInterestRequests?: Prisma.InterestRequestUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutFavoritesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+}
+
+export type UserUpsertWithoutFavoritesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFavoritesInput, Prisma.UserUncheckedUpdateWithoutFavoritesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFavoritesInput, Prisma.UserUncheckedCreateWithoutFavoritesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFavoritesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFavoritesInput, Prisma.UserUncheckedUpdateWithoutFavoritesInput>
+}
+
+export type UserUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyMailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
+  createdListings?: Prisma.ListingUpdateManyWithoutCreatedByNestedInput
+  managedListings?: Prisma.ListingUpdateManyWithoutManagerNestedInput
+  listingHistories?: Prisma.ListingHistoryUpdateManyWithoutChangedByNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutBuyerUserNestedInput
+  respondedPurchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutRespondedByNestedInput
+  company?: Prisma.CompanyUpdateOneRequiredWithoutUsersNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutUsersNestedInput
+  bids?: Prisma.BidUpdateManyWithoutUserNestedInput
+  auctionDeposits?: Prisma.AuctionDepositUpdateManyWithoutUserNestedInput
+  inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutRequesterNestedInput
+  assignedInspections?: Prisma.InspectionRequestUpdateManyWithoutAssignedToNestedInput
+  assignedInspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAssignedByNestedInput
+  coinPurchases?: Prisma.CoinPurchaseUpdateManyWithoutPurchasedByNestedInput
+  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutActorNestedInput
+  adminAuditLogs?: Prisma.AdminAuditLogUpdateManyWithoutActorNestedInput
+  adminNotifications?: Prisma.AdminNotificationUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.UserNotificationUpdateManyWithoutUserNestedInput
+  openedDisputes?: Prisma.OrderDisputeUpdateManyWithoutOpenedByNestedInput
+  resolvedDisputes?: Prisma.OrderDisputeUpdateManyWithoutResolvedByNestedInput
+  reviewedCompanyDocuments?: Prisma.CompanyDocumentUpdateManyWithoutReviewedByAdminNestedInput
+  adminListingReviews?: Prisma.ListingReviewUpdateManyWithoutReviewerAdminNestedInput
+  buyerOrders?: Prisma.OrderUpdateManyWithoutBuyerNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutUserNestedInput
+  assignedSupportTickets?: Prisma.SupportTicketUpdateManyWithoutAssignedToNestedInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutSenderNestedInput
+  submittedReports?: Prisma.SupportReportUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.SupportReportUpdateManyWithoutResolvedByNestedInput
+  disputeEvidence?: Prisma.DisputeEvidenceUpdateManyWithoutSubmittedByNestedInput
+  supportNotes?: Prisma.SupportNoteUpdateManyWithoutActorNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  supportListingReviews?: Prisma.ListingReviewUpdateManyWithoutReviewerSupportNestedInput
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
+  categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
+  interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
+  reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifyMailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  createdListings?: Prisma.ListingUncheckedUpdateManyWithoutCreatedByNestedInput
+  managedListings?: Prisma.ListingUncheckedUpdateManyWithoutManagerNestedInput
+  listingHistories?: Prisma.ListingHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutBuyerUserNestedInput
+  respondedPurchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutRespondedByNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutUsersNestedInput
+  bids?: Prisma.BidUncheckedUpdateManyWithoutUserNestedInput
+  auctionDeposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  assignedInspections?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedInspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAssignedByNestedInput
+  coinPurchases?: Prisma.CoinPurchaseUncheckedUpdateManyWithoutPurchasedByNestedInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutActorNestedInput
+  adminAuditLogs?: Prisma.AdminAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  adminNotifications?: Prisma.AdminNotificationUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.UserNotificationUncheckedUpdateManyWithoutUserNestedInput
+  openedDisputes?: Prisma.OrderDisputeUncheckedUpdateManyWithoutOpenedByNestedInput
+  resolvedDisputes?: Prisma.OrderDisputeUncheckedUpdateManyWithoutResolvedByNestedInput
+  reviewedCompanyDocuments?: Prisma.CompanyDocumentUncheckedUpdateManyWithoutReviewedByAdminNestedInput
+  adminListingReviews?: Prisma.ListingReviewUncheckedUpdateManyWithoutReviewerAdminNestedInput
+  buyerOrders?: Prisma.OrderUncheckedUpdateManyWithoutBuyerNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutUserNestedInput
+  assignedSupportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutSenderNestedInput
+  submittedReports?: Prisma.SupportReportUncheckedUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.SupportReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  disputeEvidence?: Prisma.DisputeEvidenceUncheckedUpdateManyWithoutSubmittedByNestedInput
+  supportNotes?: Prisma.SupportNoteUncheckedUpdateManyWithoutActorNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  supportListingReviews?: Prisma.ListingReviewUncheckedUpdateManyWithoutReviewerSupportNestedInput
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -9665,6 +10062,7 @@ export type UserUpdateWithoutCompanyInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompanyInput = {
@@ -9719,6 +10117,7 @@ export type UserUncheckedUpdateWithoutCompanyInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutCompanyInput = {
@@ -9792,6 +10191,7 @@ export type UserUpdateWithoutRolesInput = {
   categoryInterests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -9846,6 +10246,7 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   categoryInterests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
   interestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedInterestRequests?: Prisma.InterestRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRolesInput = {
@@ -9909,6 +10310,7 @@ export type UserCountOutputType = {
   categoryInterests: number
   interestRequests: number
   reviewedInterestRequests: number
+  favorites: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9947,6 +10349,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   categoryInterests?: boolean | UserCountOutputTypeCountCategoryInterestsArgs
   interestRequests?: boolean | UserCountOutputTypeCountInterestRequestsArgs
   reviewedInterestRequests?: boolean | UserCountOutputTypeCountReviewedInterestRequestsArgs
+  favorites?: boolean | UserCountOutputTypeCountFavoritesArgs
 }
 
 /**
@@ -10204,6 +10607,13 @@ export type UserCountOutputTypeCountReviewedInterestRequestsArgs<ExtArgs extends
   where?: Prisma.InterestRequestWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FavoriteWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -10259,6 +10669,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   categoryInterests?: boolean | Prisma.User$categoryInterestsArgs<ExtArgs>
   interestRequests?: boolean | Prisma.User$interestRequestsArgs<ExtArgs>
   reviewedInterestRequests?: boolean | Prisma.User$reviewedInterestRequestsArgs<ExtArgs>
+  favorites?: boolean | Prisma.User$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -10362,6 +10773,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   categoryInterests?: boolean | Prisma.User$categoryInterestsArgs<ExtArgs>
   interestRequests?: boolean | Prisma.User$interestRequestsArgs<ExtArgs>
   reviewedInterestRequests?: boolean | Prisma.User$reviewedInterestRequestsArgs<ExtArgs>
+  favorites?: boolean | Prisma.User$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10410,6 +10822,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     categoryInterests: Prisma.$UserInterestPayload<ExtArgs>[]
     interestRequests: Prisma.$InterestRequestPayload<ExtArgs>[]
     reviewedInterestRequests: Prisma.$InterestRequestPayload<ExtArgs>[]
+    favorites: Prisma.$FavoritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10859,6 +11272,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   categoryInterests<T extends Prisma.User$categoryInterestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$categoryInterestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserInterestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   interestRequests<T extends Prisma.User$interestRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$interestRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterestRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedInterestRequests<T extends Prisma.User$reviewedInterestRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedInterestRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterestRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favorites<T extends Prisma.User$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12143,6 +12557,30 @@ export type User$reviewedInterestRequestsArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.InterestRequestScalarFieldEnum | Prisma.InterestRequestScalarFieldEnum[]
+}
+
+/**
+ * User.favorites
+ */
+export type User$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Favorite
+   */
+  select?: Prisma.FavoriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Favorite
+   */
+  omit?: Prisma.FavoriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FavoriteInclude<ExtArgs> | null
+  where?: Prisma.FavoriteWhereInput
+  orderBy?: Prisma.FavoriteOrderByWithRelationInput | Prisma.FavoriteOrderByWithRelationInput[]
+  cursor?: Prisma.FavoriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FavoriteScalarFieldEnum | Prisma.FavoriteScalarFieldEnum[]
 }
 
 /**

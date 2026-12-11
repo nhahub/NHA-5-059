@@ -9,6 +9,7 @@ import { confirmOrderDelivery, reportOrderNotReceived } from "@/api/orders";
 import OrderSupportButton from "./OrderSupportButton";
 import FlairButton from "@bikia/ui/FlairButton";
 import { countdownText, formatDateTime, money } from "./format";
+import { orderErrorText } from "@/lib/order-errors";
 import styles from "./orders.module.css";
 
 function useLiveNow(active) {
@@ -270,7 +271,7 @@ export default function RequestList({ requests, view }) {
             )}
 
             {failure.id === request.id && (
-              <p className={styles.error}>{failure.message || t(`orders.err.${failure.code}`)}</p>
+              <p className={styles.error}>{failure.message || orderErrorText(t, failure.code) || t("orders.err.unavailableService")}</p>
             )}
           </li>
         );

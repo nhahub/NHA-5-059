@@ -26,9 +26,15 @@ export async function getFilterOptions() {
   }
 
   for (const base of baseCategories()) {
-    const baseName = String(base.name ?? '').trim().toLowerCase();
+    const baseName = String(base.name ?? '')
+      .trim()
+      .toLowerCase();
     const exists = categories.some(
-      (c) => c.id === base.id || String(c.name ?? '').trim().toLowerCase() === baseName,
+      (c) =>
+        c.id === base.id ||
+        String(c.name ?? '')
+          .trim()
+          .toLowerCase() === baseName,
     );
     if (!exists) categories.push(base);
   }

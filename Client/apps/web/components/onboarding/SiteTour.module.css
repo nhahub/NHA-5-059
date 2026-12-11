@@ -29,7 +29,7 @@
 .card {
   position: fixed;
   z-index: 422;
-  width: min(370px, calc(100vw - 32px));
+  width: 370px;
   padding: 20px 22px 18px;
   border-radius: 20px;
   border: 1px solid var(--line, rgba(255, 255, 255, 0.14));
@@ -153,4 +153,10 @@
 .btnPrimary:hover,
 .btnSecondary:hover {
   transform: translateY(-1px);
+}
+
+@media (max-width: 420px) {
+  .card {
+    width: 320px;
+  }
 }

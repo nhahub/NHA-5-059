@@ -226,3 +226,8 @@ export type ShippingRate = Prisma.ShippingRateModel
  * 
  */
 export type MaterialCategory = Prisma.MaterialCategoryModel
+/**
+ * Model Favorite
+ * 
+ */
+export type Favorite = Prisma.FavoriteModel

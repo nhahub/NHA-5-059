@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { usePreferences } from '../../../../../web/components/providers/PreferencesProvider';
 import ListingCard from '../../../../../web/components/marketplace/listings/ListingCard';
 import { FAVORITES_EVENT, readFavorites } from '../../../../../web/lib/listings/favorites';
@@ -44,19 +45,44 @@ export default function FavoritesGrid() {
     currency: t('auc.unit.egp'),
   };
 
+  const listingFavorites = favorites.filter((item) => (item.kind ?? 'listing') === 'listing');
+  const auctionFavorites = favorites.filter((item) => item.kind === 'auction');
+  const total = listingFavorites.length + auctionFavorites.length;
+
   return (
     <div className={"db-root"}>
       <header className={"db-header"}>
         <div className={"db-titleRow"}>
           <DashboardTitle title={t('dash.favorites')} />
-          <span className={"db-countBadge"}>{favorites.length}</span>
+          <span className={"db-countBadge"}>{total}</span>
         </div>
       </header>
 
-      {favorites.length ? (
+      {total ? (
         <ul className={"db-favGrid"}>
-          {favorites.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} labels={labels} />
+          {listingFavorites.map((listing) => (
+            <ListingCard
+              key={`l-${listing.id}`}
+              listing={{ ...listing, href: listing.href ?? `/listings/${listing.id}` }}
+              labels={labels}
+            />
+          ))}
+          {auctionFavorites.map((auction) => (
+            <li key={`a-${auction.id}`} className="db-favAuction">
+              <Link href={`/auctions/${auction.id}`} className="db-favAuctionLink">
+                {auction.image ? (
+                  <img src={auction.image} alt={auction.title ?? ''} loading="lazy" />
+                ) : (
+                  <span className="db-favAuctionNoImage">
+                    <Icon name="heart" size={22} />
+                  </span>
+                )}
+                <span className="db-favAuctionBody">
+                  <strong>{auction.title}</strong>
+                  <small>{t('auc.title') || 'Auction'}</small>
+                </span>
+              </Link>
+            </li>
           ))}
         </ul>
       ) : (

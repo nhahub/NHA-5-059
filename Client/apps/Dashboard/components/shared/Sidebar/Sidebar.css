@@ -12,8 +12,8 @@
   flex: 0 0 265px;
   flex-direction: column;
   width: 265px;
-  height: calc(100dvh - 72px - env(safe-area-inset-top, 0px));
-  padding: 22px 14px;
+  height: 100dvh;
+  padding: 0 14px 22px;
   overflow: hidden;
   border-inline-end: 1px solid var(--line, rgb(255 255 255 / 9%));
   background: var(--sidebar-surface);
@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 8px 28px;
+  padding: 0 8px 28px;
 }
 
 .sidebar-logo {
@@ -188,7 +188,7 @@
 @media (max-width: 768px) {
   .dashboard-sidebar {
     position: fixed;
-    inset-block-start: calc(72px + env(safe-area-inset-top, 0px));
+    inset-block-start: 0;
     inset-block-end: 0;
     inset-inline-start: 0;
     height: auto;
@@ -208,7 +208,7 @@
 
   .sidebar-mobile-toggle {
     position: fixed;
-    inset-block-start: calc(72px + env(safe-area-inset-top, 0px) + 12px);
+    inset-block-start: 12px;
     inset-inline-start: 12px;
     z-index: 85;
     display: flex;
@@ -218,7 +218,7 @@
 
   .sidebar-overlay {
     position: fixed;
-    inset-block: calc(72px + env(safe-area-inset-top, 0px)) 0;
+    inset-block: 0;
     inset-inline: 0;
     z-index: 80;
     display: block;

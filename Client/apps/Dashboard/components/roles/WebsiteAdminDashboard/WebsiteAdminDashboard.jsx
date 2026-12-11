@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { get, getBlob, patch, post } from "../../../../web/api/client";
+import { del, get, getBlob, patch, post } from "../../../../web/api/client";
 import { submitLogout } from "../../../../web/lib/auth/client";
 import { usePreferences } from "../../../../web/components/providers/PreferencesProvider";
 import { runThemeTransition } from "../../../../web/lib/theme/transition";
@@ -15,6 +15,7 @@ import RoleBadge from "../../shared/RoleBadge/RoleBadge";
 import LanguageSwitch from "../../../../web/components/navbar/LanguageSwitch";
 import ThemeToggle from "../../../../web/components/navbar/ThemeToggle";
 import EscrowCountdown from "./EscrowCountdown";
+import { useAdmT } from "./adm-strings";
 import "./WebsiteAdminDashboard.css";
 
 const LIMIT = 20;
@@ -178,6 +179,7 @@ function DockIcon({ name, size = 21 }) {
 }
 
 function AdminDockNav({ active, onNavigate, onLogout, t: _t }) {
+  const tt = useAdmT();
   return (
     <nav className="db-nav" aria-label="Website admin navigation">
       <ul className="db-list">
@@ -190,13 +192,13 @@ function AdminDockNav({ active, onNavigate, onLogout, t: _t }) {
                 type="button"
                 className={`db-item ${active === id ? "db-itemActive" : ""}`}
                 aria-current={active === id ? "page" : undefined}
-                title={label}
+                title={tt(label)}
                 onClick={() => onNavigate(id)}
               >
                 <span className="db-icon">
                   <DockIcon name={dockIcon} />
                 </span>
-                <span className="db-label">{label}</span>
+                <span className="db-label">{tt(label)}</span>
               </button>
             </li>
           );
@@ -209,12 +211,12 @@ function AdminDockNav({ active, onNavigate, onLogout, t: _t }) {
         type="button"
         className="db-item db-itemLogout"
         onClick={onLogout}
-        title="Logout"
+        title={tt("Logout")}
       >
         <span className="db-icon">
           <DockIcon name="logout" />
         </span>
-        <span className="db-label">Logout</span>
+        <span className="db-label">{tt("Logout")}</span>
       </button>
     </nav>
   );
@@ -244,6 +246,7 @@ function AdminDockShell({
   roleLabel,
   children,
 }) {
+  const tt = useAdmT();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
   const triggerRef = useRef(null);
@@ -319,7 +322,7 @@ function AdminDockShell({
                 <SidebarBrandBadge />
                 <div className="db-sideMeta">
                   <strong>BIKIA</strong>
-                  <span>{roleLabel}</span>
+                  <span>{tt(roleLabel)}</span>
                 </div>
               </Link>
               <button
@@ -401,32 +404,6 @@ function AdminDockShell({
     </div>
   );
 }
-
-const INFO = {
-  overview:
-    "A live snapshot of the platform and the items that need your attention.",
-  users:
-    "Search accounts, review their roles and suspend or reactivate access.",
-  companies: "Registered companies and where each one stands in verification.",
-  listings:
-    "Every material listing across the marketplace and its review status.",
-  orders:
-    "Orders placed on the platform, with buyer, seller and payment status.",
-  auctions:
-    "Auctions with their pricing, bids and schedule. Active ones can be cancelled.",
-  requests: "Buyer purchase requests.",
-  verification:
-    "Open each company's two submitted documents, then approve or reject the request. Only you can verify a company.",
-  support:
-    "Disputes opened on orders. Resolve each one by releasing funds or refunding the buyer.",
-  notifications: "Alerts sent to your admin account.",
-  reports:
-    "Platform totals, wallet balances and the audit trail of admin actions.",
-  wallet: "Platform wallet balances and recent ledger movements.",
-  finance:
-    "What the site earned from commissions and transfer fees, separated from the money held until shipping completes.",
-  settings: "Manage your display language and appearance.",
-};
 
 const TONES = {
   good: [
@@ -515,12 +492,13 @@ function Loading() {
 }
 
 function ErrorBox({ message, onRetry }) {
+  const tt = useAdmT();
   return (
     <div className="wad-error" role="alert">
-      <span>{message}</span>
+      <span>{tt(message)}</span>
       {onRetry && (
         <button type="button" className="wad-btn" onClick={onRetry}>
-          Try again
+          {tt("Try again")}
         </button>
       )}
     </div>
@@ -546,6 +524,7 @@ function ListSection({
   actions,
   emptyText = "No records found.",
 }) {
+  const tt = useAdmT();
   const [page, setPage] = useState(1);
   const [values, setValues] = useState({});
   const [draft, setDraft] = useState({});
@@ -590,10 +569,10 @@ function ListSection({
   return (
     <section className="seller-panel wad-panel">
       <div className="wad-panelHead">
-        <h2>{title}</h2>
+        <h2>{tt(title)}</h2>
         {!loading && !error && (
           <span className="wad-note">
-            {total} {total === 1 ? "record" : "records"}
+            {total} {tt(total === 1 ? "record" : "records")}
           </span>
         )}
       </div>
@@ -604,16 +583,18 @@ function ListSection({
             filter.options ? (
               <select
                 key={filter.name}
-                aria-label={filter.label}
+                aria-label={tt(filter.label)}
                 value={draft[filter.name] ?? ""}
                 onChange={(e) =>
                   setDraft({ ...draft, [filter.name]: e.target.value })
                 }
               >
-                <option value="">{filter.label}: all</option>
+                <option value="">
+                  {tt(filter.label)}: {tt("all")}
+                </option>
                 {filter.options.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {tt(option)}
                   </option>
                 ))}
               </select>
@@ -621,8 +602,8 @@ function ListSection({
               <input
                 key={filter.name}
                 type="search"
-                placeholder={filter.label}
-                aria-label={filter.label}
+                placeholder={tt(filter.label)}
+                aria-label={tt(filter.label)}
                 value={draft[filter.name] ?? ""}
                 onChange={(e) =>
                   setDraft({ ...draft, [filter.name]: e.target.value })
@@ -631,7 +612,7 @@ function ListSection({
             ),
           )}
           <button type="submit" className="wad-btn wad-btn-primary">
-            Apply
+            {tt("Apply")}
           </button>
           {(Object.values(values).some(Boolean) ||
             Object.values(draft).some(Boolean)) && (
@@ -644,7 +625,7 @@ function ListSection({
                 setPage(1);
               }}
             >
-              Clear
+              {tt("Clear")}
             </button>
           )}
         </form>
@@ -654,16 +635,18 @@ function ListSection({
 
       <Status loading={loading} error={error} onRetry={reload}>
         {items.length === 0 ? (
-          <Empty>{emptyText}</Empty>
+          <Empty>{tt(emptyText)}</Empty>
         ) : (
           <div className="wad-tableWrap">
             <table className="wad-table">
               <thead>
                 <tr>
                   {columns.map(([key, label]) => (
-                    <th key={key}>{label}</th>
+                    <th key={key}>{tt(label)}</th>
                   ))}
-                  {actions && <th className="wad-thActions">Actions</th>}
+                  {actions && (
+                    <th className="wad-thActions">{tt("Actions")}</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -680,7 +663,7 @@ function ListSection({
                             <span
                               className={`wad-badge wad-tone-${tone(value)}`}
                             >
-                              {pretty(value)}
+                              {tt(pretty(value))}
                             </span>
                           ) : (
                             (value ?? "—")
@@ -699,7 +682,7 @@ function ListSection({
                               disabled={busy}
                               onClick={() => run(action)}
                             >
-                              {action.label}
+                              {tt(action.label)}
                             </button>
                           ))}
                         </div>
@@ -719,10 +702,10 @@ function ListSection({
               disabled={page <= 1}
               onClick={() => setPage(page - 1)}
             >
-              Previous
+              {tt("Previous")}
             </button>
             <span>
-              Page {page} of {pages}
+              {tt("Page")} {page} {tt("of")} {pages}
             </span>
             <button
               type="button"
@@ -730,7 +713,7 @@ function ListSection({
               disabled={page >= pages}
               onClick={() => setPage(page + 1)}
             >
-              Next
+              {tt("Next")}
             </button>
           </div>
         )}
@@ -755,6 +738,7 @@ function countLink(count, onClick) {
 }
 
 function CompanyDetailModal({ detail, onClose }) {
+  const tt = useAdmT();
   const { data, loading, error } = useApi(`/admin/companies/${detail.id}`);
   const users = data?.users ?? [];
   const listings = data?.listings ?? [];
@@ -770,10 +754,10 @@ function CompanyDetailModal({ detail, onClose }) {
       >
         <div className="wad-panelHead">
           <h2>
-            {detail.name} — {COMPANY_DETAIL_TITLES[detail.kind]}
+            {detail.name} — {tt(COMPANY_DETAIL_TITLES[detail.kind])}
           </h2>
           <button type="button" className="wad-btn" onClick={onClose}>
-            Close
+            {tt("Close")}
           </button>
         </div>
         <Status loading={loading} error={error}>
@@ -782,10 +766,10 @@ function CompanyDetailModal({ detail, onClose }) {
               <table className="wad-table">
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Status</th>
-                    <th>Roles</th>
+                    <th>{tt("Name")}</th>
+                    <th>{tt("Email")}</th>
+                    <th>{tt("Status")}</th>
+                    <th>{tt("Roles")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -795,7 +779,7 @@ function CompanyDetailModal({ detail, onClose }) {
                       <td>{user.email}</td>
                       <td>
                         <span className={`wad-badge wad-tone-${tone(user.status)}`}>
-                          {pretty(user.status)}
+                          {tt(pretty(user.status))}
                         </span>
                       </td>
                       <td>{names(user.roles)}</td>
@@ -810,11 +794,11 @@ function CompanyDetailModal({ detail, onClose }) {
               <table className="wad-table">
                 <thead>
                   <tr>
-                    <th>Title</th>
-                    <th>Status</th>
-                    <th>Method</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
+                    <th>{tt("Title")}</th>
+                    <th>{tt("Status")}</th>
+                    <th>{tt("Method")}</th>
+                    <th>{tt("Price")}</th>
+                    <th>{tt("Quantity")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -823,10 +807,10 @@ function CompanyDetailModal({ detail, onClose }) {
                       <td>{listing.title}</td>
                       <td>
                         <span className={`wad-badge wad-tone-${tone(listing.status)}`}>
-                          {pretty(listing.status)}
+                          {tt(pretty(listing.status))}
                         </span>
                       </td>
-                      <td>{pretty(listing.salesMethod)}</td>
+                      <td>{tt(pretty(listing.salesMethod))}</td>
                       <td>{listing.price}</td>
                       <td>{`${listing.availableQuantity} ${listing.unit}`}</td>
                     </tr>
@@ -840,9 +824,9 @@ function CompanyDetailModal({ detail, onClose }) {
               <table className="wad-table">
                 <thead>
                   <tr>
-                    <th>Listing</th>
-                    <th>Auction status</th>
-                    <th>Ends at</th>
+                    <th>{tt("Listing")}</th>
+                    <th>{tt("Auction status")}</th>
+                    <th>{tt("Ends at")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -851,7 +835,7 @@ function CompanyDetailModal({ detail, onClose }) {
                       <td>{listing.title}</td>
                       <td>
                         <span className={`wad-badge wad-tone-${tone(listing.auction.status)}`}>
-                          {pretty(listing.auction.status)}
+                          {tt(pretty(listing.auction.status))}
                         </span>
                       </td>
                       <td>{date(listing.auction.endsAt)}</td>
@@ -935,6 +919,7 @@ function AdminIcon({ name }) {
 }
 
 function Overview({ onNavigate }) {
+  const tt = useAdmT();
   const dash = useApi("/admin/dashboard");
   const listings = useApi("/admin/listings?limit=1");
   const orders = useApi("/admin/orders?limit=1");
@@ -948,7 +933,6 @@ function Overview({ onNavigate }) {
   const listingsCount = Number(listings.data?.total ?? totals?.listings ?? 0);
   const ordersCount = Number(orders.data?.total ?? totals?.orders ?? 0);
   const auctionsCount = Number(totals?.activeAuctions ?? 0);
-  const disputesCount = Number(totals?.openDisputes ?? 0);
 
   const cards = [
     {
@@ -1077,12 +1061,12 @@ function Overview({ onNavigate }) {
         {cards.map((card) => (
           <StatCard
             key={card.key}
-            title={card.title}
-            scope={card.scope}
+            title={tt(card.title)}
+            scope={tt(card.scope)}
             icon={<AdminIcon name={card.icon} />}
             tone={card.tone}
             primaryValue={card.value}
-            subtitle={card.subtitle}
+            subtitle={tt(card.subtitle)}
             available={ready || card.value !== "—"}
             onClick={() => onNavigate(card.target)}
           />
@@ -1097,11 +1081,11 @@ function Overview({ onNavigate }) {
         <section className="db-section db-analyticsMain" aria-label="Platform scale">
           <div className="db-sectionHead">
             <div>
-              <h2 className="db-sectionTitle">Platform &amp; Wallet Snapshot</h2>
-              <p className="db-sectionSub">Users, entities, marketplace volume and SPX balances</p>
+              <h2 className="db-sectionTitle">{tt("Platform & Wallet Snapshot")}</h2>
+              <p className="db-sectionSub">{tt("Users, entities, marketplace volume and SPX balances")}</p>
             </div>
             <button type="button" className="db-textLink" onClick={() => onNavigate("finance")}>
-              Site finance
+              {tt("Site finance")}
               <AdminIcon name="chevron" />
             </button>
           </div>
@@ -1111,7 +1095,7 @@ function Overview({ onNavigate }) {
               return (
                 <div key={item.key} className="wad-barRow">
                   <div className="wad-barHead">
-                    <span>{item.label}</span>
+                    <span>{tt(item.label)}</span>
                     <b>{totals ? item.value : "—"}</b>
                   </div>
                   <div className="wad-barTrack">
@@ -1130,15 +1114,15 @@ function Overview({ onNavigate }) {
           {walletBalances && (
             <div className="wad-walletStrip">
               <div>
-                <span>Available wallet balance</span>
+                <span>{tt("Available wallet balance")}</span>
                 <strong>{walletBalances.available ?? 0} SPX</strong>
               </div>
               <div>
-                <span>Escrow locked</span>
+                <span>{tt("Escrow locked")}</span>
                 <strong>{walletBalances.escrowLocked ?? 0} SPX</strong>
               </div>
               <div>
-                <span>Total SPX purchased</span>
+                <span>{tt("Total SPX purchased")}</span>
                 <strong>{dash.data?.totalSpxPurchased ?? 0} SPX</strong>
               </div>
             </div>
@@ -1148,8 +1132,8 @@ function Overview({ onNavigate }) {
         <section className="db-section db-analyticsMid" aria-label="Operations summary">
           <div className="db-sectionHead">
             <div>
-              <h2 className="db-sectionTitle">Operations Queue</h2>
-              <p className="db-sectionSub">Quick jump to pending tasks</p>
+              <h2 className="db-sectionTitle">{tt("Operations Queue")}</h2>
+              <p className="db-sectionSub">{tt("Quick jump to pending tasks")}</p>
             </div>
           </div>
           <ul className="db-tiles">
@@ -1163,7 +1147,7 @@ function Overview({ onNavigate }) {
                   <span className="db-tileIcon">
                     <AdminIcon name={row.icon} />
                   </span>
-                  <span className="db-tileLabel">{row.label}</span>
+                  <span className="db-tileLabel">{tt(row.label)}</span>
                   <span className="db-tileValue">
                     <strong className={row.value > 0 ? "wad-hot" : undefined}>
                       {row.value ?? "—"}
@@ -1178,8 +1162,8 @@ function Overview({ onNavigate }) {
         <section className="db-section db-fill db-analyticsSide" aria-label="Platform distribution">
           <div className="db-sectionHead">
             <div>
-              <h2 className="db-sectionTitle">Platform Mix</h2>
-              <p className="db-sectionSub">Marketplace share</p>
+              <h2 className="db-sectionTitle">{tt("Platform Mix")}</h2>
+              <p className="db-sectionSub">{tt("Marketplace share")}</p>
             </div>
           </div>
           <div className="bikia-donutBody">
@@ -1211,7 +1195,7 @@ function Overview({ onNavigate }) {
                   {donutTotal}
                 </text>
                 <text x="90" y="106" textAnchor="middle" className="bikia-donutLabel">
-                  Platform
+                  {tt("Platform")}
                 </text>
               </svg>
             </div>
@@ -1221,7 +1205,7 @@ function Overview({ onNavigate }) {
                 return (
                   <li key={seg.key}>
                     <i style={{ background: seg.color }} aria-hidden="true" />
-                    <span className="bikia-donutName">{seg.label}</span>
+                    <span className="bikia-donutName">{tt(seg.label)}</span>
                     <b>{seg.value}</b>
                     <span className="bikia-donutPct">{pct}%</span>
                   </li>
@@ -1236,11 +1220,11 @@ function Overview({ onNavigate }) {
         <section className="db-tableCard db-bottomMain" aria-label="Needs attention">
           <div className="db-tableHead">
             <div>
-              <h3 className="db-tableTitle">Needs attention</h3>
-              <p className="db-tableSub">Pending moderation, disputes &amp; escrow queues</p>
+              <h3 className="db-tableTitle">{tt("Needs attention")}</h3>
+              <p className="db-tableSub">{tt("Pending moderation, disputes & escrow queues")}</p>
             </div>
             <button type="button" className="db-textLink" onClick={() => onNavigate("reports")}>
-              View reports
+              {tt("View reports")}
               <AdminIcon name="chevron" />
             </button>
           </div>
@@ -1249,10 +1233,10 @@ function Overview({ onNavigate }) {
               <table className="db-table">
                 <thead>
                   <tr>
-                    <th scope="col">Queue</th>
-                    <th scope="col">Count</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Action</th>
+                    <th scope="col">{tt("Queue")}</th>
+                    <th scope="col">{tt("Count")}</th>
+                    <th scope="col">{tt("Status")}</th>
+                    <th scope="col">{tt("Action")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1260,7 +1244,7 @@ function Overview({ onNavigate }) {
                     <tr key={row.key}>
                       <td>
                         <div className="db-tableItem">
-                          <span className="db-tableItemName">{row.label}</span>
+                          <span className="db-tableItemName">{tt(row.label)}</span>
                         </div>
                       </td>
                       <td>
@@ -1271,7 +1255,7 @@ function Overview({ onNavigate }) {
                           className="db-statusPill"
                           data-tone={Number(row.value) > 0 ? "warning" : "success"}
                         >
-                          {Number(row.value) > 0 ? "Action needed" : "Clear"}
+                          {Number(row.value) > 0 ? tt("Action needed") : tt("Clear")}
                         </span>
                       </td>
                       <td>
@@ -1280,7 +1264,7 @@ function Overview({ onNavigate }) {
                           className="db-textLink"
                           onClick={() => onNavigate(row.target)}
                         >
-                          Review
+                          {tt("Review")}
                           <AdminIcon name="chevron" />
                         </button>
                       </td>
@@ -1295,13 +1279,13 @@ function Overview({ onNavigate }) {
         <section className="db-section db-fill db-bottomSide" aria-label="Recent platform activity">
           <div className="db-sectionHead">
             <div>
-              <h2 className="db-sectionTitle">Recent platform activity</h2>
-              <p className="db-sectionSub">Latest administrative events</p>
+              <h2 className="db-sectionTitle">{tt("Recent platform activity")}</h2>
+              <p className="db-sectionSub">{tt("Latest administrative events")}</p>
             </div>
           </div>
           <Status loading={dash.loading} error={dash.error} onRetry={dash.reload}>
             {recentActivity.length === 0 ? (
-              <Empty>No recent activity.</Empty>
+              <Empty>{tt("No recent activity.")}</Empty>
             ) : (
               <ul className="db-activityList">
                 {recentActivity.slice(0, 7).map((entry) => (
@@ -1310,7 +1294,7 @@ function Overview({ onNavigate }) {
                       <AdminIcon name="reports" />
                     </span>
                     <div className="db-activityBody">
-                      <p className="db-activityTitle">{pretty(entry.action)}</p>
+                      <p className="db-activityTitle">{tt(pretty(entry.action))}</p>
                       <p className="db-activityMeta">
                         {entry.resourceType}
                         {entry.actor?.name ? ` · ${entry.actor.name}` : ""}
@@ -1329,11 +1313,12 @@ function Overview({ onNavigate }) {
 }
 
 function Reports() {
+  const tt = useAdmT();
   const dash = useApi("/admin/dashboard");
   const totals = dash.data?.totals;
   const stat = (title, value, tone) => (
     <StatCard
-      title={title}
+      title={tt(title)}
       value={value ?? "—"}
       tone={tone}
       available={value != null}
@@ -1342,7 +1327,7 @@ function Reports() {
   return (
     <>
       <Status loading={dash.loading} error={dash.error} onRetry={dash.reload}>
-        <h3 className="wad-groupTitle">Accounts and marketplace</h3>
+        <h3 className="wad-groupTitle">{tt("Accounts and marketplace")}</h3>
         <div className="wad-stats">
           {stat("Active users", totals?.activeUsers, "green")}
           {stat("Pending verification", totals?.pendingVerification, "gold")}
@@ -1355,7 +1340,7 @@ function Reports() {
           )}
           {stat("Open disputes", totals?.openDisputes, "red")}
         </div>
-        <h3 className="wad-groupTitle">Wallets</h3>
+        <h3 className="wad-groupTitle">{tt("Wallets")}</h3>
         <div className="wad-stats">
           {stat(
             "Wallet balance available",
@@ -1390,6 +1375,7 @@ function Reports() {
 }
 
 function PlatformWallet() {
+  const tt = useAdmT();
   const wallet = useApi("/coin-purchases/wallet");
   const data = wallet.data;
   const transactions = data?.recentTransactions ?? [];
@@ -1398,19 +1384,19 @@ function PlatformWallet() {
     <Status loading={wallet.loading} error={wallet.error} onRetry={wallet.reload}>
       <div className="wad-stats">
         <StatCard
-          title="Available balance"
+          title={tt("Available balance")}
           value={data?.availableBalance ?? "0"}
           tone="green"
           available
         />
         <StatCard
-          title="Reserved (escrow / deposits)"
+          title={tt("Reserved (escrow / deposits)")}
           value={data?.reservedBalance ?? "0"}
           tone="gold"
           available
         />
         <StatCard
-          title="Currency"
+          title={tt("Currency")}
           value={data?.currency ?? "SPX"}
           tone="teal"
           available
@@ -1418,16 +1404,16 @@ function PlatformWallet() {
       </div>
       <section className="seller-panel wad-panel">
         <div className="wad-panelHead">
-          <h2>Recent transactions</h2>
+          <h2>{tt("Recent transactions")}</h2>
         </div>
         {transactions.length === 0 ? (
-          <Empty>No transactions yet.</Empty>
+          <Empty>{tt("No transactions yet.")}</Empty>
         ) : (
           <ul className="wad-feed">
             {transactions.map((tx) => (
               <li key={tx.id}>
                 <div>
-                  <strong>{pretty(tx.type)}</strong>
+                  <strong>{tt(pretty(tx.type))}</strong>
                   <span className="wad-muted">{tx.description ?? ""}</span>
                 </div>
                 <span className="wad-muted">
@@ -1444,18 +1430,19 @@ function PlatformWallet() {
 }
 
 function SiteFinance() {
+  const tt = useAdmT();
   const finance = useApi("/admin/finance");
   const data = finance.data;
   const earnings = data?.earnings;
   const escrow = data?.escrow;
   const fees = data?.recentFees ?? [];
   const stat = (title, value, tone) => (
-    <StatCard title={title} value={value ?? "—"} tone={tone} available={value != null} />
+    <StatCard title={tt(title)} value={value ?? "—"} tone={tone} available={value != null} />
   );
 
   return (
     <Status loading={finance.loading} error={finance.error} onRetry={finance.reload}>
-      <h3 className="wad-groupTitle">Site earnings</h3>
+      <h3 className="wad-groupTitle">{tt("Site earnings")}</h3>
       <div className="wad-stats">
         {stat("Order commission (10%)", earnings?.orderCommission, "green")}
         {stat("Transfer fees (1%)", earnings?.transferFees, "teal")}
@@ -1463,7 +1450,7 @@ function SiteFinance() {
         {stat("Commissioned orders", earnings?.orderCommissionCount, "violet")}
         {stat("Charged transfers", earnings?.transferFeesCount, "indigo")}
       </div>
-      <h3 className="wad-groupTitle">Money held until shipping completes</h3>
+      <h3 className="wad-groupTitle">{tt("Money held until shipping completes")}</h3>
       <div className="wad-stats">
         {stat("Locked escrow balance", escrow?.lockedBalance, "gold")}
         {stat("Orders holding escrow", escrow?.ordersCount, "amber")}
@@ -1471,16 +1458,16 @@ function SiteFinance() {
       </div>
       <section className="seller-panel wad-panel">
         <div className="wad-panelHead">
-          <h2>Recent site fees</h2>
+          <h2>{tt("Recent site fees")}</h2>
         </div>
         {fees.length === 0 ? (
-          <Empty>No site fees collected yet.</Empty>
+          <Empty>{tt("No site fees collected yet.")}</Empty>
         ) : (
           <ul className="wad-feed">
             {fees.map((fee) => (
               <li key={fee.id}>
                 <div>
-                  <strong>{pretty(fee.type)}</strong>
+                  <strong>{tt(pretty(fee.type))}</strong>
                   <span className="wad-muted">
                     {fee.order?.listing?.title ?? fee.description ?? ""}
                   </span>
@@ -1493,6 +1480,197 @@ function SiteFinance() {
         )}
       </section>
     </Status>
+  );
+}
+
+const NTF_FILTERS = ["all", "unread", "read"];
+const NTF_PAGE = 20;
+
+function AdminNotifications() {
+  const tt = useAdmT();
+  const [page, setPage] = useState(1);
+  const [items, setItems] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [readCount, setReadCount] = useState(0);
+  const [filter, setFilter] = useState("all");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState("");
+
+  const load = async (targetPage, replace) => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await get(
+        `/admin/notifications?page=${targetPage}&limit=${NTF_PAGE}`,
+      );
+      const list = res?.items ?? [];
+      setItems((prev) => (replace ? list : [...prev, ...list]));
+      setTotal(res?.total ?? res?.totalCount ?? 0);
+      setUnreadCount(res?.unreadCount ?? 0);
+      setReadCount(res?.readCount ?? 0);
+      setPage(targetPage);
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    load(1, true);
+  }, []);
+
+  const visible = items.filter((n) =>
+    filter === "all" ? true : filter === "unread" ? !n.readAt : Boolean(n.readAt),
+  );
+  const counts = { all: total, unread: unreadCount, read: readCount };
+
+  const markRead = async (id) => {
+    setBusy(id);
+    setError("");
+    try {
+      await patch(`/admin/notifications/${id}/read`, {});
+      setItems((prev) =>
+        prev.map((n) =>
+          n.id === id ? { ...n, readAt: n.readAt ?? new Date().toISOString() } : n,
+        ),
+      );
+      setUnreadCount((c) => Math.max(0, c - 1));
+      setReadCount((c) => c + 1);
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const markAll = async () => {
+    setBusy("all");
+    setError("");
+    try {
+      await patch("/admin/notifications/read-all", {});
+      await load(1, true);
+      setBusy("");
+    } catch (err) {
+      setError(errorText(err));
+      setBusy("");
+    }
+  };
+
+  const remove = async (id) => {
+    if (!window.confirm(tt("Delete this notification?"))) return;
+    setBusy(id);
+    setError("");
+    try {
+      await del(`/admin/notifications/${id}`);
+      setItems((prev) => prev.filter((n) => n.id !== id));
+      setTotal((c) => Math.max(0, c - 1));
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setBusy("");
+    }
+  };
+
+  return (
+    <section className="seller-panel wad-panel wad-ntf">
+      <div className="wad-panelHead">
+        <h2>{tt("Notifications")}</h2>
+        <div className="wad-ntfHeadActions">
+          <span className="wad-ntfUnread">
+            {unreadCount} {tt("unread")}
+          </span>
+          <button
+            type="button"
+            className="wad-btn"
+            disabled={!unreadCount || busy === "all"}
+            onClick={markAll}
+          >
+            {tt("Mark all as read")}
+          </button>
+        </div>
+      </div>
+
+      <div className="wad-ntfFilters" role="tablist" aria-label={tt("Notifications")}>
+        {NTF_FILTERS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            aria-selected={filter === value}
+            className={filter === value ? "wad-ntfFilter wad-ntfFilterOn" : "wad-ntfFilter"}
+            onClick={() => setFilter(value)}
+          >
+            {tt(value === "all" ? "All" : value === "unread" ? "Unread" : "Read")}{" "}
+            <span>{counts[value]}</span>
+          </button>
+        ))}
+      </div>
+
+      {error && <ErrorBox message={error} />}
+
+      <Status loading={loading && items.length === 0} error={null}>
+        {visible.length === 0 ? (
+          <Empty>{tt("No notifications yet.")}</Empty>
+        ) : (
+          <ul className="wad-ntfList">
+            {visible.map((n) => {
+              const unread = !n.readAt;
+              return (
+                <li
+                  key={n.id}
+                  className="wad-ntfItem"
+                  data-unread={unread || undefined}
+                >
+                  <div className="wad-ntfMain">
+                    <div className="wad-ntfText">
+                      <strong>{tt(pretty(n.type))}</strong>
+                      {n.message && <span>{n.message}</span>}
+                      <time dateTime={n.createdAt}>{date(n.createdAt)}</time>
+                    </div>
+                    {unread && <span className="wad-ntfNew">{tt("New")}</span>}
+                  </div>
+                  <div className="wad-ntfActions">
+                    {unread && (
+                      <button
+                        type="button"
+                        className="wad-btn"
+                        disabled={busy === n.id}
+                        onClick={() => markRead(n.id)}
+                      >
+                        {tt("Mark as read")}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="wad-btn wad-ntfDelete"
+                      disabled={busy === n.id}
+                      onClick={() => remove(n.id)}
+                    >
+                      {tt("Delete")}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {items.length < total && (
+          <div className="wad-ntfMore">
+            <button
+              type="button"
+              className="wad-btn"
+              disabled={loading}
+              onClick={() => load(page + 1, false)}
+            >
+              {loading ? tt("Loading…") : tt("Load more")}
+            </button>
+          </div>
+        )}
+      </Status>
+    </section>
   );
 }
 
@@ -1509,6 +1687,7 @@ const VERIFICATION_TABS = [
 
 
 function DocumentCard({ label, doc, companyId }) {
+  const tt = useAdmT();
   const [open, setOpen] = useState(false);
   const [preview, setPreview] = useState(null);
   const [busy, setBusy] = useState("");
@@ -1525,8 +1704,8 @@ function DocumentCard({ label, doc, companyId }) {
   if (!doc) {
     return (
       <div className="wad-docCard">
-        <h3>{label}</h3>
-        <p className="wad-muted">This document was not submitted.</p>
+        <h3>{tt(label)}</h3>
+        <p className="wad-muted">{tt("This document was not submitted.")}</p>
       </div>
     );
   }
@@ -1595,19 +1774,21 @@ function DocumentCard({ label, doc, companyId }) {
   return (
     <div className="wad-docCard">
       <div className="wad-docHead">
-        <h3>{label}</h3>
+        <h3>{tt(label)}</h3>
         <span className={`wad-badge wad-tone-${tone(doc.status)}`}>
-          {pretty(doc.status)}
+          {tt(pretty(doc.status))}
         </span>
       </div>
       <p className="wad-muted">
-        Submitted {date(doc.createdAt)}
-        {doc.reviewedAt ? ` · Reviewed ${date(doc.reviewedAt)}` : ""}
+        {tt("Submitted")} {date(doc.createdAt)}
+        {doc.reviewedAt ? ` · ${tt("Reviewed")} ${date(doc.reviewedAt)}` : ""}
       </p>
       {doc.reviewNotes && (
-        <p className="wad-docNote">Reason: {doc.reviewNotes}</p>
+        <p className="wad-docNote">
+          {tt("Reason")}: {doc.reviewNotes}
+        </p>
       )}
-      {docError && <p className="wad-docNote">{docError}</p>}
+      {docError && <p className="wad-docNote">{tt(docError)}</p>}
       <div className="wad-docActions">
         <button
           type="button"
@@ -1616,7 +1797,11 @@ function DocumentCard({ label, doc, companyId }) {
           disabled={Boolean(busy)}
           onClick={togglePreview}
         >
-          {busy === "preview" ? "Loading…" : open ? "Hide preview" : "Preview"}
+          {busy === "preview"
+            ? tt("Loading…")
+            : open
+              ? tt("Hide preview")
+              : tt("Preview")}
         </button>
         <button
           type="button"
@@ -1624,7 +1809,7 @@ function DocumentCard({ label, doc, companyId }) {
           disabled={Boolean(busy)}
           onClick={openInNewTab}
         >
-          {busy === "open" ? "Opening…" : "Open in new tab"}
+          {busy === "open" ? tt("Opening…") : tt("Open in new tab")}
         </button>
         <button
           type="button"
@@ -1632,7 +1817,7 @@ function DocumentCard({ label, doc, companyId }) {
           disabled={Boolean(busy)}
           onClick={download}
         >
-          {busy === "download" ? "Downloading…" : "Download"}
+          {busy === "download" ? tt("Downloading…") : tt("Download")}
         </button>
       </div>
       {open && preview && (
@@ -1640,13 +1825,13 @@ function DocumentCard({ label, doc, companyId }) {
           <iframe
             className="wad-docFrame"
             src={preview.url}
-            title={`${label} preview`}
+            title={`${tt(label)} ${tt("preview")}`}
           />
         ) : (
           <img
             className="wad-docImage"
             src={preview.url}
-            alt={`${label} preview`}
+            alt={`${tt(label)} ${tt("preview")}`}
           />
         )
       )}
@@ -1655,6 +1840,7 @@ function DocumentCard({ label, doc, companyId }) {
 }
 
 function VerificationDetail({ companyId, onBack }) {
+  const tt = useAdmT();
   const {
     data: company,
     loading,
@@ -1708,9 +1894,9 @@ function VerificationDetail({ companyId, onBack }) {
   return (
     <section className="seller-panel wad-panel">
       <div className="wad-panelHead">
-        <h2>{company?.name ?? "Company verification"}</h2>
+        <h2>{company?.name ?? tt("Company verification")}</h2>
         <button type="button" className="wad-btn" onClick={onBack}>
-          Back to requests
+          {tt("Back to requests")}
         </button>
       </div>
 
@@ -1719,32 +1905,32 @@ function VerificationDetail({ companyId, onBack }) {
           <>
             <dl className="wad-facts">
               <div>
-                <dt>Verification</dt>
+                <dt>{tt("Verification")}</dt>
                 <dd>
                   <span
                     className={`wad-badge wad-tone-${tone(company.verificationStatus)}`}
                   >
-                    {pretty(company.verificationStatus)}
+                    {tt(pretty(company.verificationStatus))}
                   </span>
                 </dd>
               </div>
               <div>
-                <dt>Email</dt>
+                <dt>{tt("Email")}</dt>
                 <dd>{company.email ?? "—"}</dd>
               </div>
               <div>
-                <dt>Phone</dt>
+                <dt>{tt("Phone")}</dt>
                 <dd>{company.phone ?? "—"}</dd>
               </div>
               <div>
-                <dt>Location</dt>
+                <dt>{tt("Location")}</dt>
                 <dd>
                   {[company.city, company.country].filter(Boolean).join(", ") ||
                     "—"}
                 </dd>
               </div>
               <div>
-                <dt>Owner</dt>
+                <dt>{tt("Owner")}</dt>
                 <dd>{owners || "—"}</dd>
               </div>
             </dl>
@@ -1760,15 +1946,16 @@ function VerificationDetail({ companyId, onBack }) {
             {!pending && (
               <p className="wad-muted">
                 {company.verificationStatus === "NOT_SUBMITTED"
-                  ? "This company has not submitted documents."
-                  : "This request has already been reviewed."}
+                  ? tt("This company has not submitted documents.")
+                  : tt("This request has already been reviewed.")}
               </p>
             )}
 
             {pending && !complete && (
               <p className="wad-muted">
-                Both documents must be submitted before this request can be
-                approved.
+                {tt(
+                  "Both documents must be submitted before this request can be approved.",
+                )}
               </p>
             )}
 
@@ -1780,7 +1967,7 @@ function VerificationDetail({ companyId, onBack }) {
                   disabled={busy || !complete}
                   onClick={() => chooseMode("approve")}
                 >
-                  Approve
+                  {tt("Approve")}
                 </button>
                 <button
                   type="button"
@@ -1788,17 +1975,14 @@ function VerificationDetail({ companyId, onBack }) {
                   disabled={busy}
                   onClick={() => chooseMode("reject")}
                 >
-                  Reject
+                  {tt("Reject")}
                 </button>
               </div>
             )}
 
             {pending && mode === "approve" && (
               <div className="wad-decision wad-decisionBox">
-                <p>
-                  Approve this company? Its owner will receive the verified
-                  badge.
-                </p>
+                <p>{tt("Approve this company? Its owner will receive the verified badge.")}</p>
                 <div className="wad-decision">
                   <button
                     type="button"
@@ -1806,7 +1990,7 @@ function VerificationDetail({ companyId, onBack }) {
                     disabled={busy}
                     onClick={() => decide("APPROVE")}
                   >
-                    {busy ? "Approving…" : "Confirm approval"}
+                    {busy ? tt("Approving…") : tt("Confirm approval")}
                   </button>
                   <button
                     type="button"
@@ -1814,7 +1998,7 @@ function VerificationDetail({ companyId, onBack }) {
                     disabled={busy}
                     onClick={() => chooseMode(null)}
                   >
-                    Cancel
+                    {tt("Cancel")}
                   </button>
                 </div>
               </div>
@@ -1823,7 +2007,7 @@ function VerificationDetail({ companyId, onBack }) {
             {pending && mode === "reject" && (
               <div className="wad-decision wad-decisionBox">
                 <label className="wad-reasonField">
-                  <span>Reason for rejection (shown to the company owner)</span>
+                  <span>{tt("Reason for rejection (shown to the company owner)")}</span>
                   <textarea
                     value={reason}
                     maxLength={1000}
@@ -1839,7 +2023,7 @@ function VerificationDetail({ companyId, onBack }) {
                     disabled={busy || !reason.trim()}
                     onClick={() => decide("REJECT")}
                   >
-                    {busy ? "Rejecting…" : "Confirm rejection"}
+                    {busy ? tt("Rejecting…") : tt("Confirm rejection")}
                   </button>
                   <button
                     type="button"
@@ -1847,7 +2031,7 @@ function VerificationDetail({ companyId, onBack }) {
                     disabled={busy}
                     onClick={() => chooseMode(null)}
                   >
-                    Cancel
+                    {tt("Cancel")}
                   </button>
                 </div>
               </div>
@@ -1860,6 +2044,7 @@ function VerificationDetail({ companyId, onBack }) {
 }
 
 function VerificationReview() {
+  const tt = useAdmT();
   const [tab, setTab] = useState("PENDING");
   const [selected, setSelected] = useState(null);
   const [version, setVersion] = useState(0);
@@ -1888,7 +2073,7 @@ function VerificationReview() {
             className={`wad-btn${tab === value ? " wad-btn-primary" : ""}`}
             onClick={() => setTab(value)}
           >
-            {label}
+            {tt(label)}
           </button>
         ))}
       </div>
@@ -1939,6 +2124,7 @@ function buildAdminContent({
   language,
   onThemeChange,
   onLanguageChange,
+  tt = (s) => s,
 } = {}) {
   return {
     overview: <Overview onNavigate={onNavigate ?? (() => {})} />,
@@ -2015,7 +2201,7 @@ function buildAdminContent({
                   label: "Remove",
                   run: () =>
                     post(`/admin/listings/${row.id}/remove`, {
-                      reason: askReason("Reason for removing this listing:"),
+                      reason: askReason(tt("Reason for removing this listing:")),
                     }),
                 },
               ]
@@ -2087,7 +2273,7 @@ function buildAdminContent({
                   label: "Cancel",
                   run: () =>
                     post(`/admin/auctions/${row.id}/cancel`, {
-                      reason: askReason("Reason for cancelling this auction:"),
+                      reason: askReason(tt("Reason for cancelling this auction:")),
                     }),
                 },
               ]
@@ -2152,7 +2338,7 @@ function buildAdminContent({
                     post(`/admin/disputes/${row.id}/resolve`, {
                       resolution: "SELLER_RELEASE",
                       reason: askReason(
-                        "Reason for releasing funds to the seller:",
+                        tt("Reason for releasing funds to the seller:"),
                       ),
                     }),
                 },
@@ -2161,7 +2347,7 @@ function buildAdminContent({
                   run: () =>
                     post(`/admin/disputes/${row.id}/resolve`, {
                       resolution: "BUYER_REFUND",
-                      reason: askReason("Reason for refunding the buyer:"),
+                      reason: askReason(tt("Reason for refunding the buyer:")),
                     }),
                 },
               ]
@@ -2170,32 +2356,7 @@ function buildAdminContent({
         emptyText="No disputes found."
       />
     ),
-    notifications: (
-      <ListSection
-        title="Notifications"
-        path="/admin/notifications"
-        filters={[
-          { name: "unreadOnly", label: "Unread only", options: ["true"] },
-        ]}
-        columns={[
-          ["type", "Title"],
-          ["message", "Message"],
-          ["createdAt", "Date", (r) => date(r.createdAt)],
-          ["status", "Status", (r) => (r.readAt ? "READ" : "UNREAD")],
-        ]}
-        actions={(row) =>
-          row.readAt
-            ? []
-            : [
-                {
-                  label: "Mark as read",
-                  run: () => patch(`/admin/notifications/${row.id}/read`, {}),
-                },
-              ]
-        }
-        emptyText="No notifications."
-      />
-    ),
+    notifications: <AdminNotifications />,
     reports: <Reports />,
     finance: <SiteFinance />,
     wallet: <PlatformWallet />,
@@ -2225,6 +2386,7 @@ export default function WebsiteAdminDashboard({
   onLanguageChange,
 }) {
   const prefs = usePreferences();
+  const tt = useAdmT();
   const resolvedT = t ?? prefs.t;
   const resolvedTheme = theme ?? prefs.theme;
   const resolvedLanguage = language ?? prefs.lang;
@@ -2241,6 +2403,7 @@ export default function WebsiteAdminDashboard({
     language: resolvedLanguage,
     onThemeChange: resolvedThemeChange,
     onLanguageChange: resolvedLangChange,
+    tt,
   });
 
   return (
@@ -2256,7 +2419,7 @@ export default function WebsiteAdminDashboard({
       <div className="db-root">
         <header className="db-header">
           <div className="db-titleRow">
-            <AdminTitle title={title} />
+            <AdminTitle title={tt(title)} />
             <RoleBadge t={resolvedT} role="PLATFORM_ADMIN" />
           </div>
           <div className="db-headerActions">
@@ -2264,7 +2427,6 @@ export default function WebsiteAdminDashboard({
             <ThemeToggle />
           </div>
         </header>
-        {INFO[active] && <p className="wad-intro">{INFO[active]}</p>}
         {content[active]}
       </div>
     </AdminDockShell>

@@ -7,7 +7,7 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 const DEFAULT_CONDITIONS = ["new", "used", "scrap"];
 const DEFAULT_PRICE_MAX = 500000;
 
-const LISTING_INCLUDE = {
+export const LISTING_INCLUDE = {
   category: {
     select: {
       id: true,
@@ -55,7 +55,7 @@ function formatSpecifications(specs) {
   return "";
 }
 
-function serializeListing(listing) {
+export function serializeListing(listing) {
   const media = Array.isArray(listing.media) ? listing.media : [];
   const availableQuantity = Number(listing.availableQuantity ?? 0);
   const totalQuantity = Number(listing.totalQuantity ?? availableQuantity);

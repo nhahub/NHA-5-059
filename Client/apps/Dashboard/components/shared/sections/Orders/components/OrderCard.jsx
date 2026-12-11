@@ -3,7 +3,7 @@ import Field from './Field';
 import Thumb from './Thumb';
 import { SHIP_ALL, SHIP_STEPS, TONES, clock } from '../constants';
 
-// One order row. Rendered only for records passed in via props.
+
 export default function OrderCard({ order: o, tab, now, s, money, date, onAccept, onDecline, onCancelAwaiting, onShip, onDetails }) {
   return (
     <li className="so-card">

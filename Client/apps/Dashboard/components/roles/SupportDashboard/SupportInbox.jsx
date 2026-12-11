@@ -190,7 +190,7 @@ export default function SupportInbox({ language = 'en' }) {
     }
   }, [focusTicketId, tickets, loading, selectedId]);
 
-  // Socket.io: join the ticket room and listen for live updates.
+
   useEffect(() => {
     let disposed = false;
     let sock = null;

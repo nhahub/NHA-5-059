@@ -1,7 +1,7 @@
 'use client';
 
 import { Choice, Field, Select, TextArea, TextInput } from '../../listings/create/CreateFields';
-import { MATERIAL_CONDITIONS, errorText, isOtherCategory } from '@/lib/listings/create';
+import { MATERIAL_CONDITIONS, categoryLabel, errorText, isOtherCategory } from '@/lib/listings/create';
 import { LIMITS } from '@/lib/auctions/create';
 import s from '../../listings/create/CreateListing.module.css';
 import AuctionPhotos from './AuctionPhotos';
@@ -21,7 +21,7 @@ export default function StepMaterial({ form, set, errors, t, categories = [] }) 
         <Select id="auc-category" value={form.category} onChange={(value) => set({ category: value, customCategory: isOtherCategory(value, categories) ? form.customCategory : '', }) } error={e('category')} placeholder={t('listings.new.select')}>
           {categories.map((item) => (
             <option key={item.id} value={item.id}>
-              {item.name}
+              {categoryLabel(item, t)}
             </option>
           ))}
         </Select>

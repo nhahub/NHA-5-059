@@ -166,13 +166,13 @@
   gap: 90px;
   max-width: var(--shell-max, 1360px);
   margin: 0 auto;
-  padding: calc(var(--nav-h, 64px) + 22px) var(--page-margin, 24px) 96px;
+  padding: 86px var(--page-margin, 24px) 96px;
 }
 
 .sidebar {
   position: sticky;
   top: 94px;
-  max-height: calc(100vh - 116px);
+  max-height: 700px;
   overflow: auto;
   padding: 0 4px 12px 0;
   scrollbar-width: thin;
@@ -286,6 +286,10 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes float { to { transform: translate3d(0, 18px, 0) rotate(4deg); } }
+
+@media (max-height: 820px) {
+  .sidebar { max-height: 560px; }
+}
 
 @media (max-width: 860px) {
   .heroOrb { inset-block-start: 18%; inset-inline-end: 8%; opacity: .45; }

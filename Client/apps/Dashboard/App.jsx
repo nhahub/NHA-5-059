@@ -41,7 +41,7 @@ const ROLE_DASHBOARDS = {
 
 const SHARED_SECTIONS = ['overview', 'favourites', 'messages', 'notifications', 'profile', 'settings'];
 
-// Frontend-only pages (mock data + local state) shown for every role in this dashboard.
+
 const ADMIN_PAGES = ['favourites', 'addresses', 'notifications'];
 
 const MIGRATED_SECTIONS = ['orders', 'delivery', 'messages'];

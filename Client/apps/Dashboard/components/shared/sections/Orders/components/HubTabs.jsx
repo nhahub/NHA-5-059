@@ -1,4 +1,4 @@
-// "My purchases" / "Seller orders" switch (top pill tabs).
+
 export default function HubTabs({ view, onChange, labels }) {
   return (
     <div className="so-tabs" role="tablist" style={{ marginBlockStart: 18 }}>

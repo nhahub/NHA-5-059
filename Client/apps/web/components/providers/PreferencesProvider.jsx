@@ -45,9 +45,12 @@ export function PreferencesProvider({ initialLang, initialTheme, children }) {
     }
     try {
       const transition = document.startViewTransition(apply);
-      if (origin && Number.isFinite(origin.x) && Number.isFinite(origin.y)) {
-        const { x, y } = origin;
-        const reach = Math.max(
+      const point =
+        origin && Number.isFinite(origin.x) && Number.isFinite(origin.y)
+          ? origin
+          : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      const { x, y } = point;
+      const reach = Math.max(
           Math.hypot(x, y),
           Math.hypot(window.innerWidth - x, y),
           Math.hypot(x, window.innerHeight - y),
@@ -63,7 +66,6 @@ export function PreferencesProvider({ initialLang, initialTheme, children }) {
             ),
           )
           .catch(() => {});
-      }
     } catch {
       apply();
     }

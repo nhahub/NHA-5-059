@@ -1,6 +1,6 @@
 'use client';
 
-import { MATERIAL_CATEGORIES, isOtherCategory, unitLabel, unitShort } from '@/lib/listings/create';
+import { MATERIAL_CATEGORIES, categoryLabel, isOtherCategory, unitLabel, unitShort } from '@/lib/listings/create';
 import s from './CreateListing.module.css';
 
 function Section({ title, onEdit, editLabel, children }) {
@@ -30,11 +30,11 @@ export default function StepReview({ form, t, lang, onEdit, categories = [] }) {
   const fixed = form.quantityMode === 'fixed';
   const num = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 3 });
   const isOther = isOtherCategory(form.category, categories);
-  const foundCategory = categories.find((c) => c.id === form.category)?.name;
+  const foundCategory = categories.find((c) => c.id === form.category);
   const fallbackCategory = MATERIAL_CATEGORIES.includes(form.category)
     ? t(`listings.cat.${form.category}`)
     : form.category;
-  const categoryName = isOther ? null : (foundCategory ?? fallbackCategory);
+  const categoryName = isOther ? null : (foundCategory ? categoryLabel(foundCategory, t) : fallbackCategory);
 
   return (
     <div className={s.review}>

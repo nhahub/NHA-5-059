@@ -539,7 +539,8 @@
 .rangeTrack,
 .rangeFill {
     position: absolute;
-    top: calc(50% - 3px);
+    top: 50%;
+    transform: translateY(-50%);
     height: 6px;
     border-radius: 999px;
     pointer-events: none;
@@ -810,7 +811,8 @@
 
 .camMenu {
     position: absolute;
-    top: calc(100% + 6px);
+    top: 100%;
+    margin-top: 6px;
     inset-inline-end: 0;
     z-index: 60;
     display: grid;
@@ -932,7 +934,8 @@
 
 .micError {
     position: absolute;
-    top: calc(100% + 6px);
+    top: 100%;
+    margin-top: 6px;
     inset-inline-end: 0;
     z-index: 20;
     width: max-content;
@@ -954,8 +957,6 @@
 
     .sidePanel {
         width: 100%;
-        max-height: calc(100vh - var(--nav-h, 64px) - 24px);
-        max-height: calc(100dvh - var(--nav-h, 64px) - 24px);
     }
 
     .fActions {
@@ -1093,9 +1094,10 @@
     }
 
     .camMenu {
-        max-width: calc(100vw - 32px);
+        max-width: 340px;
     }
 }
+
 
 @media (max-width: 479px) {
     .search {
@@ -1131,6 +1133,10 @@
 
     .radioRowInline {
         gap: 4px 12px;
+    }
+
+    .camMenu {
+        max-width: 280px;
     }
 }
 

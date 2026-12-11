@@ -5,6 +5,8 @@ import { initials } from '../sections/Profile/Profile';
 import RoleBadge from '../RoleBadge/RoleBadge';
 import './Header.css';
 
+const EMPTY_SETTINGS = {};
+
 const SETTINGS_SECTIONS = [
   { key: 'appearance', titleKey: 'dash.settings.section.appearance' },
 ];
@@ -323,13 +325,13 @@ export function SettingsSection({
   theme,
   language,
   role,
-  settings = {},
+  settings = EMPTY_SETTINGS,
   canEditBusiness = false,
   onThemeChange,
   onLanguageChange,
   onSave,
 }) {
-  const [activeSection, setActiveSection] = useState('appearance');
+  const [activeSection] = useState('appearance');
   const [savedSettings, setSavedSettings] = useState(settings);
   const [avatarSrc, setAvatarSrc] = useState(settings?.account?.avatar ?? settings?.account?.photo ?? '');
   const [avatarFile, setAvatarFile] = useState(null);
@@ -339,8 +341,6 @@ export function SettingsSection({
   const photoInput = useRef(null);
   const active = SETTINGS_SECTIONS.find((section) => section.key === activeSection) ?? SETTINGS_SECTIONS[0];
   const values = savedSettings[activeSection] ?? {};
-  const readOnlyBusiness = activeSection === 'business' && !canEditBusiness;
-  const canSave = !readOnlyBusiness && !saving;
 
   useEffect(() => {
     setSavedSettings(settings);

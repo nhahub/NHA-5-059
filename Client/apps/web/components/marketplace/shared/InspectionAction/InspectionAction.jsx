@@ -17,7 +17,7 @@ function inspectionLabel(t, inspection) {
   return t('listings.preview');
 }
 
-export default function InspectionAction({ title, inspection, onRequest, targetType = 'listing' }) {
+export default function InspectionAction({ title, inspection, onRequest, targetType = 'listing', buttonClassName }) {
   const { t } = usePreferences();
   const gate = useLoginGate();
   const vgate = useVerificationGate();
@@ -92,7 +92,13 @@ export default function InspectionAction({ title, inspection, onRequest, targetT
 
   return (
     <div className={styles.root}>
-      <FlairButton type="button" className={`${styles.button} ${hasInspection ? styles.active : ''}`} onClick={openInspection}>
+      <FlairButton
+        type="button"
+        className={targetType === 'auction'
+          ? styles.buttonAuction
+          : buttonClassName ?? `${styles.button} ${hasInspection ? styles.active : ''}`}
+        onClick={openInspection}
+      >
         {inspectionLabel(t, currentInspection)}
       </FlairButton>
       {open && createPortal(

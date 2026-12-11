@@ -43,7 +43,7 @@ export default function LiveToast({ id, type = 'info', title, message, action, d
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   const pause = () => {

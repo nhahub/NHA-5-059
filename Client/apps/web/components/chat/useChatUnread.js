@@ -16,9 +16,7 @@ export function useChatUnread(enabled = true) {
       const items = Array.isArray(response?.data) ? response.data : [];
       const total = items.reduce((sum, conversation) => sum + Math.max(0, Number(conversation.unreadCount ?? 0)), 0);
       setUnread(total);
-    } catch {
-      // keep last known count
-    }
+    } catch {}
   }, []);
 
   useEffect(() => {

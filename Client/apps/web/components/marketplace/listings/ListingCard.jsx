@@ -1,54 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CONDITIONS } from '@bikia/catalog/listings';
-import { FAVORITES_EVENT, readFavorites, writeFavorites } from '@/lib/listings/favorites';
-import { useLoginGate } from '@/components/auth/LoginGate';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import FavoriteButton from '@/components/marketplace/shared/FavoriteButton';
 import FlairButton from '@bikia/ui/FlairButton';
 import { logAction } from '@/lib/log';
 import styles from './listings.module.css';
-
-function FavoriteButton({ listing, label, removeLabel }) {
-  const gate = useLoginGate();
-  const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    const sync = () => setSaved(readFavorites().some((item) => String(item.id) === String(listing.id)));
-    sync();
-    window.addEventListener(FAVORITES_EVENT, sync);
-    window.addEventListener('bikia-auth-change', sync);
-    window.addEventListener('storage', sync);
-    return () => {
-      window.removeEventListener(FAVORITES_EVENT, sync);
-      window.removeEventListener('bikia-auth-change', sync);
-      window.removeEventListener('storage', sync);
-    };
-  }, [listing.id]);
-
-  const toggle = () => {
-    if (gate && !gate.requireLogin('favorite')) return;
-    const favorites = readFavorites();
-    const exists = favorites.some((item) => String(item.id) === String(listing.id));
-    const next = exists
-      ? favorites.filter((item) => String(item.id) !== String(listing.id))
-      : [...favorites, listing];
-    writeFavorites(next);
-    logAction(exists ? 'listings.favoriteRemove' : 'listings.favoriteAdd', {
-      id: String(listing.id),
-      title: listing.title,
-    });
-  };
-
-  return (
-    <FlairButton type="button" className={styles.favoriteButton} aria-label={saved ? removeLabel : label} aria-pressed={saved} onClick={toggle}>
-      <svg viewBox="0 0 24 24" width="16" height="16" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-      </svg>
-    </FlairButton>
-  );
-}
 
 function titleCase(str) {
   return String(str ?? '')
@@ -67,7 +25,7 @@ const conditionLabel = (t, condition) => {
   return titleCase(raw);
 };
 
-export default function ListingCard({ listing, labels }) {
+export default function ListingCard({ listing, labels, footer }) {
   const { t, lang } = usePreferences();
   const isAr = lang === 'ar';
   const typeKey = String(listing.type ?? '').toLowerCase() === 'dynamic' ? 'dynamic' : 'fixed';
@@ -114,7 +72,7 @@ export default function ListingCard({ listing, labels }) {
             </span>
           </div>
 
-          <FavoriteButton listing={listing} label={labels.favorite} removeLabel={labels.removeFavorite} />
+          <FavoriteButton item={listing} />
           <span className={styles.cardStatus}>{t('listings.status.published')}</span>
         </div>
 
@@ -148,17 +106,19 @@ export default function ListingCard({ listing, labels }) {
           </div>
         </div>
 
-        <footer className={styles.cardFooter}>
-          <span className={styles.cardFootMeta}>
-            {condition}
-            {minOrder && <span className={styles.cardFootSub}>{minOrder}</span>}
-          </span>
-          {listing.href && (
-            <FlairButton href={listing.href} className={styles.ctaBtn} onClick={() => logAction('listings.viewDetails', { id: String(listing.id), title: listing.title })}>
-              {t('listings.viewDetails')}
-            </FlairButton>
-          )}
-        </footer>
+        {footer ?? (
+          <footer className={styles.cardFooter}>
+            <span className={styles.cardFootMeta}>
+              {condition}
+              {minOrder && <span className={styles.cardFootSub}>{minOrder}</span>}
+            </span>
+            {listing.href && (
+              <FlairButton href={listing.href} className={styles.ctaBtn} onClick={() => logAction('listings.viewDetails', { id: String(listing.id), title: listing.title })}>
+                {t('listings.viewDetails')}
+              </FlairButton>
+            )}
+          </footer>
+        )}
       </article>
     </li>
   );

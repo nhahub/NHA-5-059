@@ -1,17 +1,9 @@
-﻿
-/* Website admin dashboard */
 
-.wad-intro {
-  margin: 0;
-  color: var(--mut);
-  font-size: 14px;
-  line-height: 1.5;
-  max-width: 70ch;
-}
+/* Website admin dashboard */
 
 .wad-overview {
   display: grid;
-  gap: clamp(20px, 2.4vw, 28px);
+  gap: 28px;
 }
 
 .wad-stats {
@@ -126,7 +118,7 @@
   display: grid;
   gap: 16px;
   align-content: start;
-  padding: clamp(18px, 2.2vw, 24px);
+  padding: 24px;
   border: 1px solid var(--card-border, var(--line));
   border-radius: 20px;
   background: var(--card);
@@ -445,6 +437,14 @@
 }
 
 @media (max-width: 900px) {
+  .wad-overview {
+    gap: 20px;
+  }
+
+  .wad-panel {
+    padding: 18px;
+  }
+
   .wad-split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -642,4 +642,173 @@ a.wad-btn {
   border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
   border-radius: 18px;
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+}
+
+.wad-ntfHeadActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.wad-ntfUnread {
+  color: var(--neon);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wad-ntfFilters {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.wad-ntfFilter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--mut);
+  cursor: pointer;
+  white-space: nowrap;
+  font: inherit;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.wad-ntfFilter::after {
+  position: absolute;
+  inset-inline: 0.75rem;
+  inset-block-end: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--neon);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.wad-ntfFilter:hover {
+  color: var(--ink-strong, var(--ink));
+  background: color-mix(in srgb, var(--neon) 5%, transparent);
+}
+.wad-ntfFilter:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: -2px;
+}
+.wad-ntfFilterOn {
+  background: color-mix(in srgb, var(--neon) 9%, transparent);
+  color: var(--neon);
+}
+.wad-ntfFilterOn::after {
+  transform: scaleX(1);
+}
+.wad-ntfFilter span {
+  color: var(--mut);
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+}
+.wad-ntfList {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wad-ntfItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--field-bg-soft, transparent);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.wad-ntfItem[data-unread] {
+  border-inline-start: 3px solid var(--neon);
+  background: color-mix(in srgb, var(--neon) 4%, var(--field-bg-soft, transparent));
+}
+.wad-ntfMain {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+.wad-ntfText {
+  display: grid;
+  gap: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.wad-ntfText strong {
+  color: var(--neon);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.wad-ntfText > span,
+.wad-ntfText time {
+  color: var(--mut);
+  line-height: 1.55;
+}
+.wad-ntfText time {
+  font-size: 0.82rem;
+}
+.wad-ntfNew {
+  flex: none;
+  align-self: flex-start;
+  margin-block-start: 0.15rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: color-mix(in srgb, var(--neon) 15%, transparent);
+  color: var(--neon);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.wad-ntfActions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+.wad-ntfDelete {
+  color: #df696e;
+  border-color: color-mix(in srgb, #df696e 42%, var(--line));
+}
+.wad-ntfDelete:hover:not(:disabled) {
+  border-color: #df696e;
+  background: color-mix(in srgb, #df696e 12%, transparent);
+}
+.wad-ntfMore {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+@media (hover: hover) {
+  .wad-ntfItem:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--neon) 32%, var(--line));
+  }
+}
+@media (max-width: 640px) {
+  .wad-ntfItem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wad-ntfActions {
+    justify-content: flex-end;
+  }
+}
+
+[data-theme="light"] .wad-ntfText > span,
+[data-theme="light"] .wad-ntfText time,
+[data-theme="light"] .wad-ntfFilter,
+[data-theme="light"] .wad-ntfFilter span {
+  color: color-mix(in srgb, var(--ink-strong, #001D39) 72%, var(--mut));
+}
+[data-theme="light"] .wad-ntfItem {
+  border-color: color-mix(in srgb, var(--ink-strong, #001D39) 14%, var(--line));
 }

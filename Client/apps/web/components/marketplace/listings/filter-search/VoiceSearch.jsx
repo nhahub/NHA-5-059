@@ -77,7 +77,7 @@ export default function VoiceSearch({ labels }) {
   useEffect(() => () => {
     if (recorderRef.current?.state === 'recording') recorderRef.current.stop();
     release();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   const stop = () => {
@@ -131,7 +131,7 @@ export default function VoiceSearch({ labels }) {
     if (!SpeechRec) return;
     try {
       const rec = new SpeechRec();
-      rec.lang = 'ar-EG';
+      rec.lang = lang === 'en' ? 'en-US' : 'ar-EG';
       rec.interimResults = true;
       rec.continuous = true;
 

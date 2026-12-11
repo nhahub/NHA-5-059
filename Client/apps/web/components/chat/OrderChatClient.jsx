@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { getConversation, sendChatMessage } from "@/api/chats";
 import { getSocket } from "@/lib/socket";
@@ -18,6 +19,7 @@ const REFRESH_MS = 8000;
 
 export default function OrderChatClient({ orderId, onBack, fillViewport = false }) {
   const { t, lang } = usePreferences();
+  const router = useRouter();
   const [state, setState] = useState({ loading: true, conversation: null, error: "" });
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
@@ -247,6 +249,15 @@ export default function OrderChatClient({ orderId, onBack, fillViewport = false 
             <span className={styles.status}>
               {conversation.isOpen ? t("chat.open") : t("chat.closedLabel")}
             </span>
+            <button
+              type="button"
+              className={styles.closeChatBtn}
+              onClick={onBack ?? (() => router.push("/dashboard/chats"))}
+              aria-label={t("chat.close")}
+              title={t("chat.close")}
+            >
+              <Icon name="close" size={16} />
+            </button>
           </header>
 
           <div className="ch-messages sup-inboxMessages" role="log" aria-live="polite" ref={messagesRef}>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { nextBid } from '@bikia/catalog/auctions';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
+import FavoriteButton from '@/components/marketplace/shared/FavoriteButton';
 import styles from './auctions.module.css';
 
 const pad = (v) => String(v).padStart(2, '0');
@@ -16,7 +17,7 @@ function compactRemaining(ms, isAr) {
   return isAr ? `${pad(hours)}س ${pad(mins)}د` : `${pad(hours)}h ${pad(mins)}m`;
 }
 
-export default function AuctionCard({ auction, state, endsOn }) {
+export default function AuctionCard({ auction, state, endsOn, actions = null }) {
   const { t, lang } = usePreferences();
   const isAr = lang === 'ar';
   const [left, setLeft] = useState(null);
@@ -40,7 +41,7 @@ export default function AuctionCard({ auction, state, endsOn }) {
     return Number(value).toLocaleString(isAr ? 'ar-EG' : 'en-US');
   };
 
-  const href = `/auctions/${auction.id}`;
+  const href = auction.href ?? `/auctions/${auction.id}`;
   const listingPublished = !auction.listingStatus || auction.listingStatus === 'PUBLISHED';
   const bidsCount = Number(auction.bids ?? 0) || 0;
   const bidsText = isAr
@@ -94,6 +95,8 @@ export default function AuctionCard({ auction, state, endsOn }) {
           <span className={styles.fixedPill}>FIXED</span>
         </div>
 
+        <FavoriteButton item={auction} kind="auction" />
+
         {listingPublished && (
           <span className={`${styles.timeBadge} ${state === 'ended' ? styles.timeBadgeEnded : ''}`}>
             {timeChip}
@@ -140,12 +143,16 @@ export default function AuctionCard({ auction, state, endsOn }) {
             {isAr ? 'الحد' : 'Min'} {money(nextBid(auction))} SPX
           </span>
         </span>
-        <Link href={href} className={styles.ctaBtn}>
-          <span>{ctaLabel}</span>
-          <svg className={styles.ctaArrow} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </Link>
+        {actions ? (
+          <span className={styles.cardActions}>{actions}</span>
+        ) : (
+          <Link href={href} className={styles.ctaBtn}>
+            <span>{ctaLabel}</span>
+            <svg className={styles.ctaArrow} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        )}
       </footer>
     </article>
   );

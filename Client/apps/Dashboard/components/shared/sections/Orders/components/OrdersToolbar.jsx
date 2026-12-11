@@ -1,6 +1,6 @@
 import { STATUS_OPTIONS } from '../constants';
 
-// Search + Status filter (+ Type filter on "Awaiting Payment") + results counter.
+
 export default function OrdersToolbar({ tab, query, onQuery, status, onStatus, kind, onKind, total, s }) {
   return (
     <div className="so-toolbar">

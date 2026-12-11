@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { getSessionUser } from '@/lib/auth/client';
 import FlairButton from '@bikia/ui/FlairButton';
 import { getMyPreviews, previewRequestToInspection } from '@/api/previews';
+import FavoriteButton from '@/components/marketplace/shared/FavoriteButton';
 import ListingActions from './ListingActions';
 import ListingGallery from './ListingGallery';
 import styles from './ListingDetails.module.css';
@@ -41,14 +41,6 @@ function buildDetails(t, listing) {
   return rows.filter(([, value]) => value);
 }
 
-function getInitials(name) {
-  return String(name || 'BK')
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('') || 'BK';
-}
 
 export default function ListingDetails({ listing }) {
   const { t } = usePreferences();
@@ -89,7 +81,7 @@ export default function ListingDetails({ listing }) {
   return (
     <main className={styles.page}>
       <div className={styles.container}>
-        {/* Breadcrumb & Status Bar */}
+        { }
         <nav aria-label="Breadcrumb" className={styles.breadcrumbBar}>
           <div className={styles.breadcrumbLeft}>
             <FlairButton href="/listings" className={styles.backBtn}>
@@ -105,9 +97,9 @@ export default function ListingDetails({ listing }) {
           </div>
         </nav>
 
-        {/* Two-Column Detail Grid */}
+        { }
         <div className={styles.layout}>
-          {/* Left Column */}
+          { }
           <div className={styles.leftCol}>
             <ListingGallery
               key={listing.id}
@@ -117,10 +109,11 @@ export default function ListingDetails({ listing }) {
               labels={galleryLabels}
             />
 
-            {/* Title & Description */}
+            { }
             <section className={styles.card}>
               <div className={styles.titleBlock}>
                 <h1 className={styles.title}>{listing.title}</h1>
+                <FavoriteButton item={listing} inline />
                 <div className={styles.metaRow}>
                   {sellerLocation && (
                     <span className={styles.metaItem}>
@@ -145,7 +138,7 @@ export default function ListingDetails({ listing }) {
               {listing.description && <p className={styles.descriptionText}>{listing.description}</p>}
             </section>
 
-            {/* Technical Specifications */}
+            { }
             {(details.length > 0 || listing.specification || listing.storageRequirements || listing.defects || listing.quantityNotes) && (
               <section className={styles.card}>
                 <h2 className={styles.sectionTitle}>{t('listings.new.f.specification')}</h2>
@@ -201,7 +194,7 @@ export default function ListingDetails({ listing }) {
 
           </div>
 
-          {/* Right Column: Sticky Purchase Request Panel */}
+          { }
           <aside className={styles.stickyCol} aria-label={listing.title}>
             <ListingActions listing={listing} viewerInspection={viewerInspection} />
           </aside>

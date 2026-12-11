@@ -876,6 +876,9 @@
     isolation: isolate;
     overflow: hidden;
     display: grid;
+    /* the column may never outgrow the card — otherwise the centred content
+       (heading + stacked buttons) sticks out and gets clipped on small phones */
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 16px;
     max-width: 1200px;
@@ -1116,6 +1119,19 @@
         max-width: none;
     }
 
+    .cta {
+        padding: 64px 24px;
+        border-radius: 28px;
+    }
+
+    .cta h2 {
+        font-size: 40px;
+    }
+
+    .cta p {
+        font-size: 17px;
+    }
+
     .ctaActions {
         width: 100%;
         flex-direction: column;
@@ -1123,6 +1139,22 @@
 
     .footBar {
         flex-direction: column;
+    }
+}
+
+/* very narrow phones: the CTA card keeps its copy and buttons inside the card */
+@media (max-width: 400px) {
+    .cta {
+        padding: 52px 18px;
+        border-radius: 22px;
+    }
+
+    .cta h2 {
+        font-size: 32px;
+    }
+
+    .cta p {
+        font-size: 16px;
     }
 }
 

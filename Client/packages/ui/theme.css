@@ -1,4 +1,4 @@
-/* start theme */
+﻿/* start theme */
 
 :root,
 [data-theme="dark"],
@@ -24,6 +24,7 @@
     --line: rgba(148, 163, 184, .14);
     --ink: #E2E8F0;
     --mut: #94A3B8;
+    --muted: var(--mut);
     --g: #4E8EA2;
     --neon: #6EB2DE;
     --neon-soft: #B5CEE3;
@@ -44,6 +45,9 @@
     --err: #F28B7D;
     --ink-strong: #F1F5F9;
     --ink-soft: #CBD5E1;
+    --active-bg: color-mix(in srgb, var(--accent2) 14%, var(--card));
+    --active-line: color-mix(in srgb, var(--accent2) 32%, transparent);
+    --active-ink: var(--ink-strong);
     --icon: #8FA3BA;
     --panel-a: #1D2532;
     --panel-b: #161C26;
@@ -117,7 +121,7 @@
     --r-xl: 20px;
     --r-full: 9999px;
     --shell-max: 1360px;
-    --page-margin: clamp(24px, 3vw, 44px);
+    --page-margin: 44px;
     --nav-h: 64px;
     --dur-state: 120ms;
     --ease-state: ease-out;
@@ -154,10 +158,11 @@
     --line: rgba(15, 45, 78, .11);
     --ink: #13253B;
     --mut: #53687E;
+    --muted: var(--mut);
     --g: #0A0E14;
     --neon: #0A0E14;
     --neon-soft: #3B668F;
-    --neon-fill: #0A0E14;
+    --neon-fill: #001D39;
     --neon-fill-ink: #FFFFFF;
     --neon-rgb: 10, 14, 20;
     --neon-soft-rgb: 59, 102, 143;
@@ -174,6 +179,9 @@
     --err: #C83222;
     --ink-strong: #0A1B30;
     --ink-soft: #1E3550;
+    --active-bg: color-mix(in srgb, #9A5B06 10%, #ffffff);
+    --active-line: color-mix(in srgb, #9A5B06 30%, transparent);
+    --active-ink: var(--ink-strong);
     --icon: #4A6480;
     --ph: #73889E;
     --panel-a: #FFFFFF;
@@ -247,7 +255,7 @@
     --r-xl: 20px;
     --r-full: 9999px;
     --shell-max: 1360px;
-    --page-margin: clamp(24px, 3vw, 44px);
+    --page-margin: 44px;
     --nav-h: 64px;
     --dur-state: 120ms;
     --ease-state: ease-out;
@@ -258,5 +266,19 @@
     --info-bg: #BDD8E9;
     --dock-ink: #0D1D29;
     --dock-mut: #394856;
+}
+
+@media (max-width: 1200px) {
+    :root,
+    [data-theme="light"] {
+        --page-margin: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root,
+    [data-theme="light"] {
+        --page-margin: 24px;
+    }
 }
 /* end theme */

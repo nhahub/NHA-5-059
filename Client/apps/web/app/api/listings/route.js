@@ -26,8 +26,5 @@ export async function POST(request) {
   }
 
   const passthrough = [400, 401, 403, 413, 422].includes(result.status);
-  return fail(
-    passthrough ? result.status : 502,
-    backendMessage(result.data, 'The listing could not be created.'),
-  );
+  return fail(passthrough ? result.status : 502, backendMessage(result.data, 'The listing could not be created.'));
 }

@@ -80,10 +80,12 @@ function notificationMatchesLocation(notification, pathname, params) {
 
   if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
     const section = href.match(/[?&]section=([^&]+)/)?.[1];
+    const page = href.match(/^\/(listings|auctions|companies)(?:\/|$)/)?.[1];
+    const effectiveSection = section ?? PAGE_TO_SECTION[page];
     const orderParam = href.match(/[?&]order=([^&]+)/)?.[1];
     const currentSection = params.get('section');
     const currentOrder = params.get('order');
-    if (!currentSection || section !== currentSection) return false;
+    if (!currentSection || effectiveSection !== currentSection) return false;
     if (currentOrder) {
       return Boolean(orderParam && sameResource(decodeURIComponent(orderParam), notification?.resourceId));
     }

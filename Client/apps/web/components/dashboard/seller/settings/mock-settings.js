@@ -1,15 +1,42 @@
-// Frontend-only starting values for Seller Settings (kept local to this section).
 export const INITIAL_SETTINGS = {
-  account: { fullName: 'Ahmed Salem', username: 'ahmed.salem', email: 'ahmed.salem@example.com', phone: '+20 100 555 0142', avatar: null },
+  account: {
+    fullName: 'Ahmed Salem',
+    username: 'ahmed.salem',
+    email: 'ahmed.salem@example.com',
+    phone: '+20 100 555 0142',
+    avatar: null,
+  },
   business: {
-    company: 'Salem Industrial Supplies', description: 'Surplus machinery, tools and industrial materials sourced from factories across Egypt.',
-    type: 'company', address: '27 Industrial Zone, 10th of Ramadan City', email: 'sales@salem-supplies.example', phone: '+20 155 010 2030', website: '', logo: null,
+    company: 'Salem Industrial Supplies',
+    description: 'Surplus machinery, tools and industrial materials sourced from factories across Egypt.',
+    type: 'company',
+    address: '27 Industrial Zone, 10th of Ramadan City',
+    email: 'sales@salem-supplies.example',
+    phone: '+20 155 010 2030',
+    website: '',
+    logo: null,
   },
   security: { twoFactor: false, method: 'app', loginAlerts: true, remember: true, timeout: '60' },
-  notifications: { newOrder: true, request: true, auction: true, payment: true, shipping: true, messages: false, email: true, inApp: true },
+  notifications: {
+    newOrder: true,
+    request: true,
+    auction: true,
+    payment: true,
+    shipping: true,
+    messages: false,
+    email: true,
+    inApp: true,
+  },
   shipping: {
-    address: '27 Industrial Zone, 10th of Ramadan City', city: 'Sharqia', contact: 'Ahmed Salem', phone: '+20 100 555 0142',
-    handling: '2', standard: true, express: false, pickup: true, packNote: '',
+    address: '27 Industrial Zone, 10th of Ramadan City',
+    city: 'Sharqia',
+    contact: 'Ahmed Salem',
+    phone: '+20 100 555 0142',
+    handling: '2',
+    standard: true,
+    express: false,
+    pickup: true,
+    packNote: '',
   },
   payment: { schedule: 'weekly', payNotifs: true, receipts: true },
   appearance: { density: 'comfortable', perPage: '20' },
@@ -19,7 +46,6 @@ export const INITIAL_SETTINGS = {
 const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const phone = /^\+?[0-9\s-]{8,16}$/;
 
-// Each validator returns { field: errorKey } (empty object = valid).
 export const VALIDATORS = {
   account: (v) => ({
     ...(v.fullName.trim().length < 2 && { fullName: 'e_name' }),

@@ -7,6 +7,7 @@ import {
   MATERIAL_CONDITIONS,
   MATERIAL_SPECS,
   VIDEO_TYPES,
+  categoryLabel,
   errorText,
   isOtherCategory,
 } from '@/lib/listings/create';
@@ -217,7 +218,7 @@ export default function StepMaterial(props) {
         <Select id="lc-category" value={form.category} onChange={(v) => set({ category: v, specification: '', customCategory: isOtherCategory(v, categories) ? form.customCategory : '', }) } error={e('category') || categoriesError} placeholder={t('listings.new.select')}>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.name}
+              {categoryLabel(c, t)}
             </option>
           ))}
         </Select>

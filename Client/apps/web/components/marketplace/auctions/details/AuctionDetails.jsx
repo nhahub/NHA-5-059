@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
   auctionOutcome,
@@ -16,6 +15,7 @@ import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { getSessionUser } from '@/lib/auth/client';
 import FlairButton from '@bikia/ui/FlairButton';
 import { getMyPreviews, previewRequestToInspection } from '@/api/previews';
+import FavoriteButton from '@/components/marketplace/shared/FavoriteButton';
 import AuctionBidAction from './AuctionBidAction';
 import AuctionInspectionAction from './AuctionInspectionAction';
 import AuctionSettlementAction from './AuctionSettlementAction';
@@ -159,6 +159,7 @@ export default function AuctionDetails({ auction }) {
         <div className={styles.detailBody}>
           <span className={sharedStyles.cat}>{auction.category}</span>
           <h1 className={sharedStyles.title}>{auction.title}</h1>
+          <FavoriteButton item={auction} kind="auction" inline />
           <p className={styles.detailMeta}>
             {auction.location} · {auction.quantity} {auction.unit}
           </p>

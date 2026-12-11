@@ -53,13 +53,14 @@ function normalizeRole(roles = []) {
 }
 
 export default function DashboardHomeClient() {
-  const [role, setRole] = useState('SELLER');
+  const [role, setRole] = useState(null);
 
   useEffect(() => {
     const payload = tokenPayload(getAccessToken());
-    const nextRole = normalizeRole(payload?.roles);
-    if (nextRole && nextRole !== 'SELLER') setRole(nextRole);
+    setRole(normalizeRole(payload?.roles));
   }, []);
+
+  if (!role) return <DashboardOverviewSkeleton />;
 
   return (
     <Suspense fallback={<DashboardOverviewSkeleton />}>

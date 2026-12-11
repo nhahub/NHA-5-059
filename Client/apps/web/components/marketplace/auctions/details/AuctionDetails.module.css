@@ -136,7 +136,7 @@
 .detailActions {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
 }
 
@@ -241,7 +241,13 @@
     }
 
     .detailActions {
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .detailActions > * {
+        flex: none;
+        width: 100%;
     }
 }
 /* end b2b auction details */

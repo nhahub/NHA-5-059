@@ -1,6 +1,8 @@
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api').replace(/\/+$/, '');
 const TOKEN_STORAGE_KEY = 'bikia_access_token';
 let refreshInFlight = null;
+let refreshRejectedAt = 0;
+const REFRESH_REJECT_COOLDOWN_MS = 30_000;
 
 function decodeTokenExp(token) {
   try {
@@ -58,6 +60,7 @@ export function clearAccessToken() {
 export async function refreshAccessToken() {
   if (typeof window === 'undefined') return null;
   if (refreshInFlight) return refreshInFlight;
+  if (Date.now() - refreshRejectedAt < REFRESH_REJECT_COOLDOWN_MS) return null;
 
   refreshInFlight = (async () => {
     const endpoints = ['/api/auth/refresh-token', `${API_BASE_URL}/auth/refresh-token`];
@@ -78,6 +81,7 @@ export async function refreshAccessToken() {
         const payload = await response.json().catch(() => ({}));
         const newToken = payload?.accessToken ?? payload?.data?.accessToken;
         if (typeof newToken === 'string' && newToken) {
+          refreshRejectedAt = 0;
           setAccessToken(newToken);
           return newToken;
         }
@@ -85,7 +89,10 @@ export async function refreshAccessToken() {
         transientFailure = true;
       }
     }
-    if (rejected && !transientFailure) clearAccessToken();
+    if (rejected && !transientFailure) {
+      refreshRejectedAt = Date.now();
+      clearAccessToken();
+    }
     return null;
   })().finally(() => {
     refreshInFlight = null;

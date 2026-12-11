@@ -9,6 +9,8 @@ const ACTION_PATHS = {
   bid: 'bids',
   pay: 'pay',
   'accept-offer': 'pay',
+  cancel: 'cancel',
+  archive: 'archive',
 };
 
 function errorCodeFromMessage(message) {
@@ -44,6 +46,7 @@ function invalidAction() {
 
 function actionPayload(payload) {
   if (payload.action === 'bid') return { amount: Number(payload.amount) };
+  if (payload.action === 'archive') return { archived: payload.archived !== false };
   if ((payload.action === 'pay' || payload.action === 'accept-offer') && typeof payload.addressId === 'string') {
     return { addressId: payload.addressId };
   }

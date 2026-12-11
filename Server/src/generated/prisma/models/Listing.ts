@@ -416,6 +416,7 @@ export type ListingWhereInput = {
   auction?: Prisma.XOR<Prisma.AuctionNullableScalarRelationFilter, Prisma.AuctionWhereInput> | null
   orders?: Prisma.OrderListRelationFilter
   inspectionRequests?: Prisma.InspectionRequestListRelationFilter
+  favorites?: Prisma.FavoriteListRelationFilter
 }
 
 export type ListingOrderByWithRelationInput = {
@@ -458,6 +459,7 @@ export type ListingOrderByWithRelationInput = {
   auction?: Prisma.AuctionOrderByWithRelationInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   inspectionRequests?: Prisma.InspectionRequestOrderByRelationAggregateInput
+  favorites?: Prisma.FavoriteOrderByRelationAggregateInput
 }
 
 export type ListingWhereUniqueInput = Prisma.AtLeast<{
@@ -503,6 +505,7 @@ export type ListingWhereUniqueInput = Prisma.AtLeast<{
   auction?: Prisma.XOR<Prisma.AuctionNullableScalarRelationFilter, Prisma.AuctionWhereInput> | null
   orders?: Prisma.OrderListRelationFilter
   inspectionRequests?: Prisma.InspectionRequestListRelationFilter
+  favorites?: Prisma.FavoriteListRelationFilter
 }, "id">
 
 export type ListingOrderByWithAggregationInput = {
@@ -609,6 +612,7 @@ export type ListingCreateInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateInput = {
@@ -647,6 +651,7 @@ export type ListingUncheckedCreateInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingUpdateInput = {
@@ -685,6 +690,7 @@ export type ListingUpdateInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateInput = {
@@ -723,6 +729,7 @@ export type ListingUncheckedUpdateInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateManyInput = {
@@ -1249,6 +1256,22 @@ export type ListingUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ListingScalarWhereInput | Prisma.ListingScalarWhereInput[]
 }
 
+export type ListingCreateNestedOneWithoutFavoritesInput = {
+  create?: Prisma.XOR<Prisma.ListingCreateWithoutFavoritesInput, Prisma.ListingUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.ListingCreateOrConnectWithoutFavoritesInput
+  connect?: Prisma.ListingWhereUniqueInput
+}
+
+export type ListingUpdateOneWithoutFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.ListingCreateWithoutFavoritesInput, Prisma.ListingUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.ListingCreateOrConnectWithoutFavoritesInput
+  upsert?: Prisma.ListingUpsertWithoutFavoritesInput
+  disconnect?: Prisma.ListingWhereInput | boolean
+  delete?: Prisma.ListingWhereInput | boolean
+  connect?: Prisma.ListingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ListingUpdateToOneWithWhereWithoutFavoritesInput, Prisma.ListingUpdateWithoutFavoritesInput>, Prisma.ListingUncheckedUpdateWithoutFavoritesInput>
+}
+
 export type ListingCreateWithoutCompanyInput = {
   id?: string
   title: string
@@ -1284,6 +1307,7 @@ export type ListingCreateWithoutCompanyInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutCompanyInput = {
@@ -1321,6 +1345,7 @@ export type ListingUncheckedCreateWithoutCompanyInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutCompanyInput = {
@@ -1417,6 +1442,7 @@ export type ListingCreateWithoutCreatedByInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutCreatedByInput = {
@@ -1454,6 +1480,7 @@ export type ListingUncheckedCreateWithoutCreatedByInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutCreatedByInput = {
@@ -1501,6 +1528,7 @@ export type ListingCreateWithoutManagerInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutManagerInput = {
@@ -1538,6 +1566,7 @@ export type ListingUncheckedCreateWithoutManagerInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutManagerInput = {
@@ -1617,6 +1646,7 @@ export type ListingCreateWithoutAuctionInput = {
   purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutAuctionInput = {
@@ -1654,6 +1684,7 @@ export type ListingUncheckedCreateWithoutAuctionInput = {
   purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutAuctionInput = {
@@ -1707,6 +1738,7 @@ export type ListingUpdateWithoutAuctionInput = {
   purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutAuctionInput = {
@@ -1744,6 +1776,7 @@ export type ListingUncheckedUpdateWithoutAuctionInput = {
   purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutInspectionRequestsInput = {
@@ -1781,6 +1814,7 @@ export type ListingCreateWithoutInspectionRequestsInput = {
   purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutListingInput
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutInspectionRequestsInput = {
@@ -1818,6 +1852,7 @@ export type ListingUncheckedCreateWithoutInspectionRequestsInput = {
   purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutListingInput
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutInspectionRequestsInput = {
@@ -1871,6 +1906,7 @@ export type ListingUpdateWithoutInspectionRequestsInput = {
   purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutListingNestedInput
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutInspectionRequestsInput = {
@@ -1908,6 +1944,7 @@ export type ListingUncheckedUpdateWithoutInspectionRequestsInput = {
   purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutListingNestedInput
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutOrdersInput = {
@@ -1945,6 +1982,7 @@ export type ListingCreateWithoutOrdersInput = {
   purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutListingInput
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutOrdersInput = {
@@ -1982,6 +2020,7 @@ export type ListingUncheckedCreateWithoutOrdersInput = {
   purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutListingInput
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutOrdersInput = {
@@ -2035,6 +2074,7 @@ export type ListingUpdateWithoutOrdersInput = {
   purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutListingNestedInput
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutOrdersInput = {
@@ -2072,6 +2112,7 @@ export type ListingUncheckedUpdateWithoutOrdersInput = {
   purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutListingNestedInput
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutHistoryInput = {
@@ -2109,6 +2150,7 @@ export type ListingCreateWithoutHistoryInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutHistoryInput = {
@@ -2146,6 +2188,7 @@ export type ListingUncheckedCreateWithoutHistoryInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutHistoryInput = {
@@ -2199,6 +2242,7 @@ export type ListingUpdateWithoutHistoryInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutHistoryInput = {
@@ -2236,6 +2280,7 @@ export type ListingUncheckedUpdateWithoutHistoryInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutMediaInput = {
@@ -2273,6 +2318,7 @@ export type ListingCreateWithoutMediaInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutMediaInput = {
@@ -2310,6 +2356,7 @@ export type ListingUncheckedCreateWithoutMediaInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutMediaInput = {
@@ -2363,6 +2410,7 @@ export type ListingUpdateWithoutMediaInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutMediaInput = {
@@ -2400,6 +2448,7 @@ export type ListingUncheckedUpdateWithoutMediaInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutPurchaseRequestsInput = {
@@ -2437,6 +2486,7 @@ export type ListingCreateWithoutPurchaseRequestsInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutPurchaseRequestsInput = {
@@ -2474,6 +2524,7 @@ export type ListingUncheckedCreateWithoutPurchaseRequestsInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutPurchaseRequestsInput = {
@@ -2527,6 +2578,7 @@ export type ListingUpdateWithoutPurchaseRequestsInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutPurchaseRequestsInput = {
@@ -2564,6 +2616,7 @@ export type ListingUncheckedUpdateWithoutPurchaseRequestsInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutDocumentsInput = {
@@ -2601,6 +2654,7 @@ export type ListingCreateWithoutDocumentsInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutDocumentsInput = {
@@ -2638,6 +2692,7 @@ export type ListingUncheckedCreateWithoutDocumentsInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutDocumentsInput = {
@@ -2691,6 +2746,7 @@ export type ListingUpdateWithoutDocumentsInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutDocumentsInput = {
@@ -2728,6 +2784,7 @@ export type ListingUncheckedUpdateWithoutDocumentsInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutReviewsInput = {
@@ -2765,6 +2822,7 @@ export type ListingCreateWithoutReviewsInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutReviewsInput = {
@@ -2802,6 +2860,7 @@ export type ListingUncheckedCreateWithoutReviewsInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutReviewsInput = {
@@ -2855,6 +2914,7 @@ export type ListingUpdateWithoutReviewsInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutReviewsInput = {
@@ -2892,6 +2952,7 @@ export type ListingUncheckedUpdateWithoutReviewsInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateWithoutCategoryInput = {
@@ -2929,6 +2990,7 @@ export type ListingCreateWithoutCategoryInput = {
   auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutListingInput
 }
 
 export type ListingUncheckedCreateWithoutCategoryInput = {
@@ -2966,6 +3028,7 @@ export type ListingUncheckedCreateWithoutCategoryInput = {
   auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutListingInput
 }
 
 export type ListingCreateOrConnectWithoutCategoryInput = {
@@ -2992,6 +3055,174 @@ export type ListingUpdateWithWhereUniqueWithoutCategoryInput = {
 export type ListingUpdateManyWithWhereWithoutCategoryInput = {
   where: Prisma.ListingScalarWhereInput
   data: Prisma.XOR<Prisma.ListingUpdateManyMutationInput, Prisma.ListingUncheckedUpdateManyWithoutCategoryInput>
+}
+
+export type ListingCreateWithoutFavoritesInput = {
+  id?: string
+  title: string
+  description: string
+  type: $Enums.ListingType
+  status?: $Enums.ListingStatus
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  availableQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumOrderQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  unit: string
+  condition: string
+  storageRequirements?: string | null
+  defects?: string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  governorate: string
+  city: string
+  fullAddress: string
+  shippingResponsibility?: $Enums.ShippingResponsibility
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  publishedAt?: Date | string | null
+  reservedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  salesMethod?: $Enums.SalesMethod
+  category: Prisma.MaterialCategoryCreateNestedOneWithoutListingsInput
+  company: Prisma.CompanyCreateNestedOneWithoutListingsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedListingsInput
+  manager?: Prisma.UserCreateNestedOneWithoutManagedListingsInput
+  documents?: Prisma.ListingDocumentCreateNestedManyWithoutListingInput
+  history?: Prisma.ListingHistoryCreateNestedManyWithoutListingInput
+  media?: Prisma.ListingMediaCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ListingReviewCreateNestedManyWithoutListingInput
+  purchaseRequests?: Prisma.PurchaseRequestCreateNestedManyWithoutListingInput
+  auction?: Prisma.AuctionCreateNestedOneWithoutListingInput
+  orders?: Prisma.OrderCreateNestedManyWithoutListingInput
+  inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutListingInput
+}
+
+export type ListingUncheckedCreateWithoutFavoritesInput = {
+  id?: string
+  title: string
+  description: string
+  type: $Enums.ListingType
+  status?: $Enums.ListingStatus
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  availableQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumOrderQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  unit: string
+  condition: string
+  storageRequirements?: string | null
+  defects?: string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  governorate: string
+  city: string
+  fullAddress: string
+  shippingResponsibility?: $Enums.ShippingResponsibility
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  publishedAt?: Date | string | null
+  companyId: string
+  createdById: string
+  managerId?: string | null
+  categoryId: string
+  reservedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  salesMethod?: $Enums.SalesMethod
+  documents?: Prisma.ListingDocumentUncheckedCreateNestedManyWithoutListingInput
+  history?: Prisma.ListingHistoryUncheckedCreateNestedManyWithoutListingInput
+  media?: Prisma.ListingMediaUncheckedCreateNestedManyWithoutListingInput
+  reviews?: Prisma.ListingReviewUncheckedCreateNestedManyWithoutListingInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedCreateNestedManyWithoutListingInput
+  auction?: Prisma.AuctionUncheckedCreateNestedOneWithoutListingInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutListingInput
+  inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutListingInput
+}
+
+export type ListingCreateOrConnectWithoutFavoritesInput = {
+  where: Prisma.ListingWhereUniqueInput
+  create: Prisma.XOR<Prisma.ListingCreateWithoutFavoritesInput, Prisma.ListingUncheckedCreateWithoutFavoritesInput>
+}
+
+export type ListingUpsertWithoutFavoritesInput = {
+  update: Prisma.XOR<Prisma.ListingUpdateWithoutFavoritesInput, Prisma.ListingUncheckedUpdateWithoutFavoritesInput>
+  create: Prisma.XOR<Prisma.ListingCreateWithoutFavoritesInput, Prisma.ListingUncheckedCreateWithoutFavoritesInput>
+  where?: Prisma.ListingWhereInput
+}
+
+export type ListingUpdateToOneWithWhereWithoutFavoritesInput = {
+  where?: Prisma.ListingWhereInput
+  data: Prisma.XOR<Prisma.ListingUpdateWithoutFavoritesInput, Prisma.ListingUncheckedUpdateWithoutFavoritesInput>
+}
+
+export type ListingUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumListingTypeFieldUpdateOperationsInput | $Enums.ListingType
+  status?: Prisma.EnumListingStatusFieldUpdateOperationsInput | $Enums.ListingStatus
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  availableQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumOrderQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  storageRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defects?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  governorate?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  fullAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingResponsibility?: Prisma.EnumShippingResponsibilityFieldUpdateOperationsInput | $Enums.ShippingResponsibility
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reservedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  salesMethod?: Prisma.EnumSalesMethodFieldUpdateOperationsInput | $Enums.SalesMethod
+  category?: Prisma.MaterialCategoryUpdateOneRequiredWithoutListingsNestedInput
+  company?: Prisma.CompanyUpdateOneRequiredWithoutListingsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedListingsNestedInput
+  manager?: Prisma.UserUpdateOneWithoutManagedListingsNestedInput
+  documents?: Prisma.ListingDocumentUpdateManyWithoutListingNestedInput
+  history?: Prisma.ListingHistoryUpdateManyWithoutListingNestedInput
+  media?: Prisma.ListingMediaUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ListingReviewUpdateManyWithoutListingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUpdateManyWithoutListingNestedInput
+  auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
+  inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+}
+
+export type ListingUncheckedUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumListingTypeFieldUpdateOperationsInput | $Enums.ListingType
+  status?: Prisma.EnumListingStatusFieldUpdateOperationsInput | $Enums.ListingStatus
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  availableQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minimumOrderQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  storageRequirements?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defects?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specifications?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  governorate?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  fullAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingResponsibility?: Prisma.EnumShippingResponsibilityFieldUpdateOperationsInput | $Enums.ShippingResponsibility
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  managerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  reservedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  salesMethod?: Prisma.EnumSalesMethodFieldUpdateOperationsInput | $Enums.SalesMethod
+  documents?: Prisma.ListingDocumentUncheckedUpdateManyWithoutListingNestedInput
+  history?: Prisma.ListingHistoryUncheckedUpdateManyWithoutListingNestedInput
+  media?: Prisma.ListingMediaUncheckedUpdateManyWithoutListingNestedInput
+  reviews?: Prisma.ListingReviewUncheckedUpdateManyWithoutListingNestedInput
+  purchaseRequests?: Prisma.PurchaseRequestUncheckedUpdateManyWithoutListingNestedInput
+  auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
+  inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingCreateManyCompanyInput = {
@@ -3058,6 +3289,7 @@ export type ListingUpdateWithoutCompanyInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutCompanyInput = {
@@ -3095,6 +3327,7 @@ export type ListingUncheckedUpdateWithoutCompanyInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateManyWithoutCompanyInput = {
@@ -3219,6 +3452,7 @@ export type ListingUpdateWithoutCreatedByInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutCreatedByInput = {
@@ -3256,6 +3490,7 @@ export type ListingUncheckedUpdateWithoutCreatedByInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateManyWithoutCreatedByInput = {
@@ -3322,6 +3557,7 @@ export type ListingUpdateWithoutManagerInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutManagerInput = {
@@ -3359,6 +3595,7 @@ export type ListingUncheckedUpdateWithoutManagerInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateManyWithoutManagerInput = {
@@ -3454,6 +3691,7 @@ export type ListingUpdateWithoutCategoryInput = {
   auction?: Prisma.AuctionUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateWithoutCategoryInput = {
@@ -3491,6 +3729,7 @@ export type ListingUncheckedUpdateWithoutCategoryInput = {
   auction?: Prisma.AuctionUncheckedUpdateOneWithoutListingNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutListingNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutListingNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutListingNestedInput
 }
 
 export type ListingUncheckedUpdateManyWithoutCategoryInput = {
@@ -3535,6 +3774,7 @@ export type ListingCountOutputType = {
   purchaseRequests: number
   orders: number
   inspectionRequests: number
+  favorites: number
 }
 
 export type ListingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3545,6 +3785,7 @@ export type ListingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   purchaseRequests?: boolean | ListingCountOutputTypeCountPurchaseRequestsArgs
   orders?: boolean | ListingCountOutputTypeCountOrdersArgs
   inspectionRequests?: boolean | ListingCountOutputTypeCountInspectionRequestsArgs
+  favorites?: boolean | ListingCountOutputTypeCountFavoritesArgs
 }
 
 /**
@@ -3606,6 +3847,13 @@ export type ListingCountOutputTypeCountInspectionRequestsArgs<ExtArgs extends ru
   where?: Prisma.InspectionRequestWhereInput
 }
 
+/**
+ * ListingCountOutputType without action
+ */
+export type ListingCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FavoriteWhereInput
+}
+
 
 export type ListingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3647,6 +3895,7 @@ export type ListingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   auction?: boolean | Prisma.Listing$auctionArgs<ExtArgs>
   orders?: boolean | Prisma.Listing$ordersArgs<ExtArgs>
   inspectionRequests?: boolean | Prisma.Listing$inspectionRequestsArgs<ExtArgs>
+  favorites?: boolean | Prisma.Listing$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.ListingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["listing"]>
 
@@ -3762,6 +4011,7 @@ export type ListingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   auction?: boolean | Prisma.Listing$auctionArgs<ExtArgs>
   orders?: boolean | Prisma.Listing$ordersArgs<ExtArgs>
   inspectionRequests?: boolean | Prisma.Listing$inspectionRequestsArgs<ExtArgs>
+  favorites?: boolean | Prisma.Listing$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.ListingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ListingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3792,6 +4042,7 @@ export type $ListingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     auction: Prisma.$AuctionPayload<ExtArgs> | null
     orders: Prisma.$OrderPayload<ExtArgs>[]
     inspectionRequests: Prisma.$InspectionRequestPayload<ExtArgs>[]
+    favorites: Prisma.$FavoritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4227,6 +4478,7 @@ export interface Prisma__ListingClient<T, Null = never, ExtArgs extends runtime.
   auction<T extends Prisma.Listing$auctionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$auctionArgs<ExtArgs>>): Prisma.Prisma__AuctionClient<runtime.Types.Result.GetResult<Prisma.$AuctionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   orders<T extends Prisma.Listing$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inspectionRequests<T extends Prisma.Listing$inspectionRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$inspectionRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InspectionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  favorites<T extends Prisma.Listing$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Listing$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4887,6 +5139,30 @@ export type Listing$inspectionRequestsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.InspectionRequestScalarFieldEnum | Prisma.InspectionRequestScalarFieldEnum[]
+}
+
+/**
+ * Listing.favorites
+ */
+export type Listing$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Favorite
+   */
+  select?: Prisma.FavoriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Favorite
+   */
+  omit?: Prisma.FavoriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FavoriteInclude<ExtArgs> | null
+  where?: Prisma.FavoriteWhereInput
+  orderBy?: Prisma.FavoriteOrderByWithRelationInput | Prisma.FavoriteOrderByWithRelationInput[]
+  cursor?: Prisma.FavoriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FavoriteScalarFieldEnum | Prisma.FavoriteScalarFieldEnum[]
 }
 
 /**

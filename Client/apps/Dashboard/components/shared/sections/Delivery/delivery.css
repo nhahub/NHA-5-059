@@ -125,7 +125,7 @@
 
 .dp-card {
     min-width: 0;
-    padding: clamp(18px, 2.2vw, 24px);
+    padding: 24px;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--card);
@@ -401,8 +401,9 @@
     content: '';
     position: absolute;
     inset-inline-start: 17px;
-    inset-block-start: calc(50% + 18px);
-    block-size: calc(100% - 16px);
+    inset-block-start: 50%;
+    margin-block-start: 18px;
+    block-size: 24px;
     inline-size: 2px;
     background: var(--line);
 }
@@ -542,7 +543,7 @@
     display: grid;
     justify-items: center;
     gap: 8px;
-    padding: clamp(32px, 6vw, 56px) 20px;
+    padding: 56px 20px;
     text-align: center;
     color: var(--mut);
 }
@@ -570,6 +571,8 @@
 }
 
 @media (max-width: 720px) {
+    .dp-card { padding: 18px; }
+    .dp-empty { padding: 32px 20px; }
     .dp-modes,
     .dp-side { grid-template-columns: 1fr; }
 }

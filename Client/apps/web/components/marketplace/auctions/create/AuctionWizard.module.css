@@ -5,9 +5,7 @@
 .group {
     margin: 0;
     color: var(--ink-strong);
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -.2px;
+    font-size: 16px;
 }
 
 .group {
@@ -18,12 +16,8 @@
 
 /* start photos */
 .drop {
-    padding-block: 30px;
-    transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
-}
-
-.drop:hover {
-    transform: translateY(-1px);
+    padding-block: 26px;
+    transition: border-color .2s ease, background-color .2s ease;
 }
 
 .dropIcon {
@@ -66,9 +60,9 @@
 
 /* start reserve */
 .reserve {
-    padding: 20px;
+    padding: 18px;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 18px;
     background: var(--field-bg-soft);
     transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
 }
@@ -111,10 +105,9 @@
     align-items: center;
     min-height: 22px;
     padding: 0 10px;
-    border: 1px solid color-mix(in srgb, var(--neon) 40%, transparent);
+    border: 1px solid var(--field-line);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--neon) 8%, transparent);
-    color: var(--accent-text);
+    color: var(--mut);
     font-size: 12px;
     font-weight: 700;
 }
@@ -165,7 +158,7 @@
 
 .switch input:checked + .switchTrack {
     border-color: var(--neon);
-    background: color-mix(in srgb, var(--neon) 28%, transparent);
+    background: color-mix(in srgb, var(--neon) 18%, transparent);
 }
 
 .switch input:checked + .switchTrack .switchThumb {
@@ -222,15 +215,12 @@
 /* end reserve */
 
 /* start schedule */
-.dt.dt {
+.dt {
     min-width: 0;
-    height: 44px;
-    padding-inline: 14px;
-    border-radius: 12px;
     transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
-.dt.dt:focus {
+.dt:focus {
     border-color: var(--neon);
     background-color: color-mix(in srgb, var(--neon) 5%, var(--field-bg-soft));
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 16%, transparent);
@@ -249,10 +239,9 @@
     flex-wrap: wrap;
     gap: 6px 24px;
     margin: 0;
-    padding: 14px 16px;
-    border: 1px solid color-mix(in srgb, var(--neon) 30%, transparent);
+    padding: 12px 14px;
+    border: 1px dashed var(--field-line);
     border-radius: 14px;
-    background: color-mix(in srgb, var(--neon) 6%, transparent);
     color: var(--mut);
     font-size: 13px;
     font-weight: 700;
@@ -292,16 +281,10 @@
 }
 
 .summary div {
-    padding: 14px 16px;
+    padding: 12px 14px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 14px;
     background: var(--field-bg-soft);
-    transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-.summary div:hover {
-    border-color: var(--field-line-hover);
-    box-shadow: var(--card-shadow);
 }
 
 .summary dt {

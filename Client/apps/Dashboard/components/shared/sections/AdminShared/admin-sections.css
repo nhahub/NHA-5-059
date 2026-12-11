@@ -34,6 +34,9 @@
   letter-spacing: -0.01em;
   color: var(--ink-strong, var(--ink));
 }
+[data-theme="light"] .ux-title {
+  color: #001D39;
+}
 .ux-sub {
   margin: 6px 0 0;
   color: var(--mut);
@@ -316,6 +319,12 @@
   padding: 0;
   list-style: none;
 }
+.adr-root .ux-btnFlair {
+  --btn-hover-bg: color-mix(in srgb, var(--mut, #94A3B8) 16%, transparent);
+  --btn-hover-ink: var(--ink-strong, var(--ink));
+  --btn-hover-line: var(--field-line-hover, var(--field-line, var(--line)));
+}
+
 .adr-card {
   display: grid;
   gap: 8px;

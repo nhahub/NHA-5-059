@@ -5,7 +5,7 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: calc(100dvh - 72px - env(safe-area-inset-top, 0px));
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
 }
@@ -19,7 +19,7 @@
 .dashboard-content {
   flex: 1;
   min-width: 0;
-  padding: 30px;
+  padding: 0 30px 30px;
 }
 
 .dashboard-section {
@@ -28,17 +28,17 @@
 
 .dashboard-page-header {
   position: sticky;
-  top: calc(var(--nav-h, 64px) + 8px);
+  top: 0;
   z-index: 30;
   margin-bottom: 24px;
-  padding-block: 12px;
+  padding: 2px 0 12px;
   background: var(--dash-bg, var(--bg, #0B0F14));
 }
 
 .dashboard-page-header h1 {
   margin: 0;
   color: var(--ink-strong);
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: 34px;
 }
 
 .dashboard-title-start {
@@ -100,7 +100,7 @@
 
 .seller-metric-card strong {
   color: var(--ink-strong);
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: 36px;
 }
 
 .seller-performance h2,
@@ -154,11 +154,27 @@
   .dashboard-content {
     padding: 64px 18px 24px;
   }
+
+  .dashboard-page-header h1 {
+    font-size: 24px;
+  }
+
+  .seller-metric-card strong {
+    font-size: 28px;
+  }
+
+  .bikia-stat-metricValue {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 560px) {
   .seller-metrics {
     grid-template-columns: 1fr;
+  }
+
+  .seller-metric-card strong {
+    font-size: 26px;
   }
 
   .seller-panel,
@@ -179,7 +195,7 @@
 
 .bikia-stat-card {
   --stat-accent: var(--accent2, #E8B64C);
-  --stat-surface: var(--card, #0E2A48);
+  --stat-surface: var(--dash-surface, var(--card, #0E2A48));
   --stat-ink: var(--ink, #E2EEF8);
   --stat-title: var(--ink-strong, #F4F8FC);
   --stat-mut: var(--mut, #8FB0C9);
@@ -204,7 +220,7 @@
 
 [data-theme='light'] .bikia-stat-card {
   --stat-accent: var(--accent2, #C68416);
-  --stat-surface: var(--card, #FFFFFF);
+  --stat-surface: var(--dash-surface, var(--card, #FFFFFF));
   --stat-ink: var(--ink, #13253B);
   --stat-title: var(--ink-strong, #0A1B30);
   --stat-mut: var(--mut, #53687E);
@@ -339,7 +355,7 @@
 .bikia-stat-metricValue {
   margin: 3px 0 0;
   color: var(--stat-title);
-  font-size: clamp(16px, 1.8vw, 19px);
+  font-size: 19px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;

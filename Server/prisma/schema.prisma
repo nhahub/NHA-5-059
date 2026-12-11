@@ -115,6 +115,7 @@ model User {
   categoryInterests          UserInterest[]
   interestRequests           InterestRequest[]
   reviewedInterestRequests   InterestRequest[]      @relation("InterestRequestReviewer")
+  favorites                  Favorite[]
 }
 
 model UserInterest {
@@ -246,6 +247,7 @@ model Listing {
   auction                Auction?
   orders                 Order[]
   inspectionRequests    InspectionRequest[]
+  favorites              Favorite[]
 
   @@index([companyId, status])
   @@index([categoryId, status])
@@ -275,6 +277,7 @@ model Auction {
   offeredToBidId              String?       @unique @db.Uuid
   winnerPaymentDeadline       DateTime?
   secondBidderPaymentDeadline DateTime?
+  archivedAt                  DateTime?
   createdAt                   DateTime      @default(now())
   updatedAt                   DateTime      @updatedAt
 
@@ -285,6 +288,7 @@ model Auction {
   offeredToBid       Bid?                @relation("AuctionSecondBid", fields: [offeredToBidId], references: [id], onDelete: SetNull)
   inspectionRequests InspectionRequest[]
   order              Order?
+  favorites          Favorite[]
 
   @@index([status, startsAt])
   @@index([status, endsAt])
@@ -1078,4 +1082,20 @@ enum ReportResourceType {
   USER
   COMPANY
   OTHER
+}
+
+model Favorite {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  listingId String?  @db.Uuid
+  auctionId String?  @db.Uuid
+  createdAt DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing? @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  auction Auction? @relation(fields: [auctionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+  @@unique([userId, auctionId])
+  @@index([userId])
 }

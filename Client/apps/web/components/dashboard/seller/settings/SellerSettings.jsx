@@ -76,7 +76,7 @@ export default function SellerSettings({ onThemeChange, onLanguageChange }) {
     const base = { ...INITIAL_SETTINGS, appearance: { ...INITIAL_SETTINGS.appearance, language: lang, theme } };
     setSaved(base);
     setDrafts(base);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!drafts) return <div className={styles.root} aria-busy="true" />;
 

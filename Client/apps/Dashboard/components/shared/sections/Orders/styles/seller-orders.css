@@ -120,7 +120,7 @@
     inline-size: 84px;
     block-size: 84px;
     border-radius: 16px;
-    background: linear-gradient(135deg, hsl(var(--h) 38% 34%), hsl(calc(var(--h) + 30) 40% 22%));
+    background: linear-gradient(135deg, hsl(var(--h) 38% 34%), hsl(var(--h) 40% 22%));
     color: #fff;
     font-size: 22px;
     font-weight: 800;
@@ -445,9 +445,16 @@
     .so-timer {
         justify-items: start;
     }
+
+    .so-pageTitle {
+        font-size: 28px;
+    }
 }
 
 @media (max-width: 560px) {
+    .so-pageTitle {
+        font-size: 26px;
+    }
     .so-card {
         padding: 14px;
     }
@@ -653,7 +660,7 @@
 
 /* ---- Page header (original .dash h1 / .dash-sub inside the dashboard shell) ---- */
 .so-page { color: var(--ink); font-weight: 400; padding: 0 0 24px; }
-.so-pageTitle { margin: 0; font-size: clamp(26px, 3.2vw, 34px); font-weight: 700; letter-spacing: -.01em; }
+.so-pageTitle { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
 .so-pageSub { margin: 8px 0 0; color: var(--mut); }
 
 /* delivery actions (buyer order card) */

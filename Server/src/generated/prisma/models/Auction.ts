@@ -63,6 +63,7 @@ export type AuctionMinAggregateOutputType = {
   offeredToBidId: string | null
   winnerPaymentDeadline: Date | null
   secondBidderPaymentDeadline: Date | null
+  archivedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -86,6 +87,7 @@ export type AuctionMaxAggregateOutputType = {
   offeredToBidId: string | null
   winnerPaymentDeadline: Date | null
   secondBidderPaymentDeadline: Date | null
+  archivedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -110,6 +112,7 @@ export type AuctionCountAggregateOutputType = {
   offeredToBidId: number
   winnerPaymentDeadline: number
   secondBidderPaymentDeadline: number
+  archivedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -153,6 +156,7 @@ export type AuctionMinAggregateInputType = {
   offeredToBidId?: true
   winnerPaymentDeadline?: true
   secondBidderPaymentDeadline?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -176,6 +180,7 @@ export type AuctionMaxAggregateInputType = {
   offeredToBidId?: true
   winnerPaymentDeadline?: true
   secondBidderPaymentDeadline?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -200,6 +205,7 @@ export type AuctionCountAggregateInputType = {
   offeredToBidId?: true
   winnerPaymentDeadline?: true
   secondBidderPaymentDeadline?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -311,6 +317,7 @@ export type AuctionGroupByOutputType = {
   offeredToBidId: string | null
   winnerPaymentDeadline: Date | null
   secondBidderPaymentDeadline: Date | null
+  archivedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: AuctionCountAggregateOutputType | null
@@ -358,6 +365,7 @@ export type AuctionWhereInput = {
   offeredToBidId?: Prisma.UuidNullableFilter<"Auction"> | string | null
   winnerPaymentDeadline?: Prisma.DateTimeNullableFilter<"Auction"> | Date | string | null
   secondBidderPaymentDeadline?: Prisma.DateTimeNullableFilter<"Auction"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Auction"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Auction"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Auction"> | Date | string
   listing?: Prisma.XOR<Prisma.ListingScalarRelationFilter, Prisma.ListingWhereInput>
@@ -367,6 +375,7 @@ export type AuctionWhereInput = {
   offeredToBid?: Prisma.XOR<Prisma.BidNullableScalarRelationFilter, Prisma.BidWhereInput> | null
   inspectionRequests?: Prisma.InspectionRequestListRelationFilter
   order?: Prisma.XOR<Prisma.OrderNullableScalarRelationFilter, Prisma.OrderWhereInput> | null
+  favorites?: Prisma.FavoriteListRelationFilter
 }
 
 export type AuctionOrderByWithRelationInput = {
@@ -389,6 +398,7 @@ export type AuctionOrderByWithRelationInput = {
   offeredToBidId?: Prisma.SortOrderInput | Prisma.SortOrder
   winnerPaymentDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
   secondBidderPaymentDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   listing?: Prisma.ListingOrderByWithRelationInput
@@ -398,6 +408,7 @@ export type AuctionOrderByWithRelationInput = {
   offeredToBid?: Prisma.BidOrderByWithRelationInput
   inspectionRequests?: Prisma.InspectionRequestOrderByRelationAggregateInput
   order?: Prisma.OrderOrderByWithRelationInput
+  favorites?: Prisma.FavoriteOrderByRelationAggregateInput
 }
 
 export type AuctionWhereUniqueInput = Prisma.AtLeast<{
@@ -423,6 +434,7 @@ export type AuctionWhereUniqueInput = Prisma.AtLeast<{
   sellerDecision?: Prisma.JsonNullableFilter<"Auction">
   winnerPaymentDeadline?: Prisma.DateTimeNullableFilter<"Auction"> | Date | string | null
   secondBidderPaymentDeadline?: Prisma.DateTimeNullableFilter<"Auction"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Auction"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Auction"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Auction"> | Date | string
   listing?: Prisma.XOR<Prisma.ListingScalarRelationFilter, Prisma.ListingWhereInput>
@@ -432,6 +444,7 @@ export type AuctionWhereUniqueInput = Prisma.AtLeast<{
   offeredToBid?: Prisma.XOR<Prisma.BidNullableScalarRelationFilter, Prisma.BidWhereInput> | null
   inspectionRequests?: Prisma.InspectionRequestListRelationFilter
   order?: Prisma.XOR<Prisma.OrderNullableScalarRelationFilter, Prisma.OrderWhereInput> | null
+  favorites?: Prisma.FavoriteListRelationFilter
 }, "id" | "listingId" | "winnerBidId" | "offeredToBidId">
 
 export type AuctionOrderByWithAggregationInput = {
@@ -454,6 +467,7 @@ export type AuctionOrderByWithAggregationInput = {
   offeredToBidId?: Prisma.SortOrderInput | Prisma.SortOrder
   winnerPaymentDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
   secondBidderPaymentDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AuctionCountOrderByAggregateInput
@@ -486,6 +500,7 @@ export type AuctionScalarWhereWithAggregatesInput = {
   offeredToBidId?: Prisma.UuidNullableWithAggregatesFilter<"Auction"> | string | null
   winnerPaymentDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Auction"> | Date | string | null
   secondBidderPaymentDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Auction"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Auction"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Auction"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Auction"> | Date | string
 }
@@ -507,6 +522,7 @@ export type AuctionCreateInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -516,6 +532,7 @@ export type AuctionCreateInput = {
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateInput = {
@@ -538,12 +555,14 @@ export type AuctionUncheckedCreateInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUpdateInput = {
@@ -563,6 +582,7 @@ export type AuctionUpdateInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -572,6 +592,7 @@ export type AuctionUpdateInput = {
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateInput = {
@@ -594,12 +615,14 @@ export type AuctionUncheckedUpdateInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionCreateManyInput = {
@@ -622,6 +645,7 @@ export type AuctionCreateManyInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -643,6 +667,7 @@ export type AuctionUpdateManyMutationInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -667,6 +692,7 @@ export type AuctionUncheckedUpdateManyInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -696,6 +722,7 @@ export type AuctionCountOrderByAggregateInput = {
   offeredToBidId?: Prisma.SortOrder
   winnerPaymentDeadline?: Prisma.SortOrder
   secondBidderPaymentDeadline?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -728,6 +755,7 @@ export type AuctionMaxOrderByAggregateInput = {
   offeredToBidId?: Prisma.SortOrder
   winnerPaymentDeadline?: Prisma.SortOrder
   secondBidderPaymentDeadline?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -751,6 +779,7 @@ export type AuctionMinOrderByAggregateInput = {
   offeredToBidId?: Prisma.SortOrder
   winnerPaymentDeadline?: Prisma.SortOrder
   secondBidderPaymentDeadline?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -929,6 +958,22 @@ export type AuctionUpdateOneWithoutOrderNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AuctionUpdateToOneWithWhereWithoutOrderInput, Prisma.AuctionUpdateWithoutOrderInput>, Prisma.AuctionUncheckedUpdateWithoutOrderInput>
 }
 
+export type AuctionCreateNestedOneWithoutFavoritesInput = {
+  create?: Prisma.XOR<Prisma.AuctionCreateWithoutFavoritesInput, Prisma.AuctionUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.AuctionCreateOrConnectWithoutFavoritesInput
+  connect?: Prisma.AuctionWhereUniqueInput
+}
+
+export type AuctionUpdateOneWithoutFavoritesNestedInput = {
+  create?: Prisma.XOR<Prisma.AuctionCreateWithoutFavoritesInput, Prisma.AuctionUncheckedCreateWithoutFavoritesInput>
+  connectOrCreate?: Prisma.AuctionCreateOrConnectWithoutFavoritesInput
+  upsert?: Prisma.AuctionUpsertWithoutFavoritesInput
+  disconnect?: Prisma.AuctionWhereInput | boolean
+  delete?: Prisma.AuctionWhereInput | boolean
+  connect?: Prisma.AuctionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AuctionUpdateToOneWithWhereWithoutFavoritesInput, Prisma.AuctionUpdateWithoutFavoritesInput>, Prisma.AuctionUncheckedUpdateWithoutFavoritesInput>
+}
+
 export type AuctionCreateWithoutListingInput = {
   id?: string
   startingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -946,6 +991,7 @@ export type AuctionCreateWithoutListingInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidCreateNestedManyWithoutAuctionInput
@@ -954,6 +1000,7 @@ export type AuctionCreateWithoutListingInput = {
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutListingInput = {
@@ -975,12 +1022,14 @@ export type AuctionUncheckedCreateWithoutListingInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutListingInput = {
@@ -1016,6 +1065,7 @@ export type AuctionUpdateWithoutListingInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUpdateManyWithoutAuctionNestedInput
@@ -1024,6 +1074,7 @@ export type AuctionUpdateWithoutListingInput = {
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutListingInput = {
@@ -1045,12 +1096,14 @@ export type AuctionUncheckedUpdateWithoutListingInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionCreateWithoutBidsInput = {
@@ -1070,6 +1123,7 @@ export type AuctionCreateWithoutBidsInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -1078,6 +1132,7 @@ export type AuctionCreateWithoutBidsInput = {
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutBidsInput = {
@@ -1100,11 +1155,13 @@ export type AuctionUncheckedCreateWithoutBidsInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutBidsInput = {
@@ -1129,6 +1186,7 @@ export type AuctionCreateWithoutWinnerBidInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -1137,6 +1195,7 @@ export type AuctionCreateWithoutWinnerBidInput = {
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutWinnerBidInput = {
@@ -1158,12 +1217,14 @@ export type AuctionUncheckedCreateWithoutWinnerBidInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutWinnerBidInput = {
@@ -1188,6 +1249,7 @@ export type AuctionCreateWithoutOfferedToBidInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -1196,6 +1258,7 @@ export type AuctionCreateWithoutOfferedToBidInput = {
   winnerBid?: Prisma.BidCreateNestedOneWithoutWinningForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutOfferedToBidInput = {
@@ -1217,12 +1280,14 @@ export type AuctionUncheckedCreateWithoutOfferedToBidInput = {
   winnerBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutOfferedToBidInput = {
@@ -1258,6 +1323,7 @@ export type AuctionUpdateWithoutBidsInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -1266,6 +1332,7 @@ export type AuctionUpdateWithoutBidsInput = {
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutBidsInput = {
@@ -1288,11 +1355,13 @@ export type AuctionUncheckedUpdateWithoutBidsInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUpsertWithoutWinnerBidInput = {
@@ -1323,6 +1392,7 @@ export type AuctionUpdateWithoutWinnerBidInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -1331,6 +1401,7 @@ export type AuctionUpdateWithoutWinnerBidInput = {
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutWinnerBidInput = {
@@ -1352,12 +1423,14 @@ export type AuctionUncheckedUpdateWithoutWinnerBidInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUpsertWithoutOfferedToBidInput = {
@@ -1388,6 +1461,7 @@ export type AuctionUpdateWithoutOfferedToBidInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -1396,6 +1470,7 @@ export type AuctionUpdateWithoutOfferedToBidInput = {
   winnerBid?: Prisma.BidUpdateOneWithoutWinningForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutOfferedToBidInput = {
@@ -1417,12 +1492,14 @@ export type AuctionUncheckedUpdateWithoutOfferedToBidInput = {
   winnerBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionCreateWithoutDepositsInput = {
@@ -1442,6 +1519,7 @@ export type AuctionCreateWithoutDepositsInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -1450,6 +1528,7 @@ export type AuctionCreateWithoutDepositsInput = {
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutDepositsInput = {
@@ -1472,11 +1551,13 @@ export type AuctionUncheckedCreateWithoutDepositsInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutDepositsInput = {
@@ -1512,6 +1593,7 @@ export type AuctionUpdateWithoutDepositsInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -1520,6 +1602,7 @@ export type AuctionUpdateWithoutDepositsInput = {
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutDepositsInput = {
@@ -1542,11 +1625,13 @@ export type AuctionUncheckedUpdateWithoutDepositsInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionCreateWithoutInspectionRequestsInput = {
@@ -1566,6 +1651,7 @@ export type AuctionCreateWithoutInspectionRequestsInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -1574,6 +1660,7 @@ export type AuctionCreateWithoutInspectionRequestsInput = {
   winnerBid?: Prisma.BidCreateNestedOneWithoutWinningForInput
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutInspectionRequestsInput = {
@@ -1596,11 +1683,13 @@ export type AuctionUncheckedCreateWithoutInspectionRequestsInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutInspectionRequestsInput = {
@@ -1636,6 +1725,7 @@ export type AuctionUpdateWithoutInspectionRequestsInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -1644,6 +1734,7 @@ export type AuctionUpdateWithoutInspectionRequestsInput = {
   winnerBid?: Prisma.BidUpdateOneWithoutWinningForNestedInput
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutInspectionRequestsInput = {
@@ -1666,11 +1757,13 @@ export type AuctionUncheckedUpdateWithoutInspectionRequestsInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionCreateWithoutOrderInput = {
@@ -1690,6 +1783,7 @@ export type AuctionCreateWithoutOrderInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
@@ -1698,6 +1792,7 @@ export type AuctionCreateWithoutOrderInput = {
   winnerBid?: Prisma.BidCreateNestedOneWithoutWinningForInput
   offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
   inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionUncheckedCreateWithoutOrderInput = {
@@ -1720,11 +1815,13 @@ export type AuctionUncheckedCreateWithoutOrderInput = {
   offeredToBidId?: string | null
   winnerPaymentDeadline?: Date | string | null
   secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
   deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutAuctionInput
 }
 
 export type AuctionCreateOrConnectWithoutOrderInput = {
@@ -1760,6 +1857,7 @@ export type AuctionUpdateWithoutOrderInput = {
   sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
@@ -1768,6 +1866,7 @@ export type AuctionUpdateWithoutOrderInput = {
   winnerBid?: Prisma.BidUpdateOneWithoutWinningForNestedInput
   offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
   inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutAuctionNestedInput
 }
 
 export type AuctionUncheckedUpdateWithoutOrderInput = {
@@ -1790,11 +1889,145 @@ export type AuctionUncheckedUpdateWithoutOrderInput = {
   offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
   deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
   inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutAuctionNestedInput
+}
+
+export type AuctionCreateWithoutFavoritesInput = {
+  id?: string
+  startingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reservePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minimumBidIncrement: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationDays?: number
+  depositPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startsAt?: Date | string | null
+  startedAt?: Date | string | null
+  endsAt?: Date | string | null
+  originalEndsAt?: Date | string | null
+  status?: $Enums.AuctionStatus
+  cancellationReason?: string | null
+  sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerPaymentDeadline?: Date | string | null
+  secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  listing: Prisma.ListingCreateNestedOneWithoutAuctionInput
+  bids?: Prisma.BidCreateNestedManyWithoutAuctionInput
+  deposits?: Prisma.AuctionDepositCreateNestedManyWithoutAuctionInput
+  winnerBid?: Prisma.BidCreateNestedOneWithoutWinningForInput
+  offeredToBid?: Prisma.BidCreateNestedOneWithoutSecondOfferForInput
+  inspectionRequests?: Prisma.InspectionRequestCreateNestedManyWithoutAuctionInput
+  order?: Prisma.OrderCreateNestedOneWithoutAuctionInput
+}
+
+export type AuctionUncheckedCreateWithoutFavoritesInput = {
+  id?: string
+  listingId: string
+  startingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reservePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minimumBidIncrement: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationDays?: number
+  depositPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startsAt?: Date | string | null
+  startedAt?: Date | string | null
+  endsAt?: Date | string | null
+  originalEndsAt?: Date | string | null
+  status?: $Enums.AuctionStatus
+  cancellationReason?: string | null
+  sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerBidId?: string | null
+  offeredToBidId?: string | null
+  winnerPaymentDeadline?: Date | string | null
+  secondBidderPaymentDeadline?: Date | string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bids?: Prisma.BidUncheckedCreateNestedManyWithoutAuctionInput
+  deposits?: Prisma.AuctionDepositUncheckedCreateNestedManyWithoutAuctionInput
+  inspectionRequests?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutAuctionInput
+  order?: Prisma.OrderUncheckedCreateNestedOneWithoutAuctionInput
+}
+
+export type AuctionCreateOrConnectWithoutFavoritesInput = {
+  where: Prisma.AuctionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AuctionCreateWithoutFavoritesInput, Prisma.AuctionUncheckedCreateWithoutFavoritesInput>
+}
+
+export type AuctionUpsertWithoutFavoritesInput = {
+  update: Prisma.XOR<Prisma.AuctionUpdateWithoutFavoritesInput, Prisma.AuctionUncheckedUpdateWithoutFavoritesInput>
+  create: Prisma.XOR<Prisma.AuctionCreateWithoutFavoritesInput, Prisma.AuctionUncheckedCreateWithoutFavoritesInput>
+  where?: Prisma.AuctionWhereInput
+}
+
+export type AuctionUpdateToOneWithWhereWithoutFavoritesInput = {
+  where?: Prisma.AuctionWhereInput
+  data: Prisma.XOR<Prisma.AuctionUpdateWithoutFavoritesInput, Prisma.AuctionUncheckedUpdateWithoutFavoritesInput>
+}
+
+export type AuctionUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  startingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reservePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minimumBidIncrement?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  depositPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumAuctionStatusFieldUpdateOperationsInput | $Enums.AuctionStatus
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  listing?: Prisma.ListingUpdateOneRequiredWithoutAuctionNestedInput
+  bids?: Prisma.BidUpdateManyWithoutAuctionNestedInput
+  deposits?: Prisma.AuctionDepositUpdateManyWithoutAuctionNestedInput
+  winnerBid?: Prisma.BidUpdateOneWithoutWinningForNestedInput
+  offeredToBid?: Prisma.BidUpdateOneWithoutSecondOfferForNestedInput
+  inspectionRequests?: Prisma.InspectionRequestUpdateManyWithoutAuctionNestedInput
+  order?: Prisma.OrderUpdateOneWithoutAuctionNestedInput
+}
+
+export type AuctionUncheckedUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  listingId?: Prisma.StringFieldUpdateOperationsInput | string
+  startingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reservePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minimumBidIncrement?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  depositPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  originalEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumAuctionStatusFieldUpdateOperationsInput | $Enums.AuctionStatus
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sellerDecision?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  winnerBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeredToBidId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  winnerPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secondBidderPaymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bids?: Prisma.BidUncheckedUpdateManyWithoutAuctionNestedInput
+  deposits?: Prisma.AuctionDepositUncheckedUpdateManyWithoutAuctionNestedInput
+  inspectionRequests?: Prisma.InspectionRequestUncheckedUpdateManyWithoutAuctionNestedInput
+  order?: Prisma.OrderUncheckedUpdateOneWithoutAuctionNestedInput
 }
 
 
@@ -1806,12 +2039,14 @@ export type AuctionCountOutputType = {
   bids: number
   deposits: number
   inspectionRequests: number
+  favorites: number
 }
 
 export type AuctionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bids?: boolean | AuctionCountOutputTypeCountBidsArgs
   deposits?: boolean | AuctionCountOutputTypeCountDepositsArgs
   inspectionRequests?: boolean | AuctionCountOutputTypeCountInspectionRequestsArgs
+  favorites?: boolean | AuctionCountOutputTypeCountFavoritesArgs
 }
 
 /**
@@ -1845,6 +2080,13 @@ export type AuctionCountOutputTypeCountInspectionRequestsArgs<ExtArgs extends ru
   where?: Prisma.InspectionRequestWhereInput
 }
 
+/**
+ * AuctionCountOutputType without action
+ */
+export type AuctionCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FavoriteWhereInput
+}
+
 
 export type AuctionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1866,6 +2108,7 @@ export type AuctionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   offeredToBidId?: boolean
   winnerPaymentDeadline?: boolean
   secondBidderPaymentDeadline?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
@@ -1875,6 +2118,7 @@ export type AuctionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   offeredToBid?: boolean | Prisma.Auction$offeredToBidArgs<ExtArgs>
   inspectionRequests?: boolean | Prisma.Auction$inspectionRequestsArgs<ExtArgs>
   order?: boolean | Prisma.Auction$orderArgs<ExtArgs>
+  favorites?: boolean | Prisma.Auction$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.AuctionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["auction"]>
 
@@ -1898,6 +2142,7 @@ export type AuctionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   offeredToBidId?: boolean
   winnerPaymentDeadline?: boolean
   secondBidderPaymentDeadline?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
@@ -1925,6 +2170,7 @@ export type AuctionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   offeredToBidId?: boolean
   winnerPaymentDeadline?: boolean
   secondBidderPaymentDeadline?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
@@ -1952,11 +2198,12 @@ export type AuctionSelectScalar = {
   offeredToBidId?: boolean
   winnerPaymentDeadline?: boolean
   secondBidderPaymentDeadline?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AuctionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "listingId" | "startingPrice" | "reservePrice" | "minimumBidIncrement" | "durationDays" | "depositPercentage" | "depositAmount" | "startsAt" | "startedAt" | "endsAt" | "originalEndsAt" | "status" | "cancellationReason" | "sellerDecision" | "winnerBidId" | "offeredToBidId" | "winnerPaymentDeadline" | "secondBidderPaymentDeadline" | "createdAt" | "updatedAt", ExtArgs["result"]["auction"]>
+export type AuctionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "listingId" | "startingPrice" | "reservePrice" | "minimumBidIncrement" | "durationDays" | "depositPercentage" | "depositAmount" | "startsAt" | "startedAt" | "endsAt" | "originalEndsAt" | "status" | "cancellationReason" | "sellerDecision" | "winnerBidId" | "offeredToBidId" | "winnerPaymentDeadline" | "secondBidderPaymentDeadline" | "archivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["auction"]>
 export type AuctionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   listing?: boolean | Prisma.ListingDefaultArgs<ExtArgs>
   bids?: boolean | Prisma.Auction$bidsArgs<ExtArgs>
@@ -1965,6 +2212,7 @@ export type AuctionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   offeredToBid?: boolean | Prisma.Auction$offeredToBidArgs<ExtArgs>
   inspectionRequests?: boolean | Prisma.Auction$inspectionRequestsArgs<ExtArgs>
   order?: boolean | Prisma.Auction$orderArgs<ExtArgs>
+  favorites?: boolean | Prisma.Auction$favoritesArgs<ExtArgs>
   _count?: boolean | Prisma.AuctionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AuctionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1988,6 +2236,7 @@ export type $AuctionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     offeredToBid: Prisma.$BidPayload<ExtArgs> | null
     inspectionRequests: Prisma.$InspectionRequestPayload<ExtArgs>[]
     order: Prisma.$OrderPayload<ExtArgs> | null
+    favorites: Prisma.$FavoritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2009,6 +2258,7 @@ export type $AuctionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     offeredToBidId: string | null
     winnerPaymentDeadline: Date | null
     secondBidderPaymentDeadline: Date | null
+    archivedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["auction"]>
@@ -2412,6 +2662,7 @@ export interface Prisma__AuctionClient<T, Null = never, ExtArgs extends runtime.
   offeredToBid<T extends Prisma.Auction$offeredToBidArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Auction$offeredToBidArgs<ExtArgs>>): Prisma.Prisma__BidClient<runtime.Types.Result.GetResult<Prisma.$BidPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   inspectionRequests<T extends Prisma.Auction$inspectionRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Auction$inspectionRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InspectionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   order<T extends Prisma.Auction$orderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Auction$orderArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  favorites<T extends Prisma.Auction$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Auction$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2460,6 +2711,7 @@ export interface AuctionFieldRefs {
   readonly offeredToBidId: Prisma.FieldRef<"Auction", 'String'>
   readonly winnerPaymentDeadline: Prisma.FieldRef<"Auction", 'DateTime'>
   readonly secondBidderPaymentDeadline: Prisma.FieldRef<"Auction", 'DateTime'>
+  readonly archivedAt: Prisma.FieldRef<"Auction", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Auction", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Auction", 'DateTime'>
 }
@@ -2989,6 +3241,30 @@ export type Auction$orderArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   include?: Prisma.OrderInclude<ExtArgs> | null
   where?: Prisma.OrderWhereInput
+}
+
+/**
+ * Auction.favorites
+ */
+export type Auction$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Favorite
+   */
+  select?: Prisma.FavoriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Favorite
+   */
+  omit?: Prisma.FavoriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FavoriteInclude<ExtArgs> | null
+  where?: Prisma.FavoriteWhereInput
+  orderBy?: Prisma.FavoriteOrderByWithRelationInput | Prisma.FavoriteOrderByWithRelationInput[]
+  cursor?: Prisma.FavoriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FavoriteScalarFieldEnum | Prisma.FavoriteScalarFieldEnum[]
 }
 
 /**

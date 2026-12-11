@@ -25,6 +25,7 @@ import botRoutes from './features/bot/bot.routes.js';
 import demandRoutes from './features/demands/demand.routes.js';
 import platformStatsRoutes from './features/stats/platform.stats.routes.js';
 import shippingRoutes from './features/shipping/shipping.routes.js';
+import favoriteRoutes from './features/favorites/favorite.routes.js';
 dotenv.config();
 
 const app = express();
@@ -94,6 +95,7 @@ app.use('/api/chats', chatRoutes);
 app.use('/api/bot', botRoutes);
 app.use('/api/demands', demandRoutes);
 app.use('/api/shipping', shippingRoutes);
+app.use('/api/favorites', favoriteRoutes);
 app.use('/api/stats', platformStatsRoutes);
 
 
@@ -112,11 +114,15 @@ app.use('/api/stats', platformStatsRoutes);
     app.use((err, req, res, next) => {
         console.error(err.stack);
 
+        const isPrismaError = typeof err.code === 'string' && /^P\d{4}$/.test(err.code);
+
         res.status(err.status || 500).json({
             success: false,
-            message: err.message || 'Internal Server Error',
+            message: isPrismaError
+                ? 'Something went wrong. Please try again.'
+                : (err.message || 'Internal Server Error'),
             status: err.status || 500,
-            ...(err.code && { code: err.code }),
+            ...(!isPrismaError && err.code && { code: err.code }),
             ...(err.reason && { reason: err.reason }),
         });
     });

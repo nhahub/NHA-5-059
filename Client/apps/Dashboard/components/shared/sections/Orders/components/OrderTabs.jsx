@@ -1,6 +1,6 @@
 import { TABS } from '../constants';
 
-// "New Requests / Awaiting Payment / Orders & Shipping" tabs with counters.
+
 export default function OrderTabs({ tab, onChange, counts, s }) {
   return (
     <div className="so-tabs" role="tablist">

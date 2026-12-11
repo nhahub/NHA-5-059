@@ -142,7 +142,7 @@
     inline-size: 84px;
     block-size: 84px;
     border-radius: 16px;
-    background: linear-gradient(135deg, hsl(var(--h) 38% 34%), hsl(calc(var(--h) + 30) 40% 22%));
+    background: linear-gradient(135deg, hsl(var(--h) 38% 34%), hsl(var(--h) 40% 22%));
     color: #fff;
     font-size: 22px;
     font-weight: 800;

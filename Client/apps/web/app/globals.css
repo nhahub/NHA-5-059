@@ -52,35 +52,40 @@ pre {
     flex-direction: column;
 }
 
-/* Breathing room on inner pages — home hero keeps its exact 100svh */
-.page-host:not(:has(> [class*="home"])) {
+/* Breathing room on inner pages — home hero and dashboard keep flush edges */
+.page-host:not(:has(> [class*="home"])):not(:has(> [class*="dashboard"])) {
     padding-block: 20px;
 }
 
 html {
-    scrollbar-width: none;
+    scrollbar-width: thin;
     scroll-behavior: smooth;
 }
 
-html::-webkit-scrollbar {
-    display: none;
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
 }
 
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
 }
 
-::-webkit-scrollbar-track {
-    background: var(--scroll-track);
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
     background: var(--scroll-thumb);
     border-radius: 999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
     background: var(--steel-blue);
 }
 
@@ -91,7 +96,7 @@ html::-webkit-scrollbar {
 }
 
 [id] {
-    scroll-margin-top: calc(var(--nav-h, 64px) + 12px);
+    scroll-margin-top: 76px;
 }
 
 html[lang="ar"] body {
@@ -133,11 +138,32 @@ html[lang="ar"] * {
     position: absolute;
     inset: 0;
     background: url("/images/bikia-onecolor.svg") center / contain no-repeat;
-    filter: brightness(0.78) saturate(1.05);
+    filter: brightness(0.66) saturate(1.05);
     pointer-events: none;
 }
 
 /* end brand */
+/* start home hero scrollbar: the native bar keeps its layout space but paints
+   transparent, so the hero never gets a light strip down its edge and nothing
+   shifts when the slim indicator takes over past the hero */
+:root[data-hero-page] {
+    scrollbar-color: transparent transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :root[data-hero-page]::-webkit-scrollbar-thumb {
+        background: transparent;
+    }
+
+    :root[data-hero-page]::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    :root[data-hero-page]::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+}
+/* end home hero scrollbar */
 /* start brand light */
 .brand-run,
 .brand-run-ar {
@@ -189,8 +215,8 @@ html[lang="ar"] * {
 /* start support fab */
 .support-fab {
     position: fixed !important;
-    bottom: max(20px, env(safe-area-inset-bottom));
-    right: calc(max(20px, env(safe-area-inset-right)) + 88px);
+    bottom: 20px;
+    inset-inline-end: 108px;
     z-index: 359;
     display: inline-flex;
     align-items: center;
@@ -207,7 +233,7 @@ html[lang="ar"] * {
 /* start dashboard */
 .dash {
     min-height: 100dvh;
-    padding: calc(var(--nav-h, 64px) + 32px) var(--page-margin, 24px) 32px;
+    padding: 32px var(--page-margin, 24px) 32px;
     max-width: var(--shell-max, 1360px);
     margin-inline: auto;
 }
@@ -223,7 +249,7 @@ html[lang="ar"] * {
 }
 
 .dash-chat {
-    padding: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px) + 16px) var(--page-margin, 24px) 16px;
+    padding: 16px var(--page-margin, 24px) 16px;
     min-height: 100dvh;
     max-width: var(--shell-max, 1360px);
     width: 100%;
@@ -360,7 +386,7 @@ html[lang="ar"] * {
 /* end motion */
 
 /* start global flair buttons */
-:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]) {
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]) {
     background: transparent !important;
     background-image: none !important;
     border: 1px solid var(--btn-accent, var(--primary)) !important;
@@ -373,12 +399,12 @@ html[lang="ar"] * {
         color 120ms ease-out;
 }
 
-:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):hover:not(:disabled):not([aria-disabled="true"]) {
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):hover:not(:disabled):not([aria-disabled="true"]) {
     background: color-mix(in srgb, var(--btn-accent, var(--primary)) 14%, transparent) !important;
     color: var(--btn-accent, var(--primary)) !important;
 }
 
-:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):disabled {
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):disabled {
     opacity: 0.55;
     cursor: not-allowed;
 }
@@ -412,7 +438,7 @@ html[lang="ar"] * {
 }
 
 [data-theme="light"] {
-    --btn-accent: #001D39;
+    --btn-accent: #6EB2DE;
 }
 
 /* end button accent tokens */

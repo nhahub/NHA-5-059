@@ -671,6 +671,7 @@ const listAuctions = async ({ status, page = 1, limit = 20, db = prisma }) =>
     queryAuctions({
         where: {
             listing: { status: "PUBLISHED" },
+            archivedAt: null,
             ...(status && { status }),
         },
         page,
@@ -684,6 +685,7 @@ const listCompanyAuctions = async ({
     status,
     page = 1,
     limit = 20,
+    archived = false,
     db = prisma,
 }) => {
     if (!companyId) {
@@ -693,12 +695,85 @@ const listCompanyAuctions = async ({
     return queryAuctions({
         where: {
             listing: { companyId },
+            archivedAt: archived ? { not: null } : null,
             ...(status && { status }),
         },
         page,
         limit,
         db,
     });
+};
+
+const SELLER_MANAGE_ROLES = new Set(["OWNER", "ADMIN", "ADMIN_WEBSITE", "SITE_ADMIN", "PLATFORM_ADMIN"]);
+
+const requireAuctionSeller = async (db, { auctionId, userId, companyId, roles }) => {
+    const auction = await db.auction.findUnique({
+        where: { id: auctionId },
+        include: {
+            listing: { select: { id: true, companyId: true, createdById: true } },
+        },
+    });
+    if (!auction) {
+        throw generateError("Auction not found", 404);
+    }
+
+    const isSeller =
+        auction.listing?.companyId === companyId ||
+        auction.listing?.createdById === userId;
+    const isAdmin = (roles ?? []).some((role) => SELLER_MANAGE_ROLES.has(role));
+    if (!isSeller && !isAdmin) {
+        throw generateError("You are not allowed to manage this auction", 403);
+    }
+
+    return auction;
+};
+
+const cancelSellerAuction = async ({
+    auctionId,
+    userId,
+    companyId,
+    roles,
+    db = prisma,
+}) => {
+    await requireAuctionSeller(db, { auctionId, userId, companyId, roles });
+
+    const { auction } = await db.$transaction(async (tx) => {
+        await lockAuction(tx, auctionId);
+        return cancelAuctionInTransaction(tx, {
+            auctionId,
+            reason: "SELLER_CANCELLED",
+            actorUserId: userId,
+        });
+    });
+
+    await notifyCompanyMembers(db, auction.listing?.companyId ?? companyId, {
+        eventKey: `auction-seller-cancelled:${auctionId}`,
+        type: "AUCTION_CANCELLED",
+        message: "An auction was cancelled by the seller.",
+        resourceType: "Auction",
+        resourceId: auctionId,
+        payload: { cancellationReason: "SELLER_CANCELLED" },
+    }).catch(() => {});
+
+    return { auction };
+};
+
+const setAuctionArchived = async ({
+    auctionId,
+    userId,
+    companyId,
+    roles,
+    archived = true,
+    db = prisma,
+}) => {
+    await requireAuctionSeller(db, { auctionId, userId, companyId, roles });
+
+    const auction = await db.auction.update({
+        where: { id: auctionId },
+        data: { archivedAt: archived ? new Date() : null },
+    });
+
+    return { auction };
 };
 
 const getAuctionDetails = async ({ auctionId, companyId, db = prisma }) => {
@@ -1753,6 +1828,7 @@ export {
     WINNER_PAYMENT_WINDOW_MS,
     SECOND_BIDDER_PAYMENT_WINDOW_MS,
     cancelAuctionInTransaction,
+    cancelSellerAuction,
     expireApprovedPurchaseRequests,
     getAuctionBids,
     getAuctionDetails,
@@ -1767,4 +1843,5 @@ export {
     releaseMatureEscrows,
     requestInspection,
     runAuctionLifecycle,
+    setAuctionArchived,
 };

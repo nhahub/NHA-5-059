@@ -66,7 +66,7 @@ function isArabicText(text) {
 }
 
 function renderInline(line, onNavigate) {
-  // Parse **bold** and [label](/path) inline tokens cleanly without raw markdown
+
   const tokenRe = /(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]+\))/g;
   const parts = String(line).split(tokenRe);
   return parts.map((part, i) => {

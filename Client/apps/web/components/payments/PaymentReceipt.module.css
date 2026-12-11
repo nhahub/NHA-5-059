@@ -61,12 +61,12 @@
 
 .stageCompact {
   width: fit-content;
-  max-width: min(340px, calc(100vw - 28px));
+  max-width: 340px;
 }
 
 .stageCompact .card,
 .stageCompact .paper {
-  width: min(330px, calc(100vw - 40px));
+  width: 315px;
 }
 
 @keyframes stageIn {
@@ -318,9 +318,9 @@
   font-size: 42px;
   font-weight: 900;
   letter-spacing: 0.14em;
-  color: #1E7A4C;
-  border: 5px solid #1E7A4C;
-  outline: 2px solid rgba(30, 122, 76, 0.55);
+  color: #164978;
+  border: 5px solid #164978;
+  outline: 2px solid rgba(22, 73, 120, 0.55);
   outline-offset: 4px;
   border-radius: 10px;
   padding: 4px 30px 8px;
@@ -345,7 +345,7 @@
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  border: 3px solid rgba(30, 122, 76, 0.5);
+  border: 3px solid rgba(22, 73, 120, 0.5);
   opacity: 0;
   animation: impact 0.45s ease-out 0.72s both;
 }
@@ -367,37 +367,77 @@
 }
 
 .ghostBtn {
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #E2E8F0;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.ghostBtn:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.primaryBtn {
-  padding: 10px 24px;
+  padding: 10px 22px;
   border-radius: 999px;
   border: none;
-  background: var(--neon-fill, #6EB2DE);
-  color: var(--neon-fill-ink, #0A0E14);
+  background: var(--accent2, #E2AE4B);
+  color: var(--accent2-ink, #241805);
   font: inherit;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.ghostBtn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.ghostBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.primaryBtn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent2, #E2AE4B);
+  color: var(--accent2-ink, #241805);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.popupCompact {
+  zoom: 0.82;
+}
+
+@media (max-height: 720px) {
+  .popupCompact {
+    zoom: 0.76;
+  }
+}
+
+@media (max-height: 620px) {
+  .popupCompact {
+    zoom: 0.68;
+  }
 }
 
 @media (max-width: 420px) {
   .stage {
     width: 100%;
+  }
+
+  .stageCompact {
+    max-width: 320px;
+  }
+
+  .stageCompact .card,
+  .stageCompact .paper {
+    width: 300px;
   }
 
   .card {

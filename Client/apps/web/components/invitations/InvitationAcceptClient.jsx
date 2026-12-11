@@ -67,9 +67,9 @@ export default function InvitationAcceptClient() {
   const [invitation, setInvitation] = useState(null);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
+  const [name] = useState('');
+  const [phone] = useState('');
+  const [password] = useState('');
   const [confirmTransfer, setConfirmTransfer] = useState(true);
   const [opening, setOpening] = useState(false);
   const [revealed, setRevealed] = useState(false);

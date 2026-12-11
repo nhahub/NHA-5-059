@@ -8,7 +8,7 @@ import EmptyState from './components/EmptyState';
 import { createTranslator } from '@bikia/i18n/dictionaries';
 import { DAY, IN_TAB, TABS } from './constants';
 
-const NO_ORDERS = []; // stable default: a fresh [] each render re-triggered the sync effect endlessly
+const NO_ORDERS = [];
 
 export default function SellerOrders({ orders: ordersProp = NO_ORDERS, lang = 'en', onAccept, onDecline, onCancel, onShipStatusChange }) {
   const { s, money, date, dir } = createTranslator(lang, 'ord');
@@ -32,14 +32,14 @@ export default function SellerOrders({ orders: ordersProp = NO_ORDERS, lang = 'e
   const patch = useCallback((id, changes) => setOrders((list) => list.map((o) => (o.id === id ? { ...o, ...changes } : o))), []);
   const say = useCallback((text, type) => setToast({ text, type, k: Date.now() }), []);
 
-  // Automatic expiry of unpaid orders once the deadline passes.
+
   useEffect(() => {
     if (!now) return;
     const lapsed = orders.filter((o) => o.status === 'awaiting' && o.deadline <= now);
     if (!lapsed.length) return;
     setOrders((list) => list.map((o) => (lapsed.some((l) => l.id === o.id) ? { ...o, status: 'expired', payment: 'expired' } : o)));
     say(s('expiredToast', { id: lapsed[0].id }), 'error');
-  }, [now, orders, say]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [now, orders, say]);
 
   const accept = (o) => {
     patch(o.id, { status: 'awaiting', deadline: Date.now() + DAY, payment: 'pending' });
