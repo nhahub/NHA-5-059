@@ -26,7 +26,7 @@
     padding: 0 16px;
     border: 1px solid var(--field-line, #292F36);
     border-radius: 999px;
-    background: transparent;
+    background: var(--surface-container, var(--card, #1D2532));
     color: var(--ink, #EAEEF3);
     font: inherit;
     font-size: 13.5px;

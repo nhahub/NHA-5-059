@@ -385,9 +385,8 @@ export function SegmentedDonutCard({
   const cx = size / 2;
   const r = 64;
   const circ = 2 * Math.PI * r;
-  const positiveCount = animatedValues.filter((v) => v > 0.05).length;
-  const gapPx = positiveCount > 1 ? 10 : 0;
-  const usable = Math.max(0, circ - positiveCount * gapPx);
+  const gapPx = 0;
+  const usable = circ;
 
   let cursor = 0;
   const arcs = segments.map((seg, idx) => {
@@ -424,7 +423,7 @@ export function SegmentedDonutCard({
                     fill="none"
                     stroke={arc.color}
                     strokeWidth={hovered === arc.key ? 18 : 15}
-                    strokeLinecap="round"
+                    strokeLinecap="butt"
                     strokeDasharray={`${arc.len} ${circ}`}
                     strokeDashoffset={arc.offset}
                     opacity={hovered && hovered !== arc.key ? 0.38 : 1}

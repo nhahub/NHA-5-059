@@ -4,7 +4,7 @@
   --chart-1: #6EB2DE;
   --chart-1-soft: #4E8EA2;
   --chart-2: #E2AE4B;
-  --chart-3: #F28B7D;
+  --chart-3: #4E8EA2;
   --chart-4: #8AA7B8;
   --chart-5: #BDD8E9;
   --chart-track: color-mix(in srgb, var(--ink, #E2E8F0) 8%, transparent);
@@ -20,7 +20,7 @@
   --chart-1: #0A4174;
   --chart-1-soft: #2F7A8D;
   --chart-2: #C68416;
-  --chart-3: #D14338;
+  --chart-3: #2F7A8D;
   --chart-4: #5B89A6;
   --chart-5: #7BBDE8;
   --chart-track: rgba(10, 27, 48, 0.07);

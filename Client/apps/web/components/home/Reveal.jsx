@@ -22,7 +22,7 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
     return () => io.disconnect();
   }, []);
   return (
-    <Tag ref={ref} className={`${styles.reveal} ${className}`} style={{ '--d': `${delay}ms` }} {...rest}>
+    <Tag ref={ref} className={`${styles.reveal} ${className}`} style={{ '--d': `${delay}ms` }} suppressHydrationWarning {...rest}>
       {children}
     </Tag>
   );
