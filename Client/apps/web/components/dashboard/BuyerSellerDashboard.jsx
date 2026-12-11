@@ -39,6 +39,7 @@ export function BuyerSellerOrdersView({ label, allLabel, sellerLabel, buyerLabel
 export default function BuyerSellerDashboard({
   header,
   statsGrid,
+  analyticsPanel,
   performanceChart,
   breakdownCard,
   monthlyActivity,
@@ -51,11 +52,13 @@ export default function BuyerSellerDashboard({
     <div className="db-root">
       {header}
       {statsGrid}
-      <div className="db-analyticsGrid">
-        <div className="db-analyticsMain">{performanceChart}</div>
-        <div className="db-analyticsMid">{monthlyActivity}</div>
-        <div className="db-analyticsSide">{breakdownCard}</div>
-      </div>
+      {analyticsPanel || (
+        <div className="db-analyticsGrid">
+          <div className="db-analyticsMain">{performanceChart}</div>
+          <div className="db-analyticsMid">{monthlyActivity}</div>
+          <div className="db-analyticsSide">{breakdownCard}</div>
+        </div>
+      )}
       <div className="db-bottomGrid">
         <div className="db-bottomMain">{recentListings}</div>
         <div className="db-bottomSide">{recentActivity}</div>

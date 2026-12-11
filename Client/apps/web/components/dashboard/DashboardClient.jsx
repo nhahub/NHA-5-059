@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { ensureAccessToken, getAccessToken } from '@/api/client';
 import { getDashboardStats } from '@/api/dashboard';
@@ -28,6 +28,7 @@ import WalletSection from './WalletSection';
 import CountUp from '@/components/home/CountUp';
 import Reveal from '@/components/home/Reveal';
 import ListingCard from '@/components/marketplace/listings/ListingCard';
+import Pagination from '@/components/marketplace/listings/Pagination';
 import AuctionCard from '@/components/marketplace/auctions/AuctionCard';
 import { AUCTION_SETTLEMENT_STATES, auctionState } from '@bikia/catalog/auctions';
 import { EmptySection, SettingsSection } from '../../../Dashboard/components/shared/Header/Header';
@@ -57,6 +58,14 @@ import { useUserNotificationsState } from '@/components/providers/UserNotificati
 import { getUnreadNotificationTargets, orderHasUnreadNotification, orderMatchesRef } from '../navbar/notification-targets';
 import LanguageSwitch from '../navbar/LanguageSwitch';
 import ThemeToggle from '../navbar/ThemeToggle';
+import {
+  ComboRevenueChart,
+  OutcomeSplineChart,
+  RangePills,
+  RankedProgressCard,
+  SegmentedDonutCard,
+  VerticalStageBarsCard,
+} from '../../../Dashboard/components/shared/AnalyticsCharts';
 
 async function authHeaders() {
   const token = await ensureAccessToken();
@@ -236,6 +245,132 @@ function RecentListingsTable({ stats, buyerOrders = [], role, onNavigate }) {
   );
 }
 
+function buildUserAnalyticsView(stats, range, role) {
+  const periods = stats?.analytics?.periods;
+  if (periods && periods[range]) return periods[range];
+  const fallbackMap = {
+    '7d': stats?.chart?.days7,
+    '30d': stats?.chart?.days30,
+    '90d': stats?.chart?.days90,
+    '12m': stats?.chart?.monthly,
+  };
+  const series = fallbackMap[range] ?? stats?.chart?.monthly ?? [];
+  const completed = Number(stats?.orders?.completed ?? 0);
+  const pending = Number(stats?.orders?.pending ?? 0);
+  const totalOrders = Math.max(completed + pending, Number(stats?.orders?.total ?? 0));
+  const cancelled = Math.max(0, totalOrders - completed - pending);
+  return {
+    series,
+    summary: {
+      totalOrders,
+      completedOrders: completed,
+      inProgressOrders: pending,
+      cancelledOrders: cancelled,
+      completionPct: totalOrders > 0 ? Math.round((completed / totalOrders) * 100) : 0,
+      completedValue: role === 'BUYER' ? Number(stats?.totals?.purchases ?? 0) : Number(stats?.totals?.sales ?? 0),
+    },
+    outcomeMix: {
+      total: totalOrders,
+      completed,
+      pending,
+      awaitingPayment: 0,
+      cancelled,
+      completedValue: role === 'BUYER' ? Number(stats?.totals?.purchases ?? 0) : Number(stats?.totals?.sales ?? 0),
+    },
+    topListings: [],
+  };
+}
+
+function UserAnalyticsSection({ stats, role, activeRole, loading = false, monthlyActivity }) {
+  const { t, lang, money, number, fill } = useFormat();
+  const [range, setRange] = useState('30d');
+  const resolvedRole = activeRole ?? role;
+  const isBuyerLike = resolvedRole === 'BUYER' || resolvedRole === 'DRIVER';
+  const isSellerCapable = SELLER_ROLES.includes(resolvedRole) || COMPANY_ROLES.includes(resolvedRole);
+
+  if (loading) {
+    return (
+      <div className={"db-analyticsGrid"}>
+        <div className={"db-analyticsMain"}><SkeletonChartPanel /></div>
+        <div className={"db-analyticsMid"}><SkeletonTiles /></div>
+        <div className={"db-analyticsSide"}><SkeletonTiles /></div>
+      </div>
+    );
+  }
+
+  const period = buildUserAnalyticsView(stats, range, resolvedRole);
+  const series = period.series ?? [];
+  const summary = period.summary ?? {};
+  const mix = period.outcomeMix ?? {};
+  const pipeline = stats?.analytics?.listingPipeline ?? {};
+  const rangeOptions = [
+    { key: '7d', label: t('bd.chart.range7d') },
+    { key: '30d', label: t('bd.chart.range30d') },
+    { key: '90d', label: t('bd.chart.range90d') },
+    { key: '12m', label: t('bd.chart.range12m') },
+  ];
+  const rangeSubs = {
+    '7d': t('bd.chart.last7d'),
+    '30d': t('bd.chart.last30d'),
+    '90d': t('bd.chart.last90d'),
+    '12m': t('bd.chart.last12m'),
+  };
+  const outcomeSeries = [
+    { key: 'completed', label: t('bd.status.completed'), color: 'var(--chart-1)', total: summary.completedOrders ?? 0 },
+    { key: 'inProgress', label: t('bd.chart.inProgress'), color: 'var(--chart-2)', total: summary.inProgressOrders ?? 0 },
+    { key: 'cancelled', label: t('bd.status.cancelled'), color: 'var(--chart-3)', total: summary.cancelledOrders ?? 0 },
+  ];
+  const outcomeSegments = [
+    { key: 'completed', label: t('bd.status.completed'), value: mix.completed ?? 0, color: 'var(--chart-1)' },
+    { key: 'awaiting', label: t('bd.chart.awaitingPay'), value: mix.awaitingPayment ?? 0, color: 'color-mix(in srgb, var(--chart-1) 45%, var(--chart-card, #fff))' },
+    { key: 'pending', label: t('bd.status.pending'), value: mix.pending ?? 0, color: 'var(--chart-2)' },
+    { key: 'cancelled', label: t('bd.status.cancelled'), value: mix.cancelled ?? 0, color: 'var(--chart-3)' },
+  ];
+  const listingItems = [
+    { key: 'published', label: t('bd.chart.published'), value: pipeline.published ?? 0, color: 'var(--chart-1)' },
+    { key: 'pending', label: t('bd.chart.pendingReview'), value: pipeline.pendingReview ?? 0, color: 'var(--chart-2)' },
+    { key: 'sold', label: t('bd.chart.soldArchived'), value: pipeline.soldOrArchived ?? 0, color: 'var(--chart-4)' },
+    { key: 'draft', label: t('bd.chart.draft'), value: pipeline.draftOrPaused ?? 0, color: 'var(--chart-5)' },
+  ];
+  const salesTotal = series.reduce((acc, pt) => acc + Number(pt.sales ?? 0), 0);
+  const buyTotal = series.reduce((acc, pt) => acc + Number(pt.purchases ?? 0), 0);
+  const outcomeSub = fill(t('bd.chart.outcomeSummary'), {
+    pct: number(summary.completionPct ?? 0),
+    total: number(summary.totalOrders ?? 0),
+  });
+  const mixSub = fill(t('bd.chart.completedWorth'), { amount: money(mix.completedValue ?? 0) });
+  const volumeSub = fill(t('bd.chart.volumeSub'), { sales: money(salesTotal), purchases: money(buyTotal) });
+
+  return (
+    <div className={"bk-ana"}>
+      <div className={"bk-sectionBar"}>
+        <div>
+          <h2 className={"bk-sectionHeading"}>{t('bd.chart.title')}</h2>
+          <p className={"bk-sectionSub"}>{rangeSubs[range]}</p>
+        </div>
+        <RangePills value={range} onChange={setRange} options={rangeOptions} ariaLabel={t('bd.chart.range')} />
+      </div>
+
+      <div className={"bk-grid2"}>
+        <OutcomeSplineChart title={t('bd.chart.ordersOutcome')} subtitle={outcomeSub} points={series} seriesConfig={outcomeSeries} range={range} language={lang} emptyText={t('bd.chart.emptyText')} />
+        <SegmentedDonutCard title={t('bd.chart.outcomeMix')} subtitle={mixSub} centerLabel={t('bd.orders')} segments={outcomeSegments} language={lang} emptyText={t('bd.donut.empty')} />
+      </div>
+
+      <div className={"bk-grid2"}>
+        <ComboRevenueChart title={t('bd.chart.volumeCombo')} subtitle={volumeSub} points={series} barKey={isBuyerLike ? 'purchases' : 'sales'} lineKey={isBuyerLike ? 'orders' : 'purchases'} barLabel={isBuyerLike ? t('bd.purchases') : t('bd.sales')} lineLabel={isBuyerLike ? t('bd.orders') : t('bd.purchases')} range={range} language={lang} unitLabel={t('auc.unit.egp')} emptyText={t('bd.chart.emptyText')} />
+        <RankedProgressCard title={t('bd.chart.topMaterials')} subtitle={t('bd.chart.topMaterialsSub')} items={period.topListings ?? []} language={lang} unitLabel={t('auc.unit.egp')} emptyText={t('bd.chart.empty')} />
+      </div>
+
+      <div className={"bk-grid2"}>
+        {isSellerCapable && (
+          <VerticalStageBarsCard title={t('bd.chart.listingPipeline')} subtitle={t('bd.chart.listingPipelineSub')} items={listingItems} language={lang} />
+        )}
+        {monthlyActivity}
+      </div>
+    </div>
+  );
+}
+
 function DashboardOverview({ stats, role, activeRole, onNavigate, loading = false }) {
   const { t } = useFormat();
   const isBuyerLike = role === 'BUYER' || role === 'DRIVER';
@@ -248,10 +383,14 @@ function DashboardOverview({ stats, role, activeRole, onNavigate, loading = fals
   const listingsTable = (
     <RecentListingsTable stats={stats} buyerOrders={buyerOrders} role={role} onNavigate={onNavigate} />
   );
+  const monthlyNode = loading ? <SkeletonTiles /> : <MonthlyActivity stats={stats} role={resolvedRole === 'SELLER_BUYER' || COMPANY_ROLES.includes(resolvedRole) ? 'SELLER_BUYER' : role} />;
+  const analyticsPanel = (
+    <UserAnalyticsSection stats={stats} role={role} activeRole={resolvedRole} loading={loading} monthlyActivity={monthlyNode} />
+  );
 
   if (resolvedRole === 'SELLER_BUYER' || COMPANY_ROLES.includes(resolvedRole)) {
     return (
-      <BuyerSellerDashboard header={header} statsGrid={loading ? <SkeletonStatGrid /> : <StatisticsGrid stats={stats} role="SELLER_BUYER" />} performanceChart={loading ? <SkeletonChartPanel /> : <PerformanceChart chart={stats.chart} available={ordersAvailable} />} breakdownCard={loading ? <SkeletonTiles /> : <BreakdownDonutCard stats={stats} role="SELLER_BUYER" />} monthlyActivity={loading ? <SkeletonTiles /> : <MonthlyActivity stats={stats} role="SELLER_BUYER" />} recentListings={loading ? <SkeletonTiles /> : listingsTable} recentActivity={loading ? <SkeletonActivityList /> : <RecentActivity activity={stats.activity} available={ordersAvailable} role="SELLER_BUYER" />} incomingRequests={loading ? <SkeletonRequestCards /> : <IncomingRequests requests={stats.incoming} total={stats.pendingRequests} available={stats.availability.orders} />} buyerOrdersPreview={loading ? <SkeletonRequestCards /> : <BuyerOrdersPreview orders={buyerOrders} available={ordersAvailable} />} />
+      <BuyerSellerDashboard header={header} statsGrid={loading ? <SkeletonStatGrid /> : <StatisticsGrid stats={stats} role="SELLER_BUYER" />} analyticsPanel={analyticsPanel} recentListings={loading ? <SkeletonTiles /> : listingsTable} recentActivity={loading ? <SkeletonActivityList /> : <RecentActivity activity={stats.activity} available={ordersAvailable} role="SELLER_BUYER" />} incomingRequests={loading ? <SkeletonRequestCards /> : <IncomingRequests requests={stats.incoming} total={stats.pendingRequests} available={stats.availability.orders} />} buyerOrdersPreview={loading ? <SkeletonRequestCards /> : <BuyerOrdersPreview orders={buyerOrders} available={ordersAvailable} />} />
     );
   }
 
@@ -259,17 +398,7 @@ function DashboardOverview({ stats, role, activeRole, onNavigate, loading = fals
     <div className={"db-root"}>
       {header}
       {loading ? <SkeletonStatGrid /> : <StatisticsGrid stats={stats} role={role} />}
-      <div className={"db-analyticsGrid"}>
-        <div className={"db-analyticsMain"}>
-          {loading ? <SkeletonChartPanel /> : <PerformanceChart chart={stats.chart} available={ordersAvailable} />}
-        </div>
-        <div className={"db-analyticsMid"}>
-          {loading ? <SkeletonTiles /> : <MonthlyActivity stats={stats} role={role} />}
-        </div>
-        <div className={"db-analyticsSide"}>
-          {loading ? <SkeletonTiles /> : <BreakdownDonutCard stats={stats} role={role} />}
-        </div>
-      </div>
+      {analyticsPanel}
       <div className={"db-bottomGrid"}>
         <div className={"db-bottomMain"}>
           {loading ? <SkeletonTiles /> : listingsTable}
@@ -686,6 +815,20 @@ function normalizeArchivedCard(listing) {
   };
 }
 
+const MY_ITEMS_PAGE_SIZE = 12;
+
+function useClientPagination(items, deps = []) {
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    setPage(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  const totalPages = Math.max(1, Math.ceil(items.length / MY_ITEMS_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paged = items.slice((safePage - 1) * MY_ITEMS_PAGE_SIZE, safePage * MY_ITEMS_PAGE_SIZE);
+  return { page: safePage, totalPages, setPage, paged };
+}
+
 function MyListings({ listings = [], currentUserId = '', canManageCompany = false, onDeleted, onRestored, loading = false }) {
   const { t } = useFormat();
   const [confirmTarget, setConfirmTarget] = useState(null);
@@ -825,6 +968,8 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
         const cid = String(item.createdById ?? item.ownerId ?? item.sellerId ?? '');
         return !cid || cid === String(currentUserId);
       });
+  const listPaging = useClientPagination(visibleItems, [visibleGroup]);
+  const archPaging = useClientPagination(visibleArchived, [inArchive]);
 
   if (loading) {
     return <SkeletonCards count={6} grid />;
@@ -846,9 +991,12 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
           {archiveLoading ? (
             <SkeletonCards count={4} grid />
           ) : visibleArchived.length ? (
-            <ul className="db-favGrid">
-              {visibleArchived.map((listing) => renderCard(listing, true))}
-            </ul>
+            <>
+              <ul className="db-favGrid">
+                {archPaging.paged.map((listing) => renderCard(listing, true))}
+              </ul>
+              <Pagination page={archPaging.page} totalPages={archPaging.totalPages} onChange={archPaging.setPage} />
+            </>
           ) : (
             <EmptySection title={t('listings.manage.archive.title')} message={t('listings.manage.archive.empty')} t={t} />
           )}
@@ -885,9 +1033,12 @@ function MyListings({ listings = [], currentUserId = '', canManageCompany = fals
             </div>
           )}
           {visibleItems.length ? (
-            <ul key={visibleGroup} className="db-favGrid db-favGridSwitch">
-              {visibleItems.map((listing) => renderCard(listing, false))}
-            </ul>
+            <>
+              <ul key={visibleGroup} className="db-favGrid db-favGridSwitch">
+                {listPaging.paged.map((listing) => renderCard(listing, false))}
+              </ul>
+              <Pagination page={listPaging.page} totalPages={listPaging.totalPages} onChange={listPaging.setPage} />
+            </>
           ) : (
             <div className="db-centeredEmpty">
               <EmptySection title={t('nav.myListings')} message={t('dash.common.noData')} t={t} />
@@ -1018,6 +1169,8 @@ function MyAuctions({ auctions = [], loading = false, onChanged }) {
   const tabs = useMemo(() => [{ key: 'ALL', items: auctions }, ...groups], [auctions, groups]);
   const visibleGroup = tabs.some((tab) => tab.key === activeGroup) ? activeGroup : 'ALL';
   const visibleItems = tabs.find((tab) => tab.key === visibleGroup)?.items ?? [];
+  const auctionPaging = useClientPagination(visibleItems, [visibleGroup]);
+  const auctionArchPaging = useClientPagination(archived, [inArchive]);
 
   const renderCard = (auction, archivedView) => {
     const state = auctionState(auction);
@@ -1057,9 +1210,12 @@ function MyAuctions({ auctions = [], loading = false, onChanged }) {
           {archiveLoading ? (
             <SkeletonCards count={4} grid />
           ) : archived.length ? (
-            <ul className="db-auctionGrid">
-              {archived.map((auction) => renderCard(auction, true))}
-            </ul>
+            <>
+              <ul className="db-auctionGrid">
+                {auctionArchPaging.paged.map((auction) => renderCard(auction, true))}
+              </ul>
+              <Pagination page={auctionArchPaging.page} totalPages={auctionArchPaging.totalPages} onChange={auctionArchPaging.setPage} />
+            </>
           ) : (
             <EmptySection title={t('auc.manage.archiveView')} message={t('auc.manage.archiveEmpty')} t={t} />
           )}
@@ -1100,9 +1256,12 @@ function MyAuctions({ auctions = [], loading = false, onChanged }) {
               <EmptySection title={t('bd.nav.auctions')} message={t('dash.common.noData')} t={t} />
             </div>
           ) : (
-            <ul key={visibleGroup} className="db-auctionGrid">
-              {visibleItems.map((auction) => renderCard(auction, false))}
-            </ul>
+            <>
+              <ul key={visibleGroup} className="db-auctionGrid">
+                {auctionPaging.paged.map((auction) => renderCard(auction, false))}
+              </ul>
+              <Pagination page={auctionPaging.page} totalPages={auctionPaging.totalPages} onChange={auctionPaging.setPage} />
+            </>
           )}
         </>
       )}
@@ -2166,64 +2325,6 @@ function IncomingRequests({ requests, total, available }) {
   );
 }
 
-function BreakdownDonutCard({ stats, role = 'SELLER' }) {
-  const { t, number } = useFormat();
-  const completed = Number(stats.orders?.completed ?? 0);
-  const pending = Number(stats.orders?.pending ?? 0);
-  const activeExtra = role === 'BUYER' || role === 'DRIVER'
-    ? Number(stats.deals?.total ?? 0)
-    : Number(stats.activeListings ?? 0) + Number(stats.activeAuctions ?? 0);
-  const segments = [
-    { key: 'completed', label: t('bd.status.completed'), value: completed, color: 'var(--neon)' },
-    { key: 'pending', label: t('bd.status.pending'), value: pending, color: 'var(--accent2)' },
-    { key: 'active', label: role === 'BUYER' || role === 'DRIVER' ? t('bd.stat.deals') : t('bd.stat.listings'), value: activeExtra, color: 'var(--muted-teal, #4E8EA2)' },
-  ];
-  const total = segments.reduce((sum, item) => sum + item.value, 0);
-  const r = 68;
-  const circ = 2 * Math.PI * r;
-  let offset = 0;
-
-  return (
-    <Reveal as="section" className={"db-section db-fill"} aria-labelledby="bd-donut-title">
-      <div className={"db-sectionHead"}>
-        <div>
-          <h2 id="bd-donut-title" className={"db-sectionTitle"}>{t('bd.stat.orders')}</h2>
-          <p className={"db-sectionSub"}>{t('bd.chart.overview')}</p>
-        </div>
-      </div>
-      <div className={"bikia-donutBody"}>
-        <div className={"bikia-donutChart"}>
-          <svg viewBox="0 0 180 180" aria-hidden="true">
-            <circle cx="90" cy="90" r={r} fill="none" stroke="var(--line)" strokeWidth="18" />
-            {total > 0 && segments.map((seg) => {
-              const frac = seg.value / total;
-              const dash = frac * circ;
-              const el = <circle key={seg.key} cx="90" cy="90" r={r} fill="none" stroke={seg.color} strokeWidth="18" strokeDasharray={`${dash} ${circ - dash}`} strokeDashoffset={-offset} transform="rotate(-90 90 90)" />;
-              offset += dash;
-              return el;
-            })}
-            <text x="90" y="86" textAnchor="middle" className={"bikia-donutTotal"}>{number(total)}</text>
-            <text x="90" y="106" textAnchor="middle" className={"bikia-donutLabel"}>{t('bd.orders')}</text>
-          </svg>
-        </div>
-        <ul className={"bikia-donutLegend"}>
-          {segments.map((seg) => {
-            const pct = total > 0 ? Math.round((seg.value / total) * 100) : 0;
-            return (
-              <li key={seg.key}>
-                <i style={{ background: seg.color }} aria-hidden="true" />
-                <span className={"bikia-donutName"}>{seg.label}</span>
-                <b>{number(seg.value)}</b>
-                <span className={"bikia-donutPct"}>{pct}%</span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </Reveal>
-  );
-}
-
 function MonthlyActivity({ stats, role = 'SELLER' }) {
   const { t } = useFormat();
   const { availability, month } = stats;
@@ -2278,296 +2379,6 @@ function MonthlyActivity({ stats, role = 'SELLER' }) {
   );
 }
 
-const HEIGHT = 288;
-const MARGIN = { top: 18, right: 18, bottom: 36, left: 56 };
-const INSET = 12;
-const TICKS = 4;
-const MIN_LABEL_GAP = 32;
-
-const SERIES = {
-  sales: { labelKey: 'bd.sales', money: true },
-  purchases: { labelKey: 'bd.purchases', money: true },
-  orders: { labelKey: 'bd.orders', money: false },
-};
-
-const METRICS = {
-  overview: ['sales', 'purchases'],
-  sales: ['sales'],
-  purchases: ['purchases'],
-  orders: ['orders'],
-};
-
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-
-function useWidth(ref) {
-  const [width, setWidth] = useState(640);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(260, Math.round(entry.contentRect.width))));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return width;
-}
-
-function useInView(ref) {
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    if (!('IntersectionObserver' in window)) {
-      setSeen(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setSeen(true);
-        observer.disconnect();
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return seen;
-}
-
-function PerformanceChart({ chart, available }) {
-  const { t, lang, money, compact, number, date } = useFormat();
-  const [metric, setMetric] = useState('overview');
-  const [range, setRange] = useState('monthly');
-  const [active, setActive] = useState(null);
-  const plotRef = useRef(null);
-  const width = useWidth(plotRef);
-  const seen = useInView(plotRef);
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-
-  const token = `${metric}-${range}`;
-  const [drawnToken, setDrawnToken] = useState('');
-  const drawn = drawnToken === token;
-
-  useEffect(() => {
-    if (!seen) return undefined;
-    let second = 0;
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => setDrawnToken(token));
-    });
-    return () => {
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
-    };
-  }, [seen, token]);
-
-  const points = chart[range];
-  const keys = METRICS[metric];
-  const count = points.length;
-
-  const model = useMemo(() => {
-    const plotWidth = width - MARGIN.left - MARGIN.right;
-    const plotHeight = HEIGHT - MARGIN.top - MARGIN.bottom;
-    const maxValue = Math.max(0, ...keys.flatMap((key) => points.map((point) => point[key])));
-    const scale = niceScale(maxValue, { integers: !keys.some((key) => SERIES[key].money), count: TICKS });
-    const xAt = (index) => MARGIN.left + INSET + (plotWidth - INSET * 2) * (count === 1 ? 0.5 : index / (count - 1));
-    const yAt = (value) => MARGIN.top + plotHeight - (value / scale.top) * plotHeight;
-    const lines = keys.map((key) => {
-      const coords = points.map((point, index) => ({ x: xAt(index), y: yAt(point[key]) }));
-      return { key, coords, line: smoothPath(coords), area: areaPath(coords, MARGIN.top + plotHeight) };
-    });
-    return { plotWidth, plotHeight, scale, xAt, yAt, lines, hasData: maxValue > 0 };
-  }, [width, keys, points, count]);
-
-  const label = (point) =>
-    range === 'monthly'
-      ? date(point.at, { month: 'short', timeZone: 'UTC' })
-      : date(point.end, { day: 'numeric', month: 'short' });
-
-  const longLabel = (point) =>
-    range === 'monthly'
-      ? date(point.at, { month: 'long', year: 'numeric', timeZone: 'UTC' })
-      : `${date(Date.parse(point.end) - 6 * 864e5)} – ${date(point.end)}`;
-
-  const labelEvery = range === 'monthly' && model.plotWidth >= 320
-    ? 1
-    : Math.max(1, Math.ceil(MIN_LABEL_GAP / ((model.plotWidth - INSET * 2) / Math.max(1, count - 1))));
-  const format = (key, value) => (SERIES[key].money ? money(value) : `${number(value)} ${t('bd.chart.ordersUnit')}`);
-
-  const onMove = (event) => {
-    const rect = plotRef.current.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    let nearest = 0;
-    for (let i = 1; i < count; i += 1) {
-      if (Math.abs(model.xAt(i) - x) < Math.abs(model.xAt(nearest) - x)) nearest = i;
-    }
-    setActive(nearest);
-  };
-
-  const onKey = (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    const delta = event.key === 'ArrowRight' ? 1 : -1;
-    setActive((current) => clamp((current ?? (delta > 0 ? -1 : count)) + delta, 0, count - 1));
-  };
-
-  const metricLabel = metric === 'overview' ? t('bd.chart.overview') : t(SERIES[metric].labelKey);
-  const tooltipPoint = active === null ? null : points[active];
-  const tooltipLeft = active === null ? 0 : clamp(model.xAt(active), 92, width - 92);
-
-  return (
-    <Reveal as="section" className={"db-section"} aria-labelledby="bd-chart-title">
-      <div className={"db-sectionHead"}>
-        <div>
-          <h2 id="bd-chart-title" className={"db-sectionTitle"}>
-            {t('bd.chart.title')}
-          </h2>
-          <p className={"db-sectionSub"}>{t('bd.chart.sub')}</p>
-        </div>
-        {available && (
-          <>
-            <div className={"db-controls"}>
-              <div className={"db-segment"} role="group" aria-label={t('bd.chart.metric')}>
-                {Object.keys(METRICS).map((key) => (
-                  <button key={key} type="button" className={"db-segBtn"} aria-pressed={metric === key} onClick={() => setMetric(key)}>
-                    {key === 'overview' ? t('bd.chart.overview') : t(SERIES[key].labelKey)}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className={"db-segment db-segmentRange"} role="group" aria-label={t('bd.chart.range')}>
-              {['monthly', 'weekly'].map((key) => (
-                <button key={key} type="button" className={"db-segBtn"} aria-pressed={range === key} onClick={() => setRange(key)}>
-                  {t(`bd.chart.${key}`)}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-
-      {!available ? (
-        <p className={"db-chartNote"}>
-          <DashIcon name="chart" size={18} />
-          {t('bd.chart.unavailable')}
-        </p>
-      ) : (
-        <>
-          <div ref={plotRef} dir="ltr" className={`${"db-plot"} ${drawn ? "db-drawn" : ''}`} tabIndex={0} role="group" aria-label={t('bd.chart.aria').replace('{metric}', metricLabel)} onPointerMove={onMove} onPointerLeave={() => setActive(null)} onBlur={() => setActive(null)} onKeyDown={onKey}>
-            <svg width={width} height={HEIGHT} viewBox={`0 0 ${width} ${HEIGHT}`} aria-hidden="true">
-              <defs>
-                {keys.map((key) => (
-                  <linearGradient key={key} id={`${uid}-${key}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={`var(--c-${key})`} stopOpacity="0.28" />
-                    <stop offset="100%" stopColor={`var(--c-${key})`} stopOpacity="0" />
-                  </linearGradient>
-                ))}
-              </defs>
-
-              {Array.from({ length: TICKS + 1 }, (_, index) => {
-                const value = model.scale.step * index;
-                const y = model.yAt(value);
-                return (
-                  <g key={index}>
-                    <line className={"db-grid"} x1={MARGIN.left} x2={width - MARGIN.right} y1={y} y2={y} />
-                    <text className={"db-axis"} x={MARGIN.left - 10} y={y + 4} textAnchor="end">
-                      {compact(value)}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {points.map((point, index) =>
-                index % labelEvery === 0 || index === count - 1 ? (
-                  <text key={point.at} className={"db-axis"} x={model.xAt(index)} y={HEIGHT - 12} textAnchor="middle">
-                    {label(point)}
-                  </text>
-                ) : null,
-              )}
-
-              {model.hasData && (
-                <g key={token} className={"db-series"}>
-                  {model.lines.map((entry) => (
-                    <g key={entry.key} style={{ '--series': `var(--c-${entry.key})` }}>
-                      <path className={"db-area"} d={entry.area} fill={`url(#${uid}-${entry.key})`} />
-                      <path className={"db-line"} d={entry.line} pathLength="1" />
-                      {entry.coords.map((coord, index) => (
-                        <circle key={index} className={"db-dot"} cx={coord.x} cy={coord.y} r="3.5" style={{'--i': index}} />
-                      ))}
-                    </g>
-                  ))}
-                </g>
-              )}
-
-              {model.hasData && active !== null && (
-                <g className={"db-hover"}>
-                  <line x1={model.xAt(active)} x2={model.xAt(active)} y1={MARGIN.top} y2={HEIGHT - MARGIN.bottom} />
-                  {model.lines.map((entry) => (
-                    <circle key={entry.key} cx={entry.coords[active].x} cy={entry.coords[active].y} r="6" style={{'--series': `var(--c-${entry.key})`}} />
-                  ))}
-                </g>
-              )}
-            </svg>
-
-            {model.hasData && tooltipPoint && (
-              <div className={"db-tooltip"} style={{ insetInlineStart: tooltipLeft }} role="status">
-                <strong>{longLabel(tooltipPoint)}</strong>
-                {keys.map((key) => (
-                  <span key={key} className={"db-tipRow"}>
-                    <i style={{ background: `var(--c-${key})` }} aria-hidden="true" />
-                    {t(SERIES[key].labelKey)}
-                    <b>{format(key, tooltipPoint[key])}</b>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {!model.hasData && (
-              <div className={"db-chartEmpty"} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-                <DashIcon name="chart" size={22} />
-                <strong>{t('bd.chart.empty')}</strong>
-                <span>{t('bd.chart.emptyText')}</span>
-              </div>
-            )}
-          </div>
-
-          <ul className={"db-legend"}>
-            {keys.map((key) => (
-              <li key={key}>
-                <i style={{ background: `var(--c-${key})` }} aria-hidden="true" />
-                {t(SERIES[key].labelKey)}
-              </li>
-            ))}
-          </ul>
-
-          <table className={"db-srOnly"}>
-            <caption>{metricLabel}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t('bd.chart.range')}</th>
-                {keys.map((key) => (
-                  <th key={key} scope="col">
-                    {t(SERIES[key].labelKey)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {points.map((point) => (
-                <tr key={point.at}>
-                  <th scope="row">{longLabel(point)}</th>
-                  {keys.map((key) => (
-                    <td key={key}>{format(key, point[key])}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
-    </Reveal>
-  );
-}
-
 function RecentActivity({ activity, available, role = 'SELLER' }) {
   const { t } = useFormat();
   const isBuyerLike = role === 'BUYER' || role === 'DRIVER';
@@ -2603,7 +2414,7 @@ function RecentActivity({ activity, available, role = 'SELLER' }) {
         </div>
       ) : (
         <ul className={"db-activityList"}>
-          {activity.map((item) => (
+          {activity.slice(0, 5).map((item) => (
             <ActivityItem key={item.id} activity={item} />
           ))}
         </ul>
@@ -2830,69 +2641,6 @@ function StatusPill({ status }) {
       {t(`bd.status.${status}`)}
     </span>
   );
-}
-
-function niceScale(max, { integers = false, count = 4 } = {}) {
-  if (!(max > 0)) return { step: 1, top: count };
-  const raw = max / count;
-  const power = 10 ** Math.floor(Math.log10(raw));
-  const fraction = raw / power;
-  let nice = 10;
-  if (fraction <= 1) nice = 1;
-  else if (fraction <= 2) nice = 2;
-  else if (fraction <= 2.5) nice = 2.5;
-  else if (fraction <= 5) nice = 5;
-  const step = integers ? Math.max(1, Math.ceil(nice * power)) : nice * power;
-  return { step, top: step * count };
-}
-
-function smoothPath(points) {
-  if (points.length === 0) return '';
-  if (points.length === 1) return `M${points[0].x} ${points[0].y}`;
-  const count = points.length;
-  const dx = [];
-  const slope = [];
-  for (let i = 0; i < count - 1; i += 1) {
-    dx.push(points[i + 1].x - points[i].x);
-    slope.push((points[i + 1].y - points[i].y) / dx[i]);
-  }
-  const tangent = new Array(count);
-  tangent[0] = slope[0];
-  tangent[count - 1] = slope[count - 2];
-  for (let i = 1; i < count - 1; i += 1) {
-    tangent[i] = slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2;
-  }
-  for (let i = 0; i < count - 1; i += 1) {
-    if (slope[i] === 0) {
-      tangent[i] = 0;
-      tangent[i + 1] = 0;
-      continue;
-    }
-    const a = tangent[i] / slope[i];
-    const b = tangent[i + 1] / slope[i];
-    const size = a * a + b * b;
-    if (size > 9) {
-      const factor = 3 / Math.sqrt(size);
-      tangent[i] = factor * a * slope[i];
-      tangent[i + 1] = factor * b * slope[i];
-    }
-  }
-  let path = `M${points[0].x} ${points[0].y}`;
-  for (let i = 0; i < count - 1; i += 1) {
-    const step = dx[i] / 3;
-    const c1 = `${points[i].x + step} ${points[i].y + tangent[i] * step}`;
-    const c2 = `${points[i + 1].x - step} ${points[i + 1].y - tangent[i + 1] * step}`;
-    path += ` C${c1} ${c2} ${points[i + 1].x} ${points[i + 1].y}`;
-  }
-  return path;
-}
-
-function areaPath(points, baseline) {
-  if (points.length < 2) return '';
-  const line = smoothPath(points);
-  const last = points[points.length - 1];
-  const first = points[0];
-  return `${line} L${last.x} ${baseline} L${first.x} ${baseline} Z`;
 }
 
 function useFormat() {

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { DIRS } from '@bikia/i18n/config';
@@ -14,173 +14,10 @@ import styles from './BikoAssistant.module.css';
 
 const HIDE_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password', '/verify-email', '/dashboard/chats'];
 const BLOCKED_ROLES = ['PLATFORM_ADMIN', 'SITE_ADMIN', 'ADMIN_WEBSITE', 'SUPPORT', 'SUPPORT_TEAM'];
+const FAB_W = 96;
+const FAB_H = 40;
+const SUPPORT_SLOT = 160;
 const ARABIC_RE = /[\u0600-\u06FF]/;
-
-const PAGE_STOPS = {
-  home: [
-    {
-      selector: '[data-guide-stop="hero"]',
-      titleAr: 'بوابة السوق الصناعي',
-      titleEn: 'Exchange Entrance',
-      ar: 'من هنا تبدأ: تصفّح السوق الفوري أو ادخل المزادات الحية مباشرة.',
-      en: 'Start here: jump into live industrial listings or explore bulk auctions.',
-    },
-    {
-      selector: '[data-guide-stop="about"]',
-      titleAr: 'فكرة بيكيا',
-      titleEn: 'About BIKIA',
-      ar: 'هنا بنربط المصانع اللي عندها فوائض خامات بمشترين موثوقين في مصر.',
-      en: 'We connect surplus factory stock directly with verified B2B buyers.',
-    },
-    {
-      selector: '[data-guide-stop="stats"]',
-      titleAr: 'إحصائيات المنصة',
-      titleEn: 'Live Activity',
-      ar: 'تابع أرقام الشركات، الإعلانات المنشورة، وقيمة الصفقات الحقيقية.',
-      en: 'Track live companies, published lots, and completed transaction volume.',
-    },
-    {
-      selector: '[data-guide-stop="materials"]',
-      titleAr: 'فئات الخامات',
-      titleEn: 'Material Families',
-      ar: 'اضغط على عائلة الخامة (معادن، بلاستيك، ورق...) لفتح عروضها فوراً.',
-      en: 'Click any raw material family to filter marketplace lots instantly.',
-    },
-    {
-      selector: '[data-guide-stop="featured"]',
-      titleAr: 'أحدث الإعلانات',
-      titleEn: 'Featured Lots',
-      ar: 'شوف أحدث الدفعات: سعر ثابت للدفعة كلها أو تسعير مرن للوحدة.',
-      en: 'Browse fresh verified stock with fixed total or dynamic unit pricing.',
-    },
-    {
-      selector: '[data-guide-stop="roles"]',
-      titleAr: 'رحلة المشتري والبائع',
-      titleEn: 'Buyer & Seller Flow',
-      ar: 'بدّل بين «مشتري» و«بائع» عشان تشوف خطوات الشراء أو البيع.',
-      en: 'Switch between Buyer and Seller tabs to preview your exact workflow.',
-    },
-    {
-      selector: '[data-guide-stop="auctions"]',
-      titleAr: 'المزادات الحية',
-      titleEn: 'Live Auctions',
-      ar: 'للكميات الضخمة بالجملة: شارك في المزادات التنافسية من هنا.',
-      en: 'Moving bulk factory lots? Enter competitive live auctions here.',
-    },
-  ],
-  listings: [
-    {
-      selector: '[data-guide-stop="listings-create"]',
-      titleAr: 'نشر إعلان أو فتح الفلاتر',
-      titleEn: 'Create or Filter',
-      ar: 'اضغط «إضافة إعلان» لو عندك خامات للبيع، أو افتح الفلاتر الجانبية.',
-      en: 'Click Add Listing to sell surplus stock, or toggle the side filters.',
-    },
-    {
-      selector: '[data-guide-stop="listings-search"]',
-      titleAr: 'البحث الذكي',
-      titleEn: 'Smart Search',
-      ar: 'ابحث بالاسم أو استخدم البحث بالكاميرا أو الصوت للوصول للخامة أسرع.',
-      en: 'Search by keyword, camera image, or voice to find materials fast.',
-    },
-    {
-      selector: '[data-guide-stop="listings-results"]',
-      titleAr: 'تصفّح العروض',
-      titleEn: 'Browse Results',
-      ar: 'كل كارت يعرض السعر والكمية المتاحة — اضغط عليه لطلب الشراء أو المعاينة.',
-      en: 'Each card shows price & stock — open any lot to request purchase or inspection.',
-    },
-  ],
-  listingDetail: [
-    {
-      selector: '[data-guide-stop="listing-gallery"]',
-      titleAr: 'صور وفيديو الخامة',
-      titleEn: 'Lot Media',
-      ar: 'تصفح صور وفيديو الخامة وتأكد من حالتها قبل تقديم الطلب.',
-      en: 'Inspect material photos and videos closely before placing a request.',
-    },
-    {
-      selector: '[data-guide-stop="listing-specs"]',
-      titleAr: 'المواصفات والكمية',
-      titleEn: 'Specifications',
-      ar: 'راجع المواصفات الفنية، مكان التسليم، والحد الأدنى للكمية هنا.',
-      en: 'Review technical specs, location, and minimum order quantity here.',
-    },
-    {
-      selector: '[data-guide-stop="listing-actions"]',
-      titleAr: 'طلب الشراء أو المعاينة',
-      titleEn: 'Purchase & Inspection',
-      ar: 'من هنا تقدر تطلب شراء الكمية، عرض سعر، أو حجز معاينة ميدانية.',
-      en: 'Submit a purchase request, request a quote, or book an inspection here.',
-    },
-  ],
-  listingNew: [
-    {
-      selector: '[data-guide-stop="listing-wizard"]',
-      titleAr: 'خطوات نشر الإعلان',
-      titleEn: 'Listing Wizard',
-      ar: 'امشِ بالترتيب: اختار الخامة، الكمية، السعر، والموقع وانشر إعلانك.',
-      en: 'Follow the 5 steps: material, quantity, pricing, location, and review.',
-    },
-  ],
-  auctions: [
-    {
-      selector: '[data-guide-stop="auctions-head"]',
-      titleAr: 'سوق المزادات الحية',
-      titleEn: 'Auctions Exchange',
-      ar: 'هنا مزادات الكميات الكبيرة — أو أنشئ مزاداً جديداً لدفعة مصنعك.',
-      en: 'Browse bulk lot auctions or launch a new auction for your factory stock.',
-    },
-    {
-      selector: '[data-guide-stop="auctions-filters"]',
-      titleAr: 'فلترة المزادات',
-      titleEn: 'Filter Auctions',
-      ar: 'اختار الحالة (مباشر، قادم، منتهي) والفئة والترتيب واضغط تطبيق.',
-      en: 'Filter by live, upcoming, or ended state, category, and sort order.',
-    },
-    {
-      selector: '[data-guide-stop="auctions-results"]',
-      titleAr: 'المزايدة والعداد التنازلي',
-      titleEn: 'Live Bidding Lots',
-      ar: 'راقب أعلى عرض والوقت المتبقي، وادخل المزاد للمشاركة بعرضك.',
-      en: 'Watch current bids and countdowns — open any lot to place your bid.',
-    },
-  ],
-  auctionDetail: [
-    {
-      selector: '[data-guide-stop="auction-gallery"]',
-      titleAr: 'تفاصيل المزاد والوسائط',
-      titleEn: 'Lot Media & Status',
-      ar: 'شاهد صور وفيديو الدفعة وتابع حالة المزاد والعداد التنازلي.',
-      en: 'Check lot photos, videos, and the live auction countdown here.',
-    },
-    {
-      selector: '[data-guide-stop="auction-bid"]',
-      titleAr: 'تقديم عرض أو طلب معاينة',
-      titleEn: 'Place Bid & Inspection',
-      ar: 'اطلب معاينة للدفعة أو ضع مزايدة أعلى من الحد الأدنى قبل الإغلاق.',
-      en: 'Book an inspection or place a bid above the minimum increment.',
-    },
-  ],
-  auctionNew: [
-    {
-      selector: '[data-guide-stop="auction-wizard"]',
-      titleAr: 'إنشاء مزاد جديد',
-      titleEn: 'Auction Wizard',
-      ar: 'حدد تفاصيل الخامة، الكمية، سعر البداية، ومدة المزاد لنشره.',
-      en: 'Set material details, quantity, starting price, and schedule to launch.',
-    },
-  ],
-  general: [
-    {
-      selector: null,
-      titleAr: 'مرشد بيكيا',
-      titleEn: 'BIKIA Guide',
-      ar: 'تصفّح السوق الصناعي أو المزادات، أو افتح الشات بوت لو عندك أي سؤال.',
-      en: 'Explore the marketplace or auctions, or switch to ChatBot for instant help.',
-    },
-  ],
-};
 
 const CHAT_COPY = {
   en: {
@@ -224,17 +61,6 @@ const CHAT_COPY = {
     fallbackReply: 'عذراً، مساعد بيكيا مشغول مؤقتاً الآن. يرجى المحاولة مرة أخرى بعد لحظات.',
   },
 };
-
-function getPageKey(pathname) {
-  if (!pathname || pathname === '/') return 'home';
-  if (pathname === '/listings') return 'listings';
-  if (pathname === '/listings/new') return 'listingNew';
-  if (pathname.startsWith('/listings/')) return 'listingDetail';
-  if (pathname === '/auctions') return 'auctions';
-  if (pathname === '/auctions/new') return 'auctionNew';
-  if (pathname.startsWith('/auctions/')) return 'auctionDetail';
-  return 'general';
-}
 
 function hasBlockedRole(roles) {
   const list = Array.isArray(roles) ? roles : [roles];
@@ -370,9 +196,6 @@ export default function BikoAssistant() {
 
   const [roleBlocked, setRoleBlocked] = useState(false);
   const [panelMode, setPanelMode] = useState('closed');
-  const [stepIndex, setStepIndex] = useState(0);
-  const [bubbleSide, setBubbleSide] = useState('left');
-  const [vAlign, setVAlign] = useState('bottom');
   const [singlePane, setSinglePane] = useState(false);
   const [messages, setMessages] = useState(() => [{ id: 'welcome', from: 'bot', text: CHAT_COPY.en.welcome, buttons: [] }]);
   const [input, setInput] = useState('');
@@ -386,9 +209,9 @@ export default function BikoAssistant() {
   const listRef = useRef(null);
   const sessionIdRef = useRef(null);
   const fileInputRef = useRef(null);
+  const manualPosRef = useRef(null);
+  const didDragRef = useRef(false);
 
-  const pageKey = getPageKey(pathname);
-  const stops = useMemo(() => PAGE_STOPS[pageKey] ?? PAGE_STOPS.general, [pageKey]);
   const hiddenRoute = HIDE_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
   useEffect(() => {
@@ -425,67 +248,35 @@ export default function BikoAssistant() {
     };
   }, []);
 
-  useEffect(() => {
-    setStepIndex(0);
-  }, [pageKey]);
+  const clampTraveler = useCallback((x, y) => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const safeX = Math.max(18, Math.min(vw - FAB_W - 20, x));
+    const safeY = Math.max(92, Math.min(vh - FAB_H - 20, y));
+    return { x: safeX, y: safeY };
+  }, []);
 
-  const positionToStop = useCallback(
-    (idx, immediate = false) => {
+  const placeFab = useCallback(
+    (immediate = false) => {
       const traveler = travelerRef.current;
       if (!traveler || typeof window === 'undefined') return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const mobile = vw < 768;
-      const botSize = mobile ? 66 : 78;
-      const cardOpen = panelMode === 'chooser' || panelMode === 'guide';
-      const defaultX = isAr ? 24 : Math.max(24, vw - botSize - 28);
-      const defaultY = Math.max(92, vh - botSize - 28);
-
-      const applyPos = (x, y) => {
-        const minX = cardOpen && !mobile && x <= vw * 0.5 ? 20 : 18;
-        const maxX = cardOpen && !mobile && x > vw * 0.5 ? vw - botSize - 24 : vw - botSize - 20;
-        let safeX = Math.max(minX, Math.min(maxX, x));
-        const side = safeX > vw * 0.5 ? 'left' : 'right';
-        if (cardOpen && !mobile) {
-          const minSpace = 340;
-          if (side === 'right' && vw - (safeX + botSize) < minSpace) {
-            safeX = Math.max(20, vw - botSize - minSpace);
-          } else if (side === 'left' && safeX < minSpace) {
-            safeX = Math.min(vw - botSize - 24, minSpace);
-          }
-        }
-        const safeY = Math.max(92, Math.min(vh - botSize - 28, y));
-        const align = safeY > vh * 0.56 ? 'bottom' : safeY < vh * 0.34 ? 'top' : 'middle';
-        if (immediate) gsap.set(traveler, { x: safeX, y: safeY });
-        else if (xToRef.current && yToRef.current) {
-          xToRef.current(safeX);
-          yToRef.current(safeY);
-        }
-        setBubbleSide(safeX > vw * 0.5 ? 'left' : 'right');
-        setVAlign(align);
-      };
-
-      if (panelMode !== 'guide') {
-        applyPos(defaultX, defaultY);
-        return;
+      const manual = manualPosRef.current;
+      const rect = traveler.getBoundingClientRect();
+      const fabW = rect.width || FAB_W;
+      const fabH = rect.height || FAB_H;
+      const { x: safeX, y: safeY } = clampTraveler(
+        manual ? manual.x : Math.max(24, vw - SUPPORT_SLOT - fabW),
+        manual ? manual.y : Math.max(92, vh - 20 - fabH),
+      );
+      if (immediate) gsap.set(traveler, { x: safeX, y: safeY });
+      else if (xToRef.current && yToRef.current) {
+        xToRef.current(safeX);
+        yToRef.current(safeY);
       }
-
-      const stop = stops[idx];
-      const targetEl = stop?.selector ? document.querySelector(stop.selector) : null;
-      if (!targetEl) {
-        applyPos(defaultX, defaultY);
-        return;
-      }
-
-      const rect = targetEl.getBoundingClientRect();
-      const targetY = Math.max(92, Math.min(vh - botSize - 28, rect.top + Math.min(rect.height * 0.35, 140)));
-      const preferLeft = idx % 2 === 1;
-      const leftEdge = Math.max(18, rect.left - botSize - 16);
-      const rightEdge = Math.min(vw - botSize - 22, rect.right - botSize + 12);
-      const targetX = mobile ? (isAr ? 16 : vw - botSize - 16) : (preferLeft ? leftEdge : rightEdge);
-      applyPos(targetX, targetY);
     },
-    [isAr, panelMode, stops],
+    [clampTraveler],
   );
 
   useEffect(() => {
@@ -493,45 +284,15 @@ export default function BikoAssistant() {
     if (!traveler) return undefined;
     xToRef.current = gsap.quickTo(traveler, 'x', { duration: 0.55, ease: 'power3.out' });
     yToRef.current = gsap.quickTo(traveler, 'y', { duration: 0.55, ease: 'power3.out' });
-    positionToStop(stepIndex, true);
+    placeFab(true);
     return undefined;
-  }, [positionToStop, stepIndex]);
+  }, [placeFab, panelMode]);
 
   useEffect(() => {
-    if (panelMode !== 'guide') return undefined;
-
-    const findVisibleStop = () => {
-      const vh = window.innerHeight;
-      let bestIdx = stepIndex;
-      let bestDist = Infinity;
-      stops.forEach((stop, idx) => {
-        if (!stop.selector) return;
-        const el = document.querySelector(stop.selector);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < 80 || rect.top > vh - 60) return;
-        const dist = Math.abs(rect.top - vh * 0.28);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      });
-      if (bestIdx !== stepIndex) setStepIndex(bestIdx);
-      positionToStop(bestIdx, false);
-    };
-
-    const onScrollOrResize = () => {
-      window.requestAnimationFrame(findVisibleStop);
-    };
-
-    positionToStop(stepIndex, false);
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize);
-    return () => {
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
-    };
-  }, [panelMode, positionToStop, stepIndex, stops]);
+    const onResize = () => placeFab(false);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [placeFab]);
 
   useEffect(() => {
     const onFabOpen = (event) => {
@@ -555,33 +316,55 @@ export default function BikoAssistant() {
 
   if (hiddenRoute || roleBlocked) return null;
 
-  const goToStop = (nextIdx) => {
-    const wrapped = (nextIdx + stops.length) % stops.length;
-    setStepIndex(wrapped);
-    const stop = stops[wrapped];
-    const targetEl = stop?.selector ? document.querySelector(stop.selector) : null;
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const handleDragStart = (event) => {
+    const traveler = travelerRef.current;
+    if (!traveler || typeof window === 'undefined') return;
+    if (!(event.target instanceof Element) || !event.target.closest('[data-biko-drag]')) return;
+    event.preventDefault();
+
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const rect = traveler.getBoundingClientRect();
+    const baseX = rect.left;
+    const baseY = rect.top;
+    let dragging = false;
+
+    const onMove = (moveEvent) => {
+      const dx = moveEvent.clientX - startX;
+      const dy = moveEvent.clientY - startY;
+      if (!dragging) {
+        if (Math.hypot(dx, dy) < 6) return;
+        dragging = true;
+      }
+      const { x, y } = clampTraveler(baseX + dx, baseY + dy);
+      gsap.set(traveler, { x, y });
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      if (dragging) {
+        const r = traveler.getBoundingClientRect();
+        manualPosRef.current = { x: r.left, y: r.top };
+        didDragRef.current = true;
+      }
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  };
+
+  const handleFabClick = () => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
     }
-    window.setTimeout(() => positionToStop(wrapped, false), 140);
+    openChat();
   };
 
-  const openChooserOrToggle = () => {
-    if (panelMode === 'closed') {
-      setPanelMode('chooser');
-      window.dispatchEvent(new CustomEvent('bikia:fab-open', { detail: 'chatbot' }));
-    } else {
-      setPanelMode('closed');
-    }
-  };
-
-  const startGuideMode = () => {
-    setPanelMode('guide');
-    window.dispatchEvent(new CustomEvent('bikia:fab-open', { detail: 'chatbot' }));
-    window.setTimeout(() => positionToStop(stepIndex, false), 40);
-  };
-
-  const startChatMode = () => {
+  const openChat = () => {
     setPanelMode('chat');
     window.dispatchEvent(new CustomEvent('bikia:fab-open', { detail: 'chatbot' }));
   };
@@ -660,77 +443,13 @@ export default function BikoAssistant() {
     sendText(input);
   };
 
-  const currentStop = stops[stepIndex] ?? stops[0];
-
   return (
     <div className={styles.layer} dir={DIRS[locale]} lang={locale}>
-      {panelMode !== 'chat' && (
-        <div ref={travelerRef} className={styles.traveler} data-bubble-side={bubbleSide} data-v-align={vAlign}>
-          <button type="button" onClick={openChooserOrToggle} className={styles.robotFab} aria-label={isAr ? 'بيكو مساعد بيكيا' : 'BIKO assistant'}>
-            <BikoWorkerSvg className={styles.robotSvg} />
-            <span className={styles.robotTag}>{isAr ? 'بيكو' : 'BIKO'}</span>
+      {panelMode === 'closed' && (
+        <div ref={travelerRef} className={styles.traveler} onPointerDown={handleDragStart}>
+          <button type="button" data-biko-drag onClick={handleFabClick} className={styles.robotFab} aria-label={isAr ? 'بيكو مساعد بيكيا' : 'BIKO assistant'}>
+            {isAr ? 'بيكو' : 'BIKO'}
           </button>
-
-          {panelMode === 'chooser' && (
-            <div className={styles.chooserCard} role="dialog" aria-label={isAr ? 'اختر وضع بيكو' : 'Choose BIKO mode'}>
-              <div className={styles.cardHead}>
-                <span className={styles.cardTitle}>
-                  <span className={styles.statusDot} aria-hidden="true" />
-                  {isAr ? 'أهلاً! محتاج إيه من بيكو؟' : 'Hey! How can BIKO help?'}
-                </span>
-                <button type="button" onClick={() => setPanelMode('closed')} className={styles.miniClose} aria-label={t.closeLabel}>
-                  ×
-                </button>
-              </div>
-              <div className={styles.choiceList}>
-                <button type="button" onClick={startGuideMode} className={styles.choiceBtn}>
-                  <span className={styles.choiceIcon} aria-hidden="true">🧭</span>
-                  <span>
-                    <strong>{isAr ? 'مرشد الصفحة والتنقل' : 'Interactive Page Guide'}</strong>
-                    <small>{isAr ? 'أمشي معاك عند كل نقطة وأشرحلك تعمل إيه' : 'Follow me point-by-point with live instructions'}</small>
-                  </span>
-                </button>
-                <button type="button" onClick={startChatMode} className={styles.choiceBtn}>
-                  <span className={styles.choiceIcon} aria-hidden="true">💬</span>
-                  <span>
-                    <strong>{isAr ? 'الشات بوت الذكي' : 'BIKIA AI ChatBot'}</strong>
-                    <small>{isAr ? 'اسألني عن الخامات والمزادات أو ارفع صور' : 'Ask about lots, auctions, or attach media'}</small>
-                  </span>
-                </button>
-              </div>
-            </div>
-          )}
-
-          {panelMode === 'guide' && (
-            <div className={styles.guideCard}>
-              <div className={styles.cardHead}>
-                <span className={styles.cardTitle}>
-                  <span className={styles.statusDot} aria-hidden="true" />
-                  {isAr ? currentStop.titleAr : currentStop.titleEn}
-                </span>
-                <div className={styles.headActions}>
-                  <button type="button" onClick={startChatMode} className={styles.switchModeBtn}>
-                    {isAr ? 'الشات بوت' : 'ChatBot'}
-                  </button>
-                  <button type="button" onClick={() => setPanelMode('closed')} className={styles.miniClose} aria-label={t.closeLabel}>
-                    ×
-                  </button>
-                </div>
-              </div>
-              <p className={styles.guideText}>{isAr ? currentStop.ar : currentStop.en}</p>
-              <div className={styles.guideFoot}>
-                <span className={styles.stepCount}>{String(stepIndex + 1).padStart(2, '0')} / {String(stops.length).padStart(2, '0')}</span>
-                <div className={styles.stepBtns}>
-                  <button type="button" onClick={() => goToStop(stepIndex - 1)} className={styles.navStepBtn} disabled={stops.length <= 1}>
-                    {isAr ? 'السابق' : 'Prev'}
-                  </button>
-                  <button type="button" onClick={() => goToStop(stepIndex + 1)} className={styles.navStepBtnPrimary} disabled={stops.length <= 1}>
-                    {isAr ? 'النقطة التالية' : 'Next'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       )}
 
@@ -752,9 +471,6 @@ export default function BikoAssistant() {
                       </div>
                     </div>
                     <div className={chatStyles.headControls}>
-                      <button type="button" className={styles.headerSwitchBtn} onClick={startGuideMode}>
-                        {isAr ? 'المرشد' : 'Guide'}
-                      </button>
                       <button type="button" className={chatStyles.iconBtn} onClick={() => setSinglePane((v) => !v)} aria-label={t.toggleFoldLabel} title={t.toggleFoldLabel}>
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
                           <rect x="3" y="5" width="18" height="14" rx="2" />

@@ -30,6 +30,337 @@ const pageArgs = (page, limit) => {
 
 const paginated = (items, total, page, limit) => ({ items, total, page, limit });
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+const utcMonthStart = (ms) => Date.UTC(new Date(ms).getUTCFullYear(), new Date(ms).getUTCMonth(), 1);
+const addUtcMonths = (ms, n) => Date.UTC(new Date(ms).getUTCFullYear(), new Date(ms).getUTCMonth() + n, 1);
+
+function stepBuckets(nowMs, totalDays, count) {
+    const stepMs = (totalDays * DAY_MS) / count;
+    const startMs = nowMs - totalDays * DAY_MS;
+    return Array.from({ length: count }, (_, i) => ({
+        from: Math.round(startMs + i * stepMs),
+        to: Math.round(startMs + (i + 1) * stepMs) + (i === count - 1 ? 1000 : 0),
+    }));
+}
+
+function yearMonthBuckets(nowMs) {
+    const first = addUtcMonths(utcMonthStart(nowMs), -11);
+    return Array.from({ length: 12 }, (_, i) => ({
+        from: addUtcMonths(first, i),
+        to: addUtcMonths(first, i + 1),
+    }));
+}
+
+function summarizePeriod({ buckets, orders, topUps, feeTxs, nowMs }) {
+    const startMs = buckets[0]?.from ?? nowMs;
+    const periodOrders = orders.filter((o) => {
+        const ts = new Date(o.createdAt).getTime();
+        return ts >= startMs && ts <= nowMs + 1000;
+    });
+    const periodTopUps = topUps.filter((t) => {
+        const ts = new Date(t.paidAt || t.createdAt).getTime();
+        return ts >= startMs && ts <= nowMs + 1000;
+    });
+    const periodFees = feeTxs.filter((f) => {
+        const ts = new Date(f.createdAt).getTime();
+        return ts >= startMs && ts <= nowMs + 1000;
+    });
+
+    const series = buckets.map(({ from, to }) => {
+        let completed = 0;
+        let inProgress = 0;
+        let cancelled = 0;
+        let orderFees = 0;
+        for (const o of periodOrders) {
+            const ts = new Date(o.createdAt).getTime();
+            if (ts < from || ts >= to) continue;
+            if (o.status === "COMPLETED") {
+                completed += 1;
+                orderFees += Number(o.platformFee || 0);
+            } else if (["AWAITING_PAYMENT", "ESCROW", "DISPUTED"].includes(o.status)) {
+                inProgress += 1;
+                if (o.status === "ESCROW") orderFees += Number(o.platformFee || 0);
+            } else {
+                cancelled += 1;
+            }
+        }
+        let ledgerFees = 0;
+        for (const f of periodFees) {
+            const ts = new Date(f.createdAt).getTime();
+            if (ts >= from && ts < to) ledgerFees += Number(f.amount || 0);
+        }
+        let topUpsSum = 0;
+        let topUpEgp = 0;
+        for (const t of periodTopUps) {
+            const ts = new Date(t.paidAt || t.createdAt).getTime();
+            if (ts >= from && ts < to) {
+                topUpsSum += Number(t.spxAmount || 0);
+                topUpEgp += Number(t.amountEgp || 0);
+            }
+        }
+        return {
+            at: new Date(from).toISOString(),
+            end: new Date(Math.min(to - 1, nowMs)).toISOString(),
+            completed,
+            inProgress,
+            cancelled,
+            commission: round2(ledgerFees > 0 ? ledgerFees : orderFees),
+            topUps: round2(topUpsSum),
+            topUpEgp: round2(topUpEgp),
+            orders: completed + inProgress + cancelled,
+        };
+    });
+
+    let completedCount = 0;
+    let escrowCount = 0;
+    let awaitingCount = 0;
+    let disputedCount = 0;
+    let cancelledCount = 0;
+    let completedValue = 0;
+    const listingMap = new Map();
+    const companyMap = new Map();
+
+    for (const o of periodOrders) {
+        const amt = Number(o.amount || 0);
+        if (o.status === "COMPLETED") {
+            completedCount += 1;
+            completedValue += amt;
+        } else if (o.status === "ESCROW") {
+            escrowCount += 1;
+        } else if (o.status === "AWAITING_PAYMENT") {
+            awaitingCount += 1;
+        } else if (o.status === "DISPUTED") {
+            disputedCount += 1;
+        } else {
+            cancelledCount += 1;
+        }
+        if (o.listing?.id) {
+            const prev = listingMap.get(o.listing.id) || {
+                id: o.listing.id,
+                title: o.listing.title || "Listing",
+                count: 0,
+                amount: 0,
+            };
+            prev.count += 1;
+            prev.amount = round2(prev.amount + amt);
+            listingMap.set(o.listing.id, prev);
+        }
+        if (o.sellerCompany?.id) {
+            const prev = companyMap.get(o.sellerCompany.id) || {
+                id: o.sellerCompany.id,
+                title: o.sellerCompany.name || "Company",
+                count: 0,
+                amount: 0,
+            };
+            prev.count += 1;
+            prev.amount = round2(prev.amount + amt);
+            companyMap.set(o.sellerCompany.id, prev);
+        }
+    }
+
+    const totalOrders = periodOrders.length;
+    const inProgressOrders = escrowCount + awaitingCount + disputedCount;
+    const completionPct = totalOrders > 0 ? Math.round((completedCount / totalOrders) * 100) : 0;
+    const commissionTotal = round2(series.reduce((sum, p) => sum + p.commission, 0));
+    const topUpTotal = round2(series.reduce((sum, p) => sum + p.topUps, 0));
+    const topUpEgpTotal = round2(series.reduce((sum, p) => sum + p.topUpEgp, 0));
+
+    const sortTop = (map) =>
+        Array.from(map.values())
+            .sort((a, b) => (b.count - a.count) || (b.amount - a.amount))
+            .slice(0, 5);
+
+    return {
+        series,
+        summary: {
+            totalOrders,
+            completedOrders: completedCount,
+            inProgressOrders,
+            cancelledOrders: cancelledCount,
+            completionPct,
+            completedValue: round2(completedValue),
+            commissionTotal,
+            topUpTotal,
+            topUpEgpTotal,
+        },
+        outcomeMix: {
+            total: totalOrders,
+            completed: completedCount,
+            escrow: escrowCount,
+            awaitingPayment: awaitingCount,
+            disputed: disputedCount,
+            cancelled: cancelledCount,
+            completedValue: round2(completedValue),
+        },
+        topListings: sortTop(listingMap),
+        topCompanies: sortTop(companyMap),
+    };
+}
+
+async function buildAdminAnalytics(db) {
+    const nowMs = Date.now();
+    const yearStart = new Date(addUtcMonths(utcMonthStart(nowMs), -11));
+    const platformWallet = await getPlatformWallet(db).catch(() => null);
+    const walletId = platformWallet?.wallet?.id ?? null;
+
+    const [
+        recentOrders,
+        recentTopUps,
+        feeTxs,
+        companyGroups,
+        pendingWithDocs,
+        listingGroups,
+        orderGroups,
+        activeUsersList,
+    ] = await Promise.all([
+        db.order.findMany({
+            where: { createdAt: { gte: yearStart } },
+            select: {
+                id: true,
+                status: true,
+                shippingStatus: true,
+                amount: true,
+                platformFee: true,
+                createdAt: true,
+                listing: { select: { id: true, title: true } },
+                sellerCompany: { select: { id: true, name: true } },
+            },
+        }),
+        db.coinPurchase.findMany({
+            where: { status: "PAID", createdAt: { gte: yearStart } },
+            select: { spxAmount: true, amountEgp: true, paidAt: true, createdAt: true },
+        }),
+        walletId
+            ? db.walletTransaction.findMany({
+                  where: {
+                      walletId,
+                      type: { in: ["PLATFORM_FEE", "TRANSFER_FEE"] },
+                      createdAt: { gte: yearStart },
+                  },
+                  select: { amount: true, createdAt: true },
+              })
+            : Promise.resolve([]),
+        db.company.groupBy({ by: ["verificationStatus"], _count: { _all: true } }),
+        db.company.count({ where: { verificationStatus: "PENDING", documents: { some: {} } } }),
+        db.listing.groupBy({ by: ["status"], _count: { _all: true } }),
+        db.order.groupBy({ by: ["status", "shippingStatus"], _count: { _all: true } }),
+        db.user.findMany({
+            where: { status: "ACTIVE" },
+            select: { roles: { select: { name: true } } },
+        }),
+    ]);
+
+    const periods = {
+        "7d": summarizePeriod({
+            buckets: stepBuckets(nowMs, 7, 7),
+            orders: recentOrders,
+            topUps: recentTopUps,
+            feeTxs,
+            nowMs,
+        }),
+        "30d": summarizePeriod({
+            buckets: stepBuckets(nowMs, 30, 15),
+            orders: recentOrders,
+            topUps: recentTopUps,
+            feeTxs,
+            nowMs,
+        }),
+        "90d": summarizePeriod({
+            buckets: stepBuckets(nowMs, 90, 15),
+            orders: recentOrders,
+            topUps: recentTopUps,
+            feeTxs,
+            nowMs,
+        }),
+        "12m": summarizePeriod({
+            buckets: yearMonthBuckets(nowMs),
+            orders: recentOrders,
+            topUps: recentTopUps,
+            feeTxs,
+            nowMs,
+        }),
+    };
+
+    const companyMap = Object.fromEntries(
+        companyGroups.map((g) => [g.verificationStatus, g._count._all])
+    );
+    const pendingTotal = companyMap.PENDING || 0;
+    const underReview = Math.min(pendingTotal, pendingWithDocs);
+    const awaitingDocs = Math.max(0, pendingTotal - underReview);
+    const verifiedCount = companyMap.VERIFIED || 0;
+    const rejectedCount = companyMap.REJECTED || 0;
+    const notSubmittedCount = companyMap.NOT_SUBMITTED || 0;
+    const decidedOrWaiting = verifiedCount + pendingTotal + rejectedCount;
+
+    const listingMap = Object.fromEntries(
+        listingGroups.map((g) => [g.status, g._count._all])
+    );
+
+    const openOrders = {
+        awaitingPayment: 0,
+        processing: 0,
+        inTransit: 0,
+        deliveredEscrow: 0,
+        disputed: 0,
+        total: 0,
+    };
+    for (const row of orderGroups) {
+        const count = row._count._all;
+        if (row.status === "AWAITING_PAYMENT") openOrders.awaitingPayment += count;
+        else if (row.status === "DISPUTED") openOrders.disputed += count;
+        else if (row.status === "ESCROW") {
+            if (row.shippingStatus === "SHIPPED") openOrders.inTransit += count;
+            else if (row.shippingStatus === "DELIVERED") openOrders.deliveredEscrow += count;
+            else openOrders.processing += count;
+        }
+    }
+    openOrders.total =
+        openOrders.awaitingPayment +
+        openOrders.processing +
+        openOrders.inTransit +
+        openOrders.deliveredEscrow +
+        openOrders.disputed;
+
+    const teamRoles = { owners: 0, admins: 0, sellers: 0, buyers: 0, staff: 0, total: activeUsersList.length };
+    for (const u of activeUsersList) {
+        const names = new Set((u.roles || []).map((r) => r.name));
+        if (names.has("SITE_ADMIN") || names.has("SUPPORT_TEAM")) teamRoles.staff += 1;
+        else if (names.has("OWNER")) teamRoles.owners += 1;
+        else if (names.has("ADMIN")) teamRoles.admins += 1;
+        else if (names.has("SELLER")) teamRoles.sellers += 1;
+        else teamRoles.buyers += 1;
+    }
+
+    return {
+        updatedAt: new Date(nowMs).toISOString(),
+        periods,
+        operations: {
+            companyVerification: {
+                notSubmitted: notSubmittedCount,
+                awaitingDocs,
+                underReview,
+                pending: pendingTotal,
+                verified: verifiedCount,
+                rejected: rejectedCount,
+                total: notSubmittedCount + pendingTotal + verifiedCount + rejectedCount,
+                verifiedPct: decidedOrWaiting > 0 ? Math.round((verifiedCount / decidedOrWaiting) * 100) : 0,
+            },
+            listingStatus: {
+                pendingAi: listingMap.PENDING_AI_REVIEW || 0,
+                manualReview: listingMap.PENDING_MANUAL_REVIEW || 0,
+                published: listingMap.PUBLISHED || 0,
+                soldOrArchived: (listingMap.SOLD || 0) + (listingMap.ARCHIVED || 0) + (listingMap.PAUSED || 0),
+                rejected: listingMap.REJECTED || 0,
+                draft: listingMap.DRAFT || 0,
+                total: listingGroups.reduce((s, g) => s + g._count._all, 0),
+            },
+            openOrders,
+            teamRoles,
+        },
+    };
+}
+
 const getAdminDashboard = async (db = prisma) => {
     const [
         users,
@@ -47,6 +378,7 @@ const getAdminDashboard = async (db = prisma) => {
         walletTotals,
         purchasedSpx,
         recentActivity,
+        analytics,
     ] = await Promise.all([
         db.user.count(),
         db.user.count({ where: { status: "ACTIVE" } }),
@@ -70,6 +402,7 @@ const getAdminDashboard = async (db = prisma) => {
             orderBy: { createdAt: "desc" },
             take: 20,
         }),
+        buildAdminAnalytics(db),
     ]);
 
     return {
@@ -93,6 +426,7 @@ const getAdminDashboard = async (db = prisma) => {
         },
         totalSpxPurchased: purchasedSpx._sum.spxAmount || "0",
         recentActivity,
+        analytics,
     };
 };
 

@@ -14,6 +14,16 @@ import StatCard from "../../shared/StatCard";
 import RoleBadge from "../../shared/RoleBadge/RoleBadge";
 import LanguageSwitch from "../../../../web/components/navbar/LanguageSwitch";
 import ThemeToggle from "../../../../web/components/navbar/ThemeToggle";
+import {
+  ComboRevenueChart,
+  OutcomeSplineChart,
+  PipelineProgressCard,
+  RangePills,
+  RankedProgressCard,
+  SegmentedDonutCard,
+  VerificationGaugeCard,
+  VerticalStageBarsCard,
+} from "../../shared/AnalyticsCharts";
 import EscrowCountdown from "./EscrowCountdown";
 import { useAdmT } from "./adm-strings";
 import "./WebsiteAdminDashboard.css";
@@ -920,19 +930,44 @@ function AdminIcon({ name }) {
 
 function Overview({ onNavigate }) {
   const tt = useAdmT();
+  const { lang } = usePreferences();
+  const locale = lang === "ar" ? "ar-EG" : "en-US";
   const dash = useApi("/admin/dashboard");
   const listings = useApi("/admin/listings?limit=1");
   const orders = useApi("/admin/orders?limit=1");
+  const [range, setRange] = useState("30d");
+  const [rankTab, setRankTab] = useState("listings");
+
   const totals = dash.data?.totals;
-  const walletBalances = dash.data?.walletBalances;
+  const analytics = dash.data?.analytics;
   const ready = !dash.loading && !dash.error && totals != null;
 
-  const usersCount = Number(totals?.users ?? 0);
-  const activeUsersCount = Number(totals?.activeUsers ?? 0);
-  const companiesCount = Number(totals?.companies ?? 0);
-  const listingsCount = Number(listings.data?.total ?? totals?.listings ?? 0);
-  const ordersCount = Number(orders.data?.total ?? totals?.orders ?? 0);
-  const auctionsCount = Number(totals?.activeAuctions ?? 0);
+  const rangeOptions = [
+    { key: "7d", label: tt("7 days") },
+    { key: "30d", label: tt("30 days") },
+    { key: "90d", label: tt("90 days") },
+    { key: "12m", label: tt("12 months") },
+  ];
+  const rangeSubtitles = {
+    "7d": tt("Last 7 days"),
+    "30d": tt("Last 30 days"),
+    "90d": tt("Last 90 days"),
+    "12m": tt("Last 12 months"),
+  };
+
+  const period = analytics?.periods?.[range] ?? null;
+  const series = period?.series ?? [];
+  const summary = period?.summary ?? {};
+  const mix = period?.outcomeMix ?? {};
+  const ops = analytics?.operations ?? {};
+  const ver = ops.companyVerification ?? {};
+  const listOps = ops.listingStatus ?? {};
+  const openOps = ops.openOrders ?? {};
+  const teamOps = ops.teamRoles ?? {};
+
+  const numFmt = new Intl.NumberFormat(locale);
+  const moneyFmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const updatedText = analytics?.updatedAt ? date(analytics.updatedAt) : "";
 
   const cards = [
     {
@@ -1002,25 +1037,71 @@ function Overview({ onNavigate }) {
     },
   ];
 
-  const barItems = [
-    { key: "users", label: "Users", value: usersCount, color: "var(--neon)" },
-    { key: "companies", label: "Companies", value: companiesCount, color: "var(--muted-teal, #4E8EA2)" },
-    { key: "listings", label: "Listings", value: listingsCount, color: "var(--accent2)" },
-    { key: "orders", label: "Orders", value: ordersCount, color: "var(--accent2)" },
-    { key: "auctions", label: "Active auctions", value: auctionsCount, color: "var(--warn, #F5C451)" },
+  const outcomeSeriesConfig = [
+    {
+      key: "completed",
+      label: tt("Completed"),
+      color: "var(--chart-1)",
+      total: summary.completedOrders ?? 0,
+    },
+    {
+      key: "inProgress",
+      label: tt("In progress"),
+      color: "var(--chart-2)",
+      total: summary.inProgressOrders ?? 0,
+    },
+    {
+      key: "cancelled",
+      label: tt("Cancelled"),
+      color: "var(--chart-3)",
+      total: summary.cancelledOrders ?? 0,
+    },
   ];
-  const barMax = Math.max(1, ...barItems.map((b) => b.value));
 
-  const donutSegs = [
-    { key: "activeUsers", label: "Active users", value: activeUsersCount, color: "var(--neon)" },
-    { key: "companies", label: "Companies", value: companiesCount, color: "var(--muted-teal, #4E8EA2)" },
-    { key: "listings", label: "Listings", value: listingsCount, color: "var(--accent2)" },
-    { key: "orders", label: "Orders", value: ordersCount, color: "var(--accent2)" },
+  const outcomeSegments = [
+    { key: "completed", label: tt("Completed"), value: mix.completed ?? 0, color: "var(--chart-1)" },
+    { key: "escrow", label: tt("Escrow"), value: mix.escrow ?? 0, color: "var(--chart-1-soft)" },
+    { key: "awaiting", label: tt("Awaiting payment"), value: mix.awaitingPayment ?? 0, color: "var(--chart-2)" },
+    { key: "disputed", label: tt("Disputed"), value: mix.disputed ?? 0, color: "var(--chart-3)" },
+    { key: "cancelled", label: tt("Cancelled"), value: mix.cancelled ?? 0, color: "var(--chart-4)" },
   ];
-  const donutTotal = donutSegs.reduce((sum, s) => sum + s.value, 0);
-  const r = 68;
-  const circ = 2 * Math.PI * r;
-  let offset = 0;
+
+  const rankedItems =
+    rankTab === "companies"
+      ? (period?.topCompanies ?? [])
+      : (period?.topListings ?? []);
+
+  const appRows = [
+    { key: "notSubmitted", label: tt("Not submitted"), value: ver.notSubmitted ?? 0, color: "var(--chart-4)" },
+    { key: "awaitingDocs", label: tt("Awaiting docs"), value: ver.awaitingDocs ?? 0, color: "var(--chart-2)" },
+    { key: "underReview", label: tt("Under review"), value: ver.underReview ?? 0, color: "var(--chart-1-soft)" },
+    { key: "verified", label: tt("Verified"), value: ver.verified ?? 0, color: "var(--chart-1)" },
+    { key: "rejected", label: tt("Rejected"), value: ver.rejected ?? 0, color: "var(--chart-3)" },
+  ];
+
+  const listingStageItems = [
+    { key: "pendingAi", label: tt("Pending AI"), value: listOps.pendingAi ?? 0, color: "var(--chart-2)" },
+    { key: "manualReview", label: tt("Manual review"), value: listOps.manualReview ?? 0, color: "var(--chart-1-soft)" },
+    { key: "published", label: tt("Published"), value: listOps.published ?? 0, color: "var(--chart-1)" },
+    { key: "soldOrArchived", label: tt("Sold / archived"), value: listOps.soldOrArchived ?? 0, color: "var(--chart-4)" },
+    { key: "rejected", label: tt("Rejected"), value: listOps.rejected ?? 0, color: "var(--chart-3)" },
+  ];
+
+  const openOrderRows = [
+    { key: "awaitingPayment", label: tt("Awaiting payment"), value: openOps.awaitingPayment ?? 0, color: "var(--chart-2)" },
+    { key: "processing", label: tt("Processing"), value: openOps.processing ?? 0, color: "var(--chart-4)" },
+    { key: "inTransit", label: tt("In transit"), value: openOps.inTransit ?? 0, color: "var(--chart-1-soft)" },
+    { key: "deliveredEscrow", label: tt("Delivered escrow"), value: openOps.deliveredEscrow ?? 0, color: "var(--chart-1)" },
+    { key: "disputed", label: tt("Disputed"), value: openOps.disputed ?? 0, color: "var(--chart-3)" },
+  ];
+
+  const accountSegments = [
+    { key: "owners", label: tt("Owners"), value: teamOps.owners ?? 0, color: "var(--chart-1)" },
+    { key: "admins", label: tt("Admins"), value: teamOps.admins ?? 0, color: "var(--chart-2)" },
+    { key: "sellers", label: tt("Sellers"), value: teamOps.sellers ?? 0, color: "var(--chart-1-soft)" },
+    { key: "buyers", label: tt("Buyers"), value: teamOps.buyers ?? 0, color: "var(--chart-5)" },
+    { key: "staff", label: tt("Staff"), value: teamOps.staff ?? 0, color: "var(--chart-4)" },
+  ];
 
   const attentionRows = [
     {
@@ -1054,6 +1135,9 @@ function Overview({ onNavigate }) {
   ];
 
   const recentActivity = dash.data?.recentActivity ?? [];
+  const outcomeSubtitle = `${summary.completionPct ?? 0}% ${tt("Completed")} (${numFmt.format(summary.totalOrders ?? 0)} ${tt("Period orders")})`;
+  const mixSubtitle = `${tt("Completed volume")}: ${moneyFmt.format(mix.completedValue ?? 0)} EGP`;
+  const comboSubtitle = `${moneyFmt.format(summary.commissionTotal ?? 0)} SPX · ${moneyFmt.format(summary.topUpEgpTotal ?? 0)} EGP`;
 
   return (
     <div className="wad-overview">
@@ -1077,143 +1161,118 @@ function Overview({ onNavigate }) {
         <ErrorBox message={listings.error || orders.error} />
       )}
 
-      <div className="db-analyticsGrid">
-        <section className="db-section db-analyticsMain" aria-label="Platform scale">
-          <div className="db-sectionHead">
-            <div>
-              <h2 className="db-sectionTitle">{tt("Platform & Wallet Snapshot")}</h2>
-              <p className="db-sectionSub">{tt("Users, entities, marketplace volume and SPX balances")}</p>
-            </div>
-            <button type="button" className="db-textLink" onClick={() => onNavigate("finance")}>
-              {tt("Site finance")}
-              <AdminIcon name="chevron" />
-            </button>
+      <div className="bk-ana">
+        <div className="bk-sectionBar">
+          <div>
+            <h2 className="bk-sectionHeading">{tt("Orders and revenue")}</h2>
+            <p className="bk-sectionSub">
+              {rangeSubtitles[range]}
+              {updatedText ? ` · ${tt("Updated")} ${updatedText}` : ""}
+            </p>
           </div>
-          <div className="wad-barsWrap">
-            {barItems.map((item) => {
-              const pct = Math.max(4, Math.round((item.value / barMax) * 100));
-              return (
-                <div key={item.key} className="wad-barRow">
-                  <div className="wad-barHead">
-                    <span>{tt(item.label)}</span>
-                    <b>{totals ? item.value : "—"}</b>
-                  </div>
-                  <div className="wad-barTrack">
-                    <span
-                      className="wad-barFill"
-                      style={{
-                        width: `${item.value > 0 ? pct : 0}%`,
-                        background: item.color,
-                      }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          {walletBalances && (
-            <div className="wad-walletStrip">
-              <div>
-                <span>{tt("Available wallet balance")}</span>
-                <strong>{walletBalances.available ?? 0} SPX</strong>
-              </div>
-              <div>
-                <span>{tt("Escrow locked")}</span>
-                <strong>{walletBalances.escrowLocked ?? 0} SPX</strong>
-              </div>
-              <div>
-                <span>{tt("Total SPX purchased")}</span>
-                <strong>{dash.data?.totalSpxPurchased ?? 0} SPX</strong>
-              </div>
-            </div>
-          )}
-        </section>
+          <RangePills
+            value={range}
+            onChange={setRange}
+            options={rangeOptions}
+            ariaLabel={tt("Orders and revenue")}
+          />
+        </div>
 
-        <section className="db-section db-analyticsMid" aria-label="Operations summary">
-          <div className="db-sectionHead">
-            <div>
-              <h2 className="db-sectionTitle">{tt("Operations Queue")}</h2>
-              <p className="db-sectionSub">{tt("Quick jump to pending tasks")}</p>
-            </div>
-          </div>
-          <ul className="db-tiles">
-            {attentionRows.map((row) => (
-              <li key={row.key}>
-                <button
-                  type="button"
-                  className="db-tile wad-tileBtn"
-                  onClick={() => onNavigate(row.target)}
-                >
-                  <span className="db-tileIcon">
-                    <AdminIcon name={row.icon} />
-                  </span>
-                  <span className="db-tileLabel">{tt(row.label)}</span>
-                  <span className="db-tileValue">
-                    <strong className={row.value > 0 ? "wad-hot" : undefined}>
-                      {row.value ?? "—"}
-                    </strong>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="bk-grid2">
+          <OutcomeSplineChart
+            title={tt("Orders by outcome")}
+            subtitle={outcomeSubtitle}
+            points={series}
+            seriesConfig={outcomeSeriesConfig}
+            range={range}
+            language={lang}
+            emptyText={tt("No activity in this period yet.")}
+          />
+          <SegmentedDonutCard
+            title={tt("Outcome mix")}
+            subtitle={mixSubtitle}
+            centerLabel={tt("All statuses")}
+            segments={outcomeSegments}
+            language={lang}
+            emptyText={tt("No records in this period.")}
+          />
+        </div>
 
-        <section className="db-section db-fill db-analyticsSide" aria-label="Platform distribution">
-          <div className="db-sectionHead">
-            <div>
-              <h2 className="db-sectionTitle">{tt("Platform Mix")}</h2>
-              <p className="db-sectionSub">{tt("Marketplace share")}</p>
-            </div>
-          </div>
-          <div className="bikia-donutBody">
-            <div className="bikia-donutChart">
-              <svg viewBox="0 0 180 180" aria-hidden="true">
-                <circle cx="90" cy="90" r={r} fill="none" stroke="var(--line)" strokeWidth="18" />
-                {donutTotal > 0 &&
-                  donutSegs.map((seg) => {
-                    const frac = seg.value / donutTotal;
-                    const dash = frac * circ;
-                    const el = (
-                      <circle
-                        key={seg.key}
-                        cx="90"
-                        cy="90"
-                        r={r}
-                        fill="none"
-                        stroke={seg.color}
-                        strokeWidth="18"
-                        strokeDasharray={`${dash} ${circ - dash}`}
-                        strokeDashoffset={-offset}
-                        transform="rotate(-90 90 90)"
-                      />
-                    );
-                    offset += dash;
-                    return el;
-                  })}
-                <text x="90" y="86" textAnchor="middle" className="bikia-donutTotal">
-                  {donutTotal}
-                </text>
-                <text x="90" y="106" textAnchor="middle" className="bikia-donutLabel">
-                  {tt("Platform")}
-                </text>
-              </svg>
-            </div>
-            <ul className="bikia-donutLegend">
-              {donutSegs.map((seg) => {
-                const pct = donutTotal > 0 ? Math.round((seg.value / donutTotal) * 100) : 0;
-                return (
-                  <li key={seg.key}>
-                    <i style={{ background: seg.color }} aria-hidden="true" />
-                    <span className="bikia-donutName">{tt(seg.label)}</span>
-                    <b>{seg.value}</b>
-                    <span className="bikia-donutPct">{pct}%</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        <div className="bk-grid2">
+          <ComboRevenueChart
+            title={tt("Commission and top-ups")}
+            subtitle={comboSubtitle}
+            points={series}
+            barKey="commission"
+            lineKey="topUpEgp"
+            barLabel={tt("Platform commission")}
+            lineLabel={tt("Wallet top-ups")}
+            range={range}
+            language={lang}
+            unitLabel="EGP"
+            emptyText={tt("No financial activity in this period.")}
+          />
+          <RankedProgressCard
+            title={tt("Top activity")}
+            subtitle={tt("Ranked by orders in this period")}
+            tabs={[
+              { key: "listings", label: tt("Listings") },
+              { key: "companies", label: tt("Companies") },
+            ]}
+            activeTab={rankTab}
+            onTabChange={setRankTab}
+            items={rankedItems}
+            language={lang}
+            unitLabel="EGP"
+            emptyText={tt("No activity in this period yet.")}
+          />
+        </div>
+
+        <div className="bk-grid3">
+          <PipelineProgressCard
+            title={tt("Company applications")}
+            subtitle={tt("Approval rate across reviewed companies")}
+            rows={appRows}
+            language={lang}
+          />
+          <VerificationGaugeCard
+            title={tt("Identity and verification")}
+            subtitle={tt("Company verification")}
+            verified={ver.verified ?? 0}
+            waiting={ver.pending ?? 0}
+            rejected={ver.rejected ?? 0}
+            labels={{
+              verified: tt("Verified"),
+              waiting: tt("Waiting"),
+              rejected: tt("Rejected"),
+              suffix: tt("verified"),
+            }}
+            language={lang}
+          />
+          <VerticalStageBarsCard
+            title={tt("Listing status")}
+            subtitle={tt("Catalog visibility stages")}
+            items={listingStageItems}
+            language={lang}
+          />
+        </div>
+
+        <div className="bk-grid2">
+          <PipelineProgressCard
+            title={tt("Operations now")}
+            subtitle={tt("Active orders and pipeline in motion")}
+            rows={openOrderRows}
+            language={lang}
+          />
+          <SegmentedDonutCard
+            title={tt("Active accounts")}
+            subtitle={tt("Team roles & account distribution")}
+            centerLabel={tt("Active team")}
+            segments={accountSegments}
+            language={lang}
+            emptyText={tt("No records in this period.")}
+          />
+        </div>
       </div>
 
       <div className="db-bottomGrid">

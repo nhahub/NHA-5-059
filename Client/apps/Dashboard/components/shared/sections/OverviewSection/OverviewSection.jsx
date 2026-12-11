@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ensureAccessToken } from '../../../../../web/api/client';
 import { getDashboardStats } from '../../../../../web/api/dashboard';
 import StatCard from '../../StatCard';
-
-const CHART_W = 680;
-const CHART_H = 240;
-const PAD = { top: 20, right: 20, bottom: 34, left: 52 };
+import {
+  OutcomeSplineChart,
+  RangePills,
+  SegmentedDonutCard,
+} from '../../AnalyticsCharts';
 
 function formatMoney(value, language, currency) {
   const num = Number(value);
@@ -33,19 +34,6 @@ function growthLabel(points, pick) {
     text: `${pct >= 0 ? '+' : ''}${pct}%`,
     tone: pct >= 0 ? 'positive' : 'negative',
   };
-}
-
-function smoothPath(coords) {
-  if (!coords.length) return '';
-  if (coords.length === 1) return `M${coords[0].x},${coords[0].y}`;
-  let path = `M${coords[0].x},${coords[0].y}`;
-  for (let i = 0; i < coords.length - 1; i += 1) {
-    const curr = coords[i];
-    const next = coords[i + 1];
-    const cx = Number(((curr.x + next.x) / 2).toFixed(2));
-    path += ` C${cx},${curr.y} ${cx},${next.y} ${next.x},${next.y}`;
-  }
-  return path;
 }
 
 function buildCards(stats, t, language) {
@@ -116,286 +104,85 @@ function metricRouteKey(key) {
   return key || 'orders';
 }
 
-function OverviewPerformanceChart({ stats, t, language }) {
-  const [range, setRange] = useState('monthly');
-  const [metric, setMetric] = useState('overview');
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+function OverviewAnalytics({ stats, t, language }) {
+  const [range, setRange] = useState('30d');
   const locale = language === 'ar' ? 'ar-EG' : 'en-US';
-  const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
-  const points = useMemo(() => (Array.isArray(stats?.chart?.[range]) ? stats.chart[range] : []), [stats, range]);
-  const available = Boolean(
-    stats?.availability?.orders || stats?.availability?.buyerOrders || stats?.availability?.sellerOrders,
-  );
-
-  const seriesList = useMemo(() => {
-    if (metric === 'orders') {
-      return [{ key: 'orders', label: t('bd.orders'), color: '#C68416' }];
-    }
-    return [
-      { key: 'sales', label: t('bd.sales'), color: '#E2AE4B' },
-      { key: 'purchases', label: t('bd.purchases'), color: '#C68416' },
-    ];
-  }, [metric, t]);
-
-  const model = useMemo(() => {
-    const innerW = CHART_W - PAD.left - PAD.right;
-    const innerH = CHART_H - PAD.top - PAD.bottom;
-    const rawMax = Math.max(
-      0,
-      ...seriesList.flatMap((s) => points.map((pt) => Number(pt[s.key] ?? 0))),
-    );
-    const top = rawMax > 0 ? Math.ceil(rawMax * 1.15) : 4;
-    const count = points.length;
-    const xAt = (idx) => PAD.left + (count <= 1 ? innerW / 2 : (idx / (count - 1)) * innerW);
-    const yAt = (val) => PAD.top + innerH - (val / top) * innerH;
-    const plotted = seriesList.map((s) => {
-      const coords = points.map((pt, idx) => ({
-        x: Number(xAt(idx).toFixed(2)),
-        y: Number(yAt(Number(pt[s.key] ?? 0)).toFixed(2)),
-      }));
-      const line = smoothPath(coords);
-      const area = coords.length >= 2
-        ? `${line} L${coords[coords.length - 1].x},${PAD.top + innerH} L${coords[0].x},${PAD.top + innerH} Z`
-        : '';
-      return { ...s, coords, line, area };
-    });
-    return { innerH, top, xAt, yAt, plotted, hasData: rawMax > 0 && count > 0 };
-  }, [points, seriesList]);
-
-  const formatLabel = (point) => {
-    const raw = range === 'monthly' ? point.at : point.end;
-    if (!raw) return '';
-    const d = new Date(raw);
-    if (Number.isNaN(d.getTime())) return '';
-    return new Intl.DateTimeFormat(
-      locale,
-      range === 'monthly' ? { month: 'short', timeZone: 'UTC' } : { day: 'numeric', month: 'short' },
-    ).format(d);
-  };
-
-  return (
-    <section className="seller-panel seller-performance" aria-label={t('bd.chart.title')}>
-      <div className="bikia-ov-chartHead">
-        <div>
-          <h2>{t('bd.chart.title')}</h2>
-          <p>{t('bd.chart.sub')}</p>
-        </div>
-        {available && (
-          <>
-            <div className="bikia-ov-controls">
-              <div className="bikia-ov-seg" role="group" aria-label={t('bd.chart.metric')}>
-                {[
-                  ['overview', t('bd.chart.overview')],
-                  ['orders', t('bd.orders')],
-                ].map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className="bikia-ov-segBtn"
-                    aria-pressed={metric === key}
-                    onClick={() => setMetric(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="bikia-ov-seg bikia-ov-segRange" role="group" aria-label={t('bd.chart.range')}>
-              {['monthly', 'weekly'].map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  className="bikia-ov-segBtn"
-                  aria-pressed={range === key}
-                  onClick={() => setRange(key)}
-                >
-                  {t(`bd.chart.${key}`)}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-
-      {!available || !points.length ? (
-        <p className="bikia-ov-empty">{t('bd.chart.unavailable')}</p>
-      ) : (
-        <>
-          <div dir="ltr" className="bikia-ov-plot">
-            <svg viewBox={`0 0 ${CHART_W} ${CHART_H}`} role="img" aria-label={t('bd.chart.title')}>
-              <defs>
-                {model.plotted.map((s) => (
-                  <linearGradient key={s.key} id={`${uid}-${s.key}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={s.color} stopOpacity="0.22" />
-                    <stop offset="100%" stopColor={s.color} stopOpacity="0" />
-                  </linearGradient>
-                ))}
-              </defs>
-              {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
-                const value = model.top * ratio;
-                const y = model.yAt(value);
-                return (
-                  <g key={ratio}>
-                    <line className="seller-chart-grid" x1={PAD.left} y1={y} x2={CHART_W - PAD.right} y2={y} />
-                    <text className="seller-chart-label" x={PAD.left - 8} y={y + 4} textAnchor="end">
-                      {compact.format(Math.round(value))}
-                    </text>
-                  </g>
-                );
-              })}
-              <line className="seller-chart-axis" x1={PAD.left} y1={PAD.top + model.innerH} x2={CHART_W - PAD.right} y2={PAD.top + model.innerH} />
-              <line className="seller-chart-axis" x1={PAD.left} y1={PAD.top + model.innerH} x2={PAD.left} y2={PAD.top} />
-              {points.map((pt, idx) => (
-                <text key={pt.at ?? idx} className="seller-chart-label" x={model.xAt(idx)} y={CHART_H - 10} textAnchor="middle">
-                  {formatLabel(pt)}
-                </text>
-              ))}
-              {model.hasData &&
-                model.plotted.map((s) => (
-                  <g key={s.key}>
-                    {s.area && <path d={s.area} fill={`url(#${uid}-${s.key})`} />}
-                    <path d={s.line} fill="none" stroke={s.color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                    {s.coords.map((pt, idx) => (
-                      <circle key={idx} cx={pt.x} cy={pt.y} r="3.5" fill={s.color} />
-                    ))}
-                  </g>
-                ))}
-            </svg>
-            {!model.hasData && <p className="bikia-ov-empty">{t('bd.chart.emptyText')}</p>}
-          </div>
-          <ul className="bikia-ov-legend">
-            {model.plotted.map((s) => (
-              <li key={s.key}>
-                <i style={{ background: s.color }} aria-hidden="true" />
-                {s.label}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
-  );
-}
-
-const DONUT_R = 58;
-const DONUT_C = 2 * Math.PI * DONUT_R;
-const DONUT_SIZE = 190;
-const DONUT_CENTER = DONUT_SIZE / 2;
-
-const DONUT_SEGMENTS = [
-  { key: 'pending', statuses: ['pending'], color: '#E2AE4B', labelKey: 'bd.status.pending' },
-  { key: 'processing', statuses: ['accepted'], color: '#6EB2DE', labelKey: 'bd.status.processing' },
-  { key: 'completed', statuses: ['paid'], color: '#E2AE4B', labelKey: 'bd.status.completed' },
-  { key: 'rejected', statuses: ['rejected'], color: '#e0655f', labelKey: 'bd.status.rejected' },
-  { key: 'cancelled', statuses: ['cancelled', 'expired'], color: '#9aa5b8', labelKey: 'bd.status.cancelled' },
-];
-
-function buildDonutSegments(stats) {
-  const requests = [...(stats?.buyerRequests ?? []), ...(stats?.sellerRequests ?? [])];
-  const counts = Object.fromEntries(DONUT_SEGMENTS.map((seg) => [seg.key, 0]));
-  for (const request of requests) {
-    const status = String(request?.status ?? '');
-    const segment = DONUT_SEGMENTS.find((seg) => seg.statuses.includes(status));
-    if (segment) counts[segment.key] += 1;
-  }
-  const total = Object.values(counts).reduce((sum, value) => sum + value, 0);
-  if (total === 0) return { segments: [], total: 0 };
-  let offset = 0;
-  const segments = DONUT_SEGMENTS
-    .filter((seg) => counts[seg.key] > 0)
-    .map((seg) => {
-      const fraction = counts[seg.key] / total;
-      const item = {
-        ...seg,
-        count: counts[seg.key],
-        pct: Math.round(fraction * 1000) / 10,
-        dash: `${fraction * DONUT_C} ${DONUT_C}`,
-        offset: -offset * DONUT_C,
-      };
-      offset += fraction;
-      return item;
-    });
-  return { segments, total };
-}
-
-function OrderStatusDonut({ stats, t, language }) {
-  const { segments, total } = useMemo(() => buildDonutSegments(stats), [stats]);
-  const locale = language === 'ar' ? 'ar-EG' : 'en-US';
-  const pctFmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const countFmt = new Intl.NumberFormat(locale);
-  const available = Boolean(
-    stats?.availability?.orders || stats?.availability?.buyerOrders || stats?.availability?.sellerOrders,
-  );
+  const periods = stats?.analytics?.periods;
+  const fallbackMap = {
+    '7d': stats?.chart?.days7,
+    '30d': stats?.chart?.days30,
+    '90d': stats?.chart?.days90,
+    '12m': stats?.chart?.monthly,
+  };
+  const period = periods?.[range] ?? {
+    series: fallbackMap[range] ?? stats?.chart?.monthly ?? [],
+    summary: {
+      totalOrders: Number(stats?.orders?.total ?? 0),
+      completedOrders: Number(stats?.orders?.completed ?? 0),
+      inProgressOrders: Number(stats?.orders?.pending ?? 0),
+      cancelledOrders: 0,
+      completionPct: 0,
+    },
+    outcomeMix: {
+      completed: Number(stats?.orders?.completed ?? 0),
+      awaitingPayment: 0,
+      pending: Number(stats?.orders?.pending ?? 0),
+      cancelled: 0,
+      completedValue: 0,
+    },
+  };
+  const series = period.series ?? [];
+  const summary = period.summary ?? {};
+  const mix = period.outcomeMix ?? {};
+  const rangeOptions = [
+    { key: '7d', label: t('bd.chart.range7d') },
+    { key: '30d', label: t('bd.chart.range30d') },
+    { key: '90d', label: t('bd.chart.range90d') },
+    { key: '12m', label: t('bd.chart.range12m') },
+  ];
+  const outcomeSeries = [
+    { key: 'completed', label: t('bd.status.completed'), color: 'var(--chart-1)', total: summary.completedOrders ?? 0 },
+    { key: 'inProgress', label: t('bd.chart.inProgress'), color: 'var(--chart-2)', total: summary.inProgressOrders ?? 0 },
+    { key: 'cancelled', label: t('bd.status.cancelled'), color: 'var(--chart-3)', total: summary.cancelledOrders ?? 0 },
+  ];
+  const outcomeSegments = [
+    { key: 'completed', label: t('bd.status.completed'), value: mix.completed ?? 0, color: 'var(--chart-1)' },
+    { key: 'awaiting', label: t('bd.chart.awaitingPay'), value: mix.awaitingPayment ?? 0, color: 'var(--chart-1-soft)' },
+    { key: 'pending', label: t('bd.status.pending'), value: mix.pending ?? 0, color: 'var(--chart-2)' },
+    { key: 'cancelled', label: t('bd.status.cancelled'), value: mix.cancelled ?? 0, color: 'var(--chart-3)' },
+  ];
+  const outcomeSub = `${countFmt.format(summary.completionPct ?? 0)}% · ${countFmt.format(summary.totalOrders ?? 0)} ${t('bd.orders')}`;
 
   return (
-    <section className="seller-panel bikia-donut" aria-label={t('bd.donut.title')}>
-      <div className="bikia-ov-chartHead">
+    <div className="bk-ana">
+      <div className="bk-sectionBar">
         <div>
-          <h2>{t('bd.donut.title')}</h2>
-          <p>{t('bd.donut.sub')}</p>
+          <h2 className="bk-sectionHeading">{t('bd.chart.title')}</h2>
+          <p className="bk-sectionSub">{t(`bd.chart.last${range}`)}</p>
         </div>
+        <RangePills value={range} onChange={setRange} options={rangeOptions} ariaLabel={t('bd.chart.range')} />
       </div>
-      {!available || total === 0 ? (
-        <p className="bikia-ov-empty">{t('bd.donut.empty')}</p>
-      ) : (
-        <div className="bikia-donutBody">
-          <div dir="ltr" className="bikia-donutChart">
-            <svg viewBox={`0 0 ${DONUT_SIZE} ${DONUT_SIZE}`} role="img" aria-label={t('bd.donut.title')}>
-              <circle
-                cx={DONUT_CENTER}
-                cy={DONUT_CENTER}
-                r={DONUT_R}
-                fill="none"
-                stroke="var(--line, #e5e9f2)"
-                strokeWidth="14"
-              />
-              <g transform={`rotate(-90 ${DONUT_CENTER} ${DONUT_CENTER})`}>
-                {segments.map((seg) => (
-                  <circle
-                    key={seg.key}
-                    cx={DONUT_CENTER}
-                    cy={DONUT_CENTER}
-                    r={DONUT_R}
-                    fill="none"
-                    stroke={seg.color}
-                    strokeWidth="14"
-                    strokeDasharray={seg.dash}
-                    strokeDashoffset={seg.offset}
-                    strokeLinecap="butt"
-                  />
-                ))}
-              </g>
-              <text
-                x={DONUT_CENTER}
-                y={DONUT_CENTER - 4}
-                textAnchor="middle"
-                className="bikia-donutTotal"
-              >
-                {countFmt.format(total)}
-              </text>
-              <text
-                x={DONUT_CENTER}
-                y={DONUT_CENTER + 16}
-                textAnchor="middle"
-                className="bikia-donutLabel"
-              >
-                {t('bd.donut.total')}
-              </text>
-            </svg>
-          </div>
-          <ul className="bikia-donutLegend">
-            {segments.map((seg) => (
-              <li key={seg.key}>
-                <i style={{ background: seg.color }} aria-hidden="true" />
-                <span className="bikia-donutName">{t(seg.labelKey)}</span>
-                <b>{countFmt.format(seg.count)}</b>
-                <span className="bikia-donutPct">{pctFmt.format(seg.pct)}%</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </section>
+      <div className="bk-grid2">
+        <OutcomeSplineChart
+          title={t('bd.chart.ordersOutcome')}
+          subtitle={outcomeSub}
+          points={series}
+          seriesConfig={outcomeSeries}
+          range={range}
+          language={language}
+          emptyText={t('bd.chart.emptyText')}
+        />
+        <SegmentedDonutCard
+          title={t('bd.chart.outcomeMix')}
+          subtitle={t('bd.donut.sub')}
+          centerLabel={t('bd.orders')}
+          segments={outcomeSegments}
+          language={language}
+          emptyText={t('bd.donut.empty')}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -481,10 +268,7 @@ export default function OverviewSection({ t, role = 'SELLER', data = null, stats
           />
         )}
       </section>
-      <div className="bikia-ov-bottom">
-        <OverviewPerformanceChart stats={liveStats} t={t} language={language} />
-        <OrderStatusDonut stats={liveStats} t={t} language={language} />
-      </div>
+      <OverviewAnalytics stats={liveStats} t={t} language={language} />
     </div>
   );
 }

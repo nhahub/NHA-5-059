@@ -1,7 +1,7 @@
 ﻿
 .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   align-content: start;
   align-items: start;

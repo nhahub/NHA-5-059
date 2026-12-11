@@ -150,6 +150,12 @@
 
 .db-statGrid > * {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.db-statGrid .bikia-stat-card {
+    flex: 1;
 }
 
 .db-stat {

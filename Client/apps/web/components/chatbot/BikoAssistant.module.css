@@ -19,19 +19,28 @@
 
 .robotFab {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 78px;
-    height: 78px;
-    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding-inline: 18px;
     border: 1.5px solid rgba(226, 174, 75, 0.58);
-    border-radius: 50%;
+    border-radius: 999px;
     background: radial-gradient(circle at 35% 28%, rgba(22, 73, 120, 0.96), rgba(5, 14, 28, 0.98));
     box-shadow:
         0 18px 36px -14px rgba(0, 10, 24, 0.85),
         0 0 22px rgba(123, 189, 232, 0.25);
+    color: #F6D896;
+    font-family: "Spline Sans Mono", "IBM Plex Sans Arabic", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
     cursor: pointer;
     pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
     transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
@@ -41,25 +50,6 @@
     box-shadow:
         0 22px 42px -12px rgba(0, 10, 24, 0.92),
         0 0 0 5px rgba(226, 174, 75, 0.22);
-}
-
-.robotSvg {
-    width: 62px;
-    height: 62px;
-}
-
-.robotTag {
-    position: absolute;
-    inset-block-end: -7px;
-    padding: 2px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(226, 174, 75, 0.55);
-    background: #081526;
-    color: #F6D896;
-    font-family: "Spline Sans Mono", "IBM Plex Sans Arabic", monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
 }
 
 .thrusterGlow {
@@ -88,217 +78,6 @@
 @keyframes bikoWave {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-4px); }
-}
-
-.chooserCard,
-.guideCard {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: min(315px, calc(100vw - 122px));
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
-    padding: 14px 16px;
-    border-radius: 20px;
-    border: 1px solid rgba(123, 189, 232, 0.3);
-    background: linear-gradient(155deg, rgba(10, 27, 49, 0.96), rgba(5, 14, 26, 0.98));
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    color: #F1F5F9;
-    box-shadow: 0 24px 48px -18px rgba(0, 8, 18, 0.92);
-    pointer-events: auto;
-}
-
-.traveler[data-v-align="bottom"] .chooserCard,
-.traveler[data-v-align="bottom"] .guideCard {
-    top: auto;
-    bottom: 0;
-    transform: none;
-}
-
-.traveler[data-v-align="top"] .chooserCard,
-.traveler[data-v-align="top"] .guideCard {
-    top: 0;
-    bottom: auto;
-    transform: none;
-}
-
-:global([dir="rtl"]) .chooserCard,
-:global([dir="rtl"]) .guideCard {
-    direction: rtl;
-    text-align: right;
-}
-
-.traveler[data-bubble-side="right"] .chooserCard,
-.traveler[data-bubble-side="right"] .guideCard {
-    left: calc(100% + 14px);
-}
-
-.traveler[data-bubble-side="left"] .chooserCard,
-.traveler[data-bubble-side="left"] .guideCard {
-    right: calc(100% + 14px);
-}
-
-.cardHead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.cardTitle {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #F6D896;
-}
-
-.statusDot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #5EEAD4;
-    box-shadow: 0 0 8px #5EEAD4;
-}
-
-.headActions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.switchModeBtn,
-.headerSwitchBtn {
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(123, 189, 232, 0.36);
-    background: rgba(123, 189, 232, 0.14);
-    color: #D9E9F7;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
-}
-
-.switchModeBtn:hover,
-.headerSwitchBtn:hover {
-    background: #7BBDE8;
-    color: #051120;
-}
-
-.miniClose {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border: 1px solid rgba(123, 189, 232, 0.24);
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #C3D6E8;
-    font-size: 14px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.choiceList {
-    display: grid;
-    gap: 8px;
-}
-
-.choiceBtn {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 14px;
-    border: 1px solid rgba(123, 189, 232, 0.22);
-    background: rgba(18, 37, 62, 0.72);
-    color: #F8FAFC;
-    font-family: inherit;
-    text-align: start;
-    cursor: pointer;
-    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
-}
-
-.choiceBtn:hover {
-    transform: translateY(-1px);
-    border-color: #E2AE4B;
-    background: rgba(226, 174, 75, 0.14);
-}
-
-.choiceIcon {
-    font-size: 18px;
-    line-height: 1.2;
-}
-
-.choiceBtn strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.choiceBtn small {
-    display: block;
-    margin-top: 2px;
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: rgba(203, 219, 235, 0.78);
-}
-
-.guideText {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.58;
-    color: #E2EEF8;
-}
-
-.guideFoot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 12px;
-    padding-top: 9px;
-    border-top: 1px solid rgba(123, 189, 232, 0.16);
-}
-
-.stepCount {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: #7BBDE8;
-}
-
-.stepBtns {
-    display: inline-flex;
-    gap: 6px;
-}
-
-.navStepBtn,
-.navStepBtnPrimary {
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.navStepBtn {
-    border: 1px solid rgba(123, 189, 232, 0.3);
-    background: transparent;
-    color: #D9E9F7;
-}
-
-.navStepBtnPrimary {
-    border: 1px solid #E2AE4B;
-    background: #E2AE4B;
-    color: #161004;
 }
 
 .chatHost {
@@ -483,21 +262,11 @@
 
 @media (max-width: 767px) {
     .robotFab {
-        width: 66px;
-        height: 66px;
+        height: 38px;
+        padding-inline: 15px;
+        font-size: 12px;
     }
 
-    .robotSvg {
-        width: 52px;
-        height: 52px;
-    }
-
-    .chooserCard,
-    .guideCard {
-        width: min(260px, calc(100vw - 102px));
-        padding: 12px 13px;
-        border-radius: 16px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

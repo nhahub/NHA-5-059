@@ -129,8 +129,8 @@ html[lang="ar"] * {
 .brand-mark {
     position: relative;
     display: block;
-    width: 96px;
-    aspect-ratio: 860 / 450;
+    width: 114px;
+    aspect-ratio: 1020 / 450;
 }
 
 .brand-mark::before {
@@ -386,7 +386,7 @@ html[lang="ar"] * {
 /* end motion */
 
 /* start global flair buttons */
-:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]) {
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):not([class*="heatmapCell" i]) {
     background: transparent !important;
     background-image: none !important;
     border: 1px solid var(--btn-accent, var(--primary)) !important;
@@ -399,12 +399,12 @@ html[lang="ar"] * {
         color 120ms ease-out;
 }
 
-:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):hover:not(:disabled):not([aria-disabled="true"]) {
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):not([class*="heatmapCell" i]):hover:not(:disabled):not([aria-disabled="true"]) {
     background: color-mix(in srgb, var(--btn-accent, var(--primary)) 14%, transparent) !important;
     color: var(--btn-accent, var(--primary)) !important;
 }
 
-:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):disabled {
+:is(button, [role="button"], input[type="submit"], input[type="button"], a[class*="btn" i]):not([role="radio"]):not([role="tab"]):not([class*="askPill" i]):not([class*="bubble" i]):not([class*="primaryBtn" i]):not([class*="secondaryBtn" i]):not([class*="db-" i]):not([class*="sidebar-" i]):not([class*="bikia-stat" i]):not([class*="favoriteButton" i]):not([class*="wad-link" i]):not([class*="primaryLink" i]):not([class*="lf-dial" i]):not([class*="lf-chip" i]):not([class*="lf-pwToggle" i]):not([class*="lf-linkbtn" i]):not([class*="lf-google" i]):not([class*="lf-resend" i]):not([class*="linkBtn" i]):not([class*="ghostBtn" i]):not([class*="heatmapCell" i]):disabled {
     opacity: 0.55;
     cursor: not-allowed;
 }

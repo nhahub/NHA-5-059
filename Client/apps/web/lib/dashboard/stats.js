@@ -103,18 +103,115 @@ function weekBuckets(now) {
   });
 }
 
-function series(buckets, { sales, purchases, orders, deals = [], listings = [], auctions = [], requests = [] }) {
-  return buckets.map(({ from, to }) => ({
-    at: iso(from),
-    end: iso(to - 1),
-    sales: sum(sales.filter((deal) => within(deal.at, from, to))),
-    purchases: sum(purchases.filter((deal) => within(deal.at, from, to))),
-    orders: orders.filter((order) => within(order.at, from, to)).length,
-    deals: deals.filter((deal) => within(deal.at, from, to)).length,
-    listings: listings.filter((item) => within(time(item.createdAt), from, to)).length,
-    auctions: auctions.filter((item) => within(time(item.createdAt) ?? time(item.startAt), from, to)).length,
-    requests: requests.filter((item) => within(time(item.createdAt), from, to)).length,
+function rangeBuckets(now, days, count) {
+  const stepMs = (days * DAY_MS) / count;
+  const start = now - days * DAY_MS;
+  return Array.from({ length: count }, (_, index) => ({
+    from: Math.round(start + index * stepMs),
+    to: Math.round(start + (index + 1) * stepMs) + (index === count - 1 ? 1000 : 0),
   }));
+}
+
+function bucketOutcomeCounts(events, from, to) {
+  let completed = 0;
+  let inProgress = 0;
+  let cancelled = 0;
+  for (const event of events) {
+    if (!within(event.at, from, to)) continue;
+    if (event.outcome === 'completed') completed += 1;
+    else if (event.outcome === 'cancelled') cancelled += 1;
+    else inProgress += 1;
+  }
+  return { completed, inProgress, cancelled };
+}
+
+function series(
+  buckets,
+  { sales, purchases, orders, deals = [], listings = [], auctions = [], requests = [], outcomes = [] },
+) {
+  return buckets.map(({ from, to }) => {
+    const counts = bucketOutcomeCounts(outcomes, from, to);
+    return {
+      at: iso(from),
+      end: iso(to - 1),
+      sales: sum(sales.filter((deal) => within(deal.at, from, to))),
+      purchases: sum(purchases.filter((deal) => within(deal.at, from, to))),
+      orders: orders.filter((order) => within(order.at, from, to)).length,
+      deals: deals.filter((deal) => within(deal.at, from, to)).length,
+      listings: listings.filter((item) => within(time(item.createdAt), from, to)).length,
+      auctions: auctions.filter((item) => within(time(item.createdAt) ?? time(item.startAt), from, to)).length,
+      requests: requests.filter((item) => within(time(item.createdAt), from, to)).length,
+      completed: counts.completed,
+      inProgress: counts.inProgress,
+      cancelled: counts.cancelled,
+    };
+  });
+}
+
+function outcomeOfRequest(request) {
+  if (request.status === REQUEST_STATUS.PAID) return 'completed';
+  if ([REQUEST_STATUS.REJECTED, REQUEST_STATUS.CANCELLED, REQUEST_STATUS.EXPIRED].includes(request.status)) {
+    return 'cancelled';
+  }
+  return 'inProgress';
+}
+
+function buildUserPeriodSummary(periodBuckets, allRequests, bucketInputs) {
+  const start = periodBuckets[0]?.from ?? 0;
+  const end = periodBuckets[periodBuckets.length - 1]?.to ?? Number.MAX_SAFE_INTEGER;
+  const scoped = allRequests.filter((item) => within(time(item.createdAt) ?? time(item.paidAt), start, end));
+  const itemsSeries = series(periodBuckets, bucketInputs);
+  let completed = 0;
+  let pending = 0;
+  let awaiting = 0;
+  let cancelled = 0;
+  let completedValue = 0;
+  const topMap = new Map();
+
+  for (const req of scoped) {
+    const amount = requestAmount(req);
+    if (req.status === REQUEST_STATUS.PAID) {
+      completed += 1;
+      completedValue += amount;
+    } else if (req.status === REQUEST_STATUS.ACCEPTED) {
+      awaiting += 1;
+    } else if ([REQUEST_STATUS.REJECTED, REQUEST_STATUS.CANCELLED, REQUEST_STATUS.EXPIRED].includes(req.status)) {
+      cancelled += 1;
+    } else {
+      pending += 1;
+    }
+    const key = String(req.listingId || req.id || req.listingTitle || 'item');
+    const prev = topMap.get(key) || { id: key, title: req.listingTitle || 'Material', count: 0, amount: 0 };
+    prev.count += 1;
+    prev.amount = Math.round((prev.amount + amount) * 100) / 100;
+    topMap.set(key, prev);
+  }
+
+  const total = scoped.length;
+  const topListings = Array.from(topMap.values())
+    .sort((a, b) => b.count - a.count || b.amount - a.amount)
+    .slice(0, 5);
+
+  return {
+    series: itemsSeries,
+    summary: {
+      totalOrders: total,
+      completedOrders: completed,
+      inProgressOrders: pending + awaiting,
+      cancelledOrders: cancelled,
+      completionPct: total > 0 ? Math.round((completed / total) * 100) : 0,
+      completedValue: Math.round(completedValue * 100) / 100,
+    },
+    outcomeMix: {
+      total,
+      completed,
+      pending,
+      awaitingPayment: awaiting,
+      cancelled,
+      completedValue: Math.round(completedValue * 100) / 100,
+    },
+    topListings,
+  };
 }
 
 const ORDER_STATUS_TO_ACTIVITY = {
@@ -282,6 +379,14 @@ function buildDashboardStats({
     .slice(0, ACTIVITY_LIMIT)
     .map((item) => ({ ...item, at: iso(item.at) }));
 
+  const allRequests = [...buyerRequests, ...sellerRequests];
+  const outcomeEvents = allRequests
+    .map((req) => ({
+      at: time(req.createdAt) ?? time(req.paidAt),
+      outcome: outcomeOfRequest(req),
+    }))
+    .filter((item) => item.at !== null);
+
   const buckets = {
     sales: sellerDeals,
     purchases: buyerDeals,
@@ -290,7 +395,23 @@ function buildDashboardStats({
     listings: myListings,
     auctions: myAuctions,
     requests: sellerRequests,
+    outcomes: outcomeEvents,
   };
+
+  const b7 = rangeBuckets(now, 7, 7);
+  const b30 = rangeBuckets(now, 30, 15);
+  const b90 = rangeBuckets(now, 90, 15);
+  const b12m = monthBuckets(now);
+
+  const listingStatusCounts = { pendingReview: 0, published: 0, soldOrArchived: 0, draftOrPaused: 0, rejected: 0 };
+  for (const item of myListings) {
+    const st = String(item.status ?? '').toUpperCase();
+    if (st === 'PUBLISHED' || st === 'ACTIVE') listingStatusCounts.published += 1;
+    else if (st.includes('PENDING')) listingStatusCounts.pendingReview += 1;
+    else if (st === 'REJECTED') listingStatusCounts.rejected += 1;
+    else if (st === 'SOLD' || st === 'ARCHIVED') listingStatusCounts.soldOrArchived += 1;
+    else listingStatusCounts.draftOrPaused += 1;
+  }
 
   return {
     availability: {
@@ -325,8 +446,20 @@ function buildDashboardStats({
     incoming: incoming.slice(0, INCOMING_LIMIT),
     activity,
     chart: {
-      monthly: series(monthBuckets(now), buckets),
+      monthly: series(b12m, buckets),
       weekly: series(weekBuckets(now), buckets),
+      days7: series(b7, buckets),
+      days30: series(b30, buckets),
+      days90: series(b90, buckets),
+    },
+    analytics: {
+      periods: {
+        '7d': buildUserPeriodSummary(b7, allRequests, buckets),
+        '30d': buildUserPeriodSummary(b30, allRequests, buckets),
+        '90d': buildUserPeriodSummary(b90, allRequests, buckets),
+        '12m': buildUserPeriodSummary(b12m, allRequests, buckets),
+      },
+      listingPipeline: { ...listingStatusCounts, total: myListings.length },
     },
   };
 }

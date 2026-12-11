@@ -3,6 +3,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createTranslator } from '@bikia/i18n/dictionaries';
 import StatCard from '../../shared/StatCard';
+import {
+  OutcomeSplineChart,
+  PipelineProgressCard,
+  RangePills,
+  SegmentedDonutCard,
+  VerificationGaugeCard,
+  VerticalStageBarsCard,
+} from '../../shared/AnalyticsCharts';
 import { get } from '../../../../web/api/client';
 import {
   listSupportDisputes,
@@ -91,6 +99,7 @@ export default function SupportOverview({ t, language = 'en', onOpenTicket, onNa
   const [recent, setRecent] = useState([]);
   const [failed, setFailed] = useState(false);
   const [refreshTick, setRefreshTick] = useState(0);
+  const [range, setRange] = useState('30d');
 
   useEffect(() => {
     const onRefresh = () => setRefreshTick((v) => v + 1);
@@ -118,6 +127,7 @@ export default function SupportOverview({ t, language = 'en', onOpenTicket, onNa
         resolved,
         disputes,
         totals: dashRes?.data?.totals ?? null,
+        analytics: dashRes?.data?.analytics ?? null,
       });
       setRecent(Array.isArray(recentRes?.data?.items) ? recentRes.data.items : []);
       setFailed(
@@ -134,6 +144,11 @@ export default function SupportOverview({ t, language = 'en', onOpenTicket, onNa
 
   const available = counts !== null && !failed;
   const totals = counts?.totals ?? null;
+  const analytics = counts?.analytics ?? null;
+  const period = analytics?.periods?.[range] ?? null;
+  const ops = analytics?.operations ?? {};
+  const ver = ops.companyVerification ?? {};
+  const listOps = ops.listingStatus ?? {};
   const openCount = Number(counts?.statuses?.[0] ?? 0);
   const progressCount = Number(counts?.statuses?.[1] ?? 0);
   const resolvedCount = Number(counts?.resolved ?? 0);
@@ -199,32 +214,39 @@ export default function SupportOverview({ t, language = 'en', onOpenTicket, onNa
   ];
 
   const barItems = [
-    { key: 'open', label: s('ov.kpi.open'), value: openCount, color: 'var(--accent2)' },
-    { key: 'progress', label: s('ov.kpi.progress'), value: progressCount, color: 'var(--neon)' },
-    { key: 'resolved', label: s('ov.kpi.resolved'), value: resolvedCount, color: 'var(--accent2)' },
-    { key: 'disputes', label: s('ov.kpi.disputes'), value: disputesCount, color: 'var(--err, #e05a5a)' },
-    { key: 'previews', label: s('ov.kpi.previews'), value: previewsCount, color: 'var(--muted-teal, #4E8EA2)' },
+    { key: 'open', label: s('ov.kpi.open'), value: openCount, color: 'var(--chart-2)' },
+    { key: 'progress', label: s('ov.kpi.progress'), value: progressCount, color: 'var(--chart-1-soft)' },
+    { key: 'resolved', label: s('ov.kpi.resolved'), value: resolvedCount, color: 'var(--chart-1)' },
+    { key: 'disputes', label: s('ov.kpi.disputes'), value: disputesCount, color: 'var(--chart-3)' },
+    { key: 'previews', label: s('ov.kpi.previews'), value: previewsCount, color: 'var(--chart-4)' },
   ];
-  const barMax = Math.max(1, ...barItems.map((b) => b.value));
 
-  const donutTotal = openCount + progressCount + resolvedCount + disputesCount;
-  const r = 68;
-  const circ = 2 * Math.PI * r;
-  let offset = 0;
   const donutSegs = [
-    { key: 'open', label: s('ov.kpi.open'), value: openCount, color: 'var(--accent2)' },
-    { key: 'progress', label: s('ov.kpi.progress'), value: progressCount, color: 'var(--neon)' },
-    { key: 'resolved', label: s('ov.kpi.resolved'), value: resolvedCount, color: 'var(--muted-teal, #4E8EA2)' },
-    { key: 'disputes', label: s('ov.kpi.disputes'), value: disputesCount, color: 'var(--err, #e05a5a)' },
+    { key: 'open', label: s('ov.kpi.open'), value: openCount, color: 'var(--chart-2)' },
+    { key: 'progress', label: s('ov.kpi.progress'), value: progressCount, color: 'var(--chart-1-soft)' },
+    { key: 'resolved', label: s('ov.kpi.resolved'), value: resolvedCount, color: 'var(--chart-1)' },
+    { key: 'disputes', label: s('ov.kpi.disputes'), value: disputesCount, color: 'var(--chart-3)' },
   ];
 
-  const platformTiles = [
-    { key: 'users', icon: 'users', label: s('ov.kpi.users'), value: totals?.users },
-    { key: 'companies', icon: 'building', label: s('ov.kpi.companies'), value: totals?.companies },
-    { key: 'listings', icon: 'tag', label: s('ov.kpi.listings'), value: totals?.listings },
-    { key: 'auctions', icon: 'auctions', label: s('ov.kpi.auctions'), value: totals?.auctions },
-    { key: 'orders', icon: 'inbox', label: s('ov.kpi.orders'), value: totals?.orders },
-    { key: 'previews', icon: 'play', label: s('ov.kpi.previews'), value: totals?.previewRequests },
+  const rangeOptions = [
+    { key: '7d', label: t('bd.chart.range7d') },
+    { key: '30d', label: t('bd.chart.range30d') },
+    { key: '90d', label: t('bd.chart.range90d') },
+    { key: '12m', label: t('bd.chart.range12m') },
+  ];
+
+  const summary = period?.summary ?? {};
+  const outcomeSeries = [
+    { key: 'completed', label: t('bd.status.completed'), color: 'var(--chart-1)', total: summary.completedOrders ?? 0 },
+    { key: 'inProgress', label: t('bd.chart.inProgress'), color: 'var(--chart-2)', total: summary.inProgressOrders ?? 0 },
+    { key: 'cancelled', label: t('bd.status.cancelled'), color: 'var(--chart-3)', total: summary.cancelledOrders ?? 0 },
+  ];
+
+  const reviewPipelineRows = [
+    { key: 'pendingAi', label: t('bd.chart.pendingReview'), value: listOps.pendingAi ?? 0, color: 'var(--chart-2)' },
+    { key: 'manualReview', label: s('rv.pending'), value: listOps.manualReview ?? 0, color: 'var(--chart-3)' },
+    { key: 'published', label: t('bd.chart.published'), value: listOps.published ?? 0, color: 'var(--chart-1)' },
+    { key: 'rejected', label: t('bd.status.rejected'), value: listOps.rejected ?? 0, color: 'var(--chart-4)' },
   ];
 
   const queues = [
@@ -260,104 +282,63 @@ export default function SupportOverview({ t, language = 'en', onOpenTicket, onNa
         </section>
       )}
 
-      <div className="db-analyticsGrid">
-        <section className="db-section db-analyticsMain" aria-label={s('nav.tickets')}>
-          <div className="db-sectionHead">
-            <div>
-              <h2 className="db-sectionTitle">{s('nav.tickets')}</h2>
-              <p className="db-sectionSub">{s('ov.recent')}</p>
-            </div>
+      <div className="bk-ana">
+        <div className="bk-sectionBar">
+          <div>
+            <h2 className="bk-sectionHeading">{t('bd.chart.title')}</h2>
+            <p className="bk-sectionSub">{t(`bd.chart.last${range}`)}</p>
           </div>
-          <div className="sup-barsWrap">
-            {barItems.map((item) => {
-              const pct = Math.max(4, Math.round((item.value / barMax) * 100));
-              return (
-                <div key={item.key} className="sup-barRow">
-                  <div className="sup-barHead">
-                    <span>{item.label}</span>
-                    <b>{counts ? item.value : '—'}</b>
-                  </div>
-                  <div className="sup-barTrack">
-                    <span className="sup-barFill" style={{ width: `${item.value > 0 ? pct : 0}%`, background: item.color }} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+          <RangePills value={range} onChange={setRange} options={rangeOptions} ariaLabel={t('bd.chart.range')} />
+        </div>
 
-        <section className="db-section db-analyticsMid" aria-label={s('ov.kpi.users')}>
-          <div className="db-sectionHead">
-            <div>
-              <h2 className="db-sectionTitle">{s('nav.mgmtCompanies')}</h2>
-              <p className="db-sectionSub">{s('ov.kpi.orders')}</p>
-            </div>
-          </div>
-          <ul className="db-tiles">
-            {platformTiles.map((tile) => (
-              <li key={tile.key} className="db-tile">
-                <span className="db-tileIcon">
-                  <SupIcon name={tile.icon} />
-                </span>
-                <span className="db-tileLabel">{tile.label}</span>
-                <span className="db-tileValue">
-                  <strong>{tile.value ?? '—'}</strong>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="bk-grid2">
+          <OutcomeSplineChart
+            title={t('bd.chart.ordersOutcome')}
+            subtitle={`${summary.completionPct ?? 0}% · ${summary.totalOrders ?? 0} ${t('bd.orders')}`}
+            points={period?.series ?? []}
+            seriesConfig={outcomeSeries}
+            range={range}
+            language={language}
+            emptyText={t('bd.chart.emptyText')}
+          />
+          <SegmentedDonutCard
+            title={s('ov.kpi.open')}
+            subtitle={s('nav.tickets')}
+            centerLabel={s('nav.tickets')}
+            segments={donutSegs}
+            language={language}
+            emptyText={t('bd.donut.empty')}
+          />
+        </div>
 
-        <section className="db-section db-fill db-analyticsSide" aria-label={s('ov.kpi.open')}>
-          <div className="db-sectionHead">
-            <div>
-              <h2 className="db-sectionTitle">{s('ov.kpi.open')}</h2>
-              <p className="db-sectionSub">{s('nav.tickets')}</p>
-            </div>
-          </div>
-          <div className="bikia-donutBody">
-            <div className="bikia-donutChart">
-              <svg viewBox="0 0 180 180" aria-hidden="true">
-                <circle cx="90" cy="90" r={r} fill="none" stroke="var(--line)" strokeWidth="18" />
-                {donutTotal > 0 && donutSegs.map((seg) => {
-                  const frac = seg.value / donutTotal;
-                  const dash = frac * circ;
-                  const el = (
-                    <circle
-                      key={seg.key}
-                      cx="90"
-                      cy="90"
-                      r={r}
-                      fill="none"
-                      stroke={seg.color}
-                      strokeWidth="18"
-                      strokeDasharray={`${dash} ${circ - dash}`}
-                      strokeDashoffset={-offset}
-                      transform="rotate(-90 90 90)"
-                    />
-                  );
-                  offset += dash;
-                  return el;
-                })}
-                <text x="90" y="86" textAnchor="middle" className="bikia-donutTotal">{donutTotal}</text>
-                <text x="90" y="106" textAnchor="middle" className="bikia-donutLabel">{s('nav.tickets')}</text>
-              </svg>
-            </div>
-            <ul className="bikia-donutLegend">
-              {donutSegs.map((seg) => {
-                const pct = donutTotal > 0 ? Math.round((seg.value / donutTotal) * 100) : 0;
-                return (
-                  <li key={seg.key}>
-                    <i style={{ background: seg.color }} aria-hidden="true" />
-                    <span className="bikia-donutName">{seg.label}</span>
-                    <b>{seg.value}</b>
-                    <span className="bikia-donutPct">{pct}%</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        <div className="bk-grid3">
+          <VerticalStageBarsCard
+            title={s('nav.tickets')}
+            subtitle={s('ov.recent')}
+            items={barItems}
+            language={language}
+          />
+          <VerificationGaugeCard
+            title={s('nav.mgmtVerification')}
+            subtitle={s('nav.mgmtCompanies')}
+            verified={ver.verified ?? 0}
+            waiting={ver.pending ?? 0}
+            rejected={ver.rejected ?? 0}
+            labels={{
+              verified: language === 'ar' ? 'موثّقة' : 'Verified',
+              waiting: language === 'ar' ? 'بانتظار القرار' : 'Waiting',
+              rejected: language === 'ar' ? 'مرفوضة' : 'Rejected',
+              suffix: language === 'ar' ? 'موثّقة' : 'verified',
+            }}
+            language={language}
+          />
+          <PipelineProgressCard
+            title={s('nav.reviewListings')}
+            subtitle={s('nav.mgmtListings')}
+            rows={reviewPipelineRows}
+            language={language}
+          />
+        </div>
       </div>
 
       <div className="db-bottomGrid">

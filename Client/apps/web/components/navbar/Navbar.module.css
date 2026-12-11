@@ -1511,7 +1511,7 @@
 
     .row { gap: 10px; }
     .start { gap: 8px; flex: 1; }
-    .logo :global(.brand-mark) { width: 84px; }
+    .logo :global(.brand-mark) { width: 98px; }
     .burger { display: inline-block; }
 
     .sheet {
@@ -1630,7 +1630,7 @@
 /* narrow phones: compact brand + language controls, chat shortcut drops out
    (chats stay reachable from the sheet and the dashboard) */
 @media (max-width: 480px) {
-    .logo :global(.brand-mark) { width: 68px; }
+    .logo :global(.brand-mark) { width: 80px; }
     .langSwitch { width: 68px; }
     .langThumb { width: 31px; }
     .chatWrap { display: none; }
@@ -1647,7 +1647,7 @@
     .start,
     .end { gap: 6px; }
     .navLogin { --btn-padding: 0 12px; }
-    .logo :global(.brand-mark) { width: 68px; }
+    .logo :global(.brand-mark) { width: 80px; }
     .langSwitch { width: 68px; }
     .langThumb { width: 31px; }
     .bubble, .navChat { width: 40px; height: 40px; }

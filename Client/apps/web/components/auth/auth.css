@@ -964,7 +964,7 @@
 }
 
 .hero.hero-static .brand-mark {
-    width: 148px
+    width: 174px
 }
 
 .hero.hero-static h1 {
@@ -1019,7 +1019,7 @@
 }
 
 .stage.is-compact .login-card .brand-mark {
-    width: 148px
+    width: 174px
 }
 
 .stage.is-compact .login-card .hero-static h1 {
@@ -1072,7 +1072,7 @@
 }
 
 .stage.is-compact .login-card.is-account .brand-mark {
-    width: 118px
+    width: 138px
 }
 
 .stage.is-compact .login-card.is-account .hero.hero-static {
@@ -1407,7 +1407,7 @@
     }
 
     .stage.is-compact .brand-mark {
-        width: 120px
+        width: 140px
     }
 
     .stage.is-compact .lf-sub {
@@ -2137,7 +2137,7 @@
     }
 
     .hero.hero-static .brand-mark {
-        width: 104px
+        width: 122px
     }
 
     .stage.is-compact .login-card .hero.hero-static {
@@ -2150,7 +2150,7 @@
     }
 
     .stage.is-compact .login-card .brand-mark {
-        width: 104px
+        width: 122px
     }
 
     .stage.is-compact .login-card .hero-static h1 {
@@ -2201,7 +2201,7 @@
     }
 
     .hero.hero-static .brand-mark {
-        width: 92px
+        width: 108px
     }
 }
 
@@ -2216,7 +2216,7 @@
     }
 
     .brand-mark {
-        width: 156px
+        width: 182px
     }
 
     .hero h1 {
@@ -2543,7 +2543,7 @@
     }
 
     .stage.is-compact .login-card.is-account .brand-mark {
-        width: 78px
+        width: 92px
     }
 
     .login-card.is-account .lf-register .lf-fields>.lf-field:has(input[name="given-name"]),
