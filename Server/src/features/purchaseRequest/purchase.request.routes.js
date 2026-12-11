@@ -4,6 +4,7 @@ import { createPurchaseRequestController } from "./create/purchase.request.contr
 import { approvePurchaseRequestController } from "./approve/approve.purchase.request.controller.js";
 import { cancelPurchaseRequestController } from "./cancel/cancel.purchase.request.controller.js";
 import { rejectPurchaseRequestController } from "./reject/reject.purchase.request.controller.js";
+import { acceptPricePurchaseRequestController } from "./accept-price/accept.price.request.controller.js";
 import { payPurchaseRequestController, quotePurchaseRequestPaymentController } from "./pay/pay.purchase.request.controller.js";
 import { verifyAccessToken } from "../../middlewares/verify.tokens.js";
 import allowedTo from "../../middlewares/allowed.to.js";
@@ -20,6 +21,9 @@ router.post("/", allowedTo("BUYER", "ADMIN", "OWNER"), createPurchaseRequestCont
 // Approve Purchase Request
 router.patch("/:requestId/approve", allowedTo("SELLER", "ADMIN", "OWNER"), approvePurchaseRequestController);
 router.patch("/:requestId/reject", allowedTo("SELLER", "ADMIN", "OWNER"), rejectPurchaseRequestController);
+
+// Buyer accepts a new listing price on a PRICE_CHANGE_PENDING request
+router.patch("/:requestId/accept-price", allowedTo("BUYER", "ADMIN", "OWNER"), acceptPricePurchaseRequestController);
 
 // Cancel Purchase Request
 router.patch("/:requestId/cancel", allowedTo("BUYER", "ADMIN", "OWNER"), cancelPurchaseRequestController);

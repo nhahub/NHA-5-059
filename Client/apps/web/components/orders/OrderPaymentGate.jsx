@@ -64,6 +64,12 @@ export default function OrderPaymentGate({
     };
   }, [open, id, kind, addressId]);
 
+  useEffect(() => {
+    if (!open || quote?.walletBalance == null) return;
+    const totalDue = Number(quote?.total ?? fallbackAmount ?? 0);
+    setInsufficient(Number.isFinite(totalDue) && totalDue > Number(quote.walletBalance));
+  }, [open, quote, fallbackAmount]);
+
   if (!open) return null;
 
   const total = Number(quote?.total ?? fallbackAmount ?? 0);

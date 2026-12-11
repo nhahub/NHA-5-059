@@ -201,6 +201,14 @@ export default function RequestList({ requests, view }) {
                 {t("orders.expiresIn")}: <b>{countdownText(remaining)}</b>
               </p>
             )}
+            {view === "buyer" && request.status === "price_change" && (
+              <div className={styles.actions}>
+                <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "accept_price")}>
+                  {busyId === request.id ? t("bd.req.working") : t("orders.acceptPrice")}
+                </FlairButton>
+              </div>
+            )}
+
             {view === "buyer" && accepted && (
               <div className={styles.actions}>
                 <FlairButton href={`/purchases/${request.id}/pay`} className={styles.actionBtn}>
@@ -210,11 +218,9 @@ export default function RequestList({ requests, view }) {
             )}
             {view === "seller" && ["pending", "price_change"].includes(request.status) && (
               <div className={styles.actions}>
-                {request.status === "pending" && (
-                  <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "accept")}>
-                    {t("orders.accept")}
-                  </FlairButton>
-                )}
+                <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "accept")}>
+                  {t("orders.accept")}
+                </FlairButton>
 
                 <FlairButton type="button" className={styles.actionBtn} disabled={busyId === request.id} onClick={() => respond(request, "reject")}>
                   {t("orders.reject")}

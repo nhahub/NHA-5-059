@@ -1289,13 +1289,15 @@ const quoteAuctionPayment = async ({
     now = new Date(),
 }) => {
     await requireActiveMember(db, { userId, companyId });
-    const [auction, order] = await Promise.all([
+    const [auction, order, wallet] = await Promise.all([
         getAuction(db, auctionId),
         db.order.findUnique({
             where: { auctionId },
             include: { listing: { select: { unit: true, totalQuantity: true, shippingResponsibility: true } } },
         }),
+        db.wallet.findUnique({ where: { companyId }, select: { balance: true } }),
     ]);
+    const walletBalance = wallet ? Number(wallet.balance) : null;
 
     if (!auction) {
         throw generateError("Auction not found", 404);
@@ -1310,6 +1312,7 @@ const quoteAuctionPayment = async ({
         return {
             productAmount,
             platformFee,
+            walletBalance,
             shippingAmount: toDecimal(0),
             bundles: 0,
             bundlePrice: toDecimal(0),
@@ -1330,6 +1333,7 @@ const quoteAuctionPayment = async ({
     return {
         productAmount: quote.productAmount,
         platformFee,
+        walletBalance,
         shippingAmount: quote.shipping.amount,
         bundles: quote.shipping.bundles,
         bundlePrice: quote.shipping.bundlePrice,

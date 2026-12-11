@@ -374,12 +374,19 @@ const quotePurchaseOrderPayment = async ({
         throw generateError("The purchase request payment deadline has expired", 409);
     }
 
+    const wallet = await db.wallet.findUnique({
+        where: { companyId: order.buyerCompanyId },
+        select: { balance: true },
+    });
+    const walletBalance = wallet ? Number(wallet.balance) : null;
+
     const productAmount = order.amount.minus(order.shippingAmount);
     const platformFee = buyerPlatformFee(productAmount);
     if (order.listing.shippingResponsibility !== "PLATFORM") {
         return {
             productAmount,
             platformFee,
+            walletBalance,
             shippingAmount: toDecimal(0),
             bundles: 0,
             bundlePrice: toDecimal(0),
@@ -400,6 +407,7 @@ const quotePurchaseOrderPayment = async ({
     return {
         productAmount: quote.productAmount,
         platformFee,
+        walletBalance,
         shippingAmount: quote.shipping.amount,
         bundles: quote.shipping.bundles,
         bundlePrice: quote.shipping.bundlePrice,

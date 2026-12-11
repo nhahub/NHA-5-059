@@ -511,7 +511,7 @@ function normalizeBackendOrder(order) {
     orderStatus: order.status,
     paidAt: order.paidAt ?? null,
     createdAt: order.createdAt ?? null,
-    deadline: null,
+    deadline: order.auction?.winnerPaymentDeadline ?? order.purchaseRequest?.paymentDeadline ?? null,
     image: order.image ?? order.listing?.media?.[0]?.url ?? null,
     ...orderShippingFields(order),
     orderId: String(order.id),

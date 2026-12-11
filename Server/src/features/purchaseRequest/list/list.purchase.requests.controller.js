@@ -99,7 +99,7 @@ const listPurchaseRequestsController = asyncWrapper(async (req, res) => {
                 where: {
                     listing: {
                         companyId,
-                        ...(personal || (!isOwnerOrAdmin && roles.includes("SELLER"))
+                        ...(!isOwnerOrAdmin && (personal || roles.includes("SELLER"))
                             ? { OR: [{ managerId: userId }, { createdById: userId }] }
                             : {}),
                     },

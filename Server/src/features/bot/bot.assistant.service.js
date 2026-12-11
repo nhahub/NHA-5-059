@@ -2,7 +2,7 @@ import { BOT_TOOL_DEFINITIONS, executeBotTool } from "./bot.tools.js";
 import { getSessionMedia } from "./bot.media.store.js";
 import { cleanLlmText, groqChatCompletion } from "../../utils/groq.client.js";
 
-const LLM_TIMEOUT_MS = 18_000;
+const LLM_TIMEOUT_MS = 12_000;
 const MAX_TOOL_ROUNDS = 3;
 
 const sessionHistory = new Map();
@@ -114,7 +114,7 @@ export async function handleBotMessage({ sessionId, text, button, locale, accoun
       temperature: 0.25,
       maxTokens: 380,
       timeoutMs: LLM_TIMEOUT_MS,
-      tier: "agent",
+      tier: "fast",
     });
     if (!assistantMsg) break;
 
@@ -156,7 +156,7 @@ export async function handleBotMessage({ sessionId, text, button, locale, accoun
       temperature: 0.25,
       maxTokens: 380,
       timeoutMs: LLM_TIMEOUT_MS,
-      tier: "agent",
+      tier: "fast",
     });
     finalReply = cleanLlmText(synth?.content);
   }

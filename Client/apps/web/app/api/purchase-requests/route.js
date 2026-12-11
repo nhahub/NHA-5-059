@@ -137,6 +137,7 @@ export async function POST(request) {
     const backendPath = {
       accept: `/purchase-requests/${encodeURIComponent(requestId)}/approve`,
       reject: `/purchase-requests/${encodeURIComponent(requestId)}/reject`,
+      accept_price: `/purchase-requests/${encodeURIComponent(requestId)}/accept-price`,
       pay: `/purchase-requests/${encodeURIComponent(requestId)}/pay`,
     }[body.action];
     if (!backendPath) return invalidAction();
@@ -162,6 +163,11 @@ export async function POST(request) {
       result = await acceptPurchaseRequest({ id: requestId, actorId: subject });
     } else if (body.action === 'reject') {
       result = await rejectPurchaseRequest({ id: requestId, actorId: subject });
+    } else if (body.action === 'accept_price') {
+      return NextResponse.json(
+        { error: 'Accepting a new price requires sign-in.', code: 'unauthorized' },
+        { status: 401 },
+      );
     } else {
       result = await payPurchaseRequest({ id: requestId, actorId: subject });
     }

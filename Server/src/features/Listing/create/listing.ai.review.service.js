@@ -3,7 +3,7 @@ import path from "node:path";
 import { cleanLlmText, groqChatCompletion } from "../../../utils/groq.client.js";
 
 const DEFAULT_AI_URL = "https://bikia-ai.livelyplant-d5aa6c4e.francecentral.azurecontainerapps.io";
-const VISION_TIMEOUT_MS = 22_000;
+const VISION_TIMEOUT_MS = 45_000;
 
 let cachedAiKey = null;
 function resolveAiApiKey() {

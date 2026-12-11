@@ -41,6 +41,7 @@ const serializeQuote = (quote) => ({
     bundlePrice: Number(quote.bundlePrice),
     weightKg: Number(quote.weightKg),
     total: Number(quote.total),
+    walletBalance: quote.walletBalance ?? null,
     deliveryAddress: quote.deliveryAddress,
     platformShips: quote.platformShips === true,
 });

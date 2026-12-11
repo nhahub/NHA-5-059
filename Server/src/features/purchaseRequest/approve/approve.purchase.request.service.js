@@ -38,7 +38,7 @@ const approvePurchaseRequestService = async ({
     }
 
     const listing = purchaseRequest.listing;
-    if (purchaseRequest.status !== "PENDING") {
+    if (!["PENDING", "PRICE_CHANGE_PENDING"].includes(purchaseRequest.status)) {
         throw generateError("Only pending purchase requests can be approved", 400);
     }
     if (listing.companyId !== companyId) {
@@ -51,7 +51,7 @@ const approvePurchaseRequestService = async ({
     if (listing.salesMethod !== "FIXED_PRICE" || listing.status !== "PUBLISHED") {
         throw generateError("This listing is not available for purchase", 400);
     }
-    if (!listing.price.equals(purchaseRequest.listingPriceAtRequest)) {
+    if (purchaseRequest.status === "PENDING" && !listing.price.equals(purchaseRequest.listingPriceAtRequest)) {
         throw generateError("Listing price changed. Buyer must accept the new price first", 409);
     }
 

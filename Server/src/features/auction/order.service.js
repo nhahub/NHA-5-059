@@ -109,6 +109,8 @@ const getCompanyOrders = async ({ userId, companyId, roles = [], status, page = 
                 buyerCompany: { select: { name: true } },
                 sellerCompany: { select: { name: true } },
                 dispute: true,
+                auction: { select: { winnerPaymentDeadline: true, status: true } },
+                purchaseRequest: { select: { paymentDeadline: true } },
             },
             orderBy: { createdAt: "desc" },
             skip: (safePage - 1) * safeLimit,

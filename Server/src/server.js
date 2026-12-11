@@ -20,6 +20,10 @@ const start = async () => {
         console.log(`Server is running on port ${PORT}`);
     });
 
+    // Warm up the AI vision container so the first listing review doesn't hit a cold start
+    const aiBase = (process.env.AI_SERVICE_URL || "https://bikia-ai.livelyplant-d5aa6c4e.francecentral.azurecontainerapps.io").replace(/\/+$/, "");
+    fetch(`${aiBase}/health`, { signal: AbortSignal.timeout(5000) }).catch(() => fetch(aiBase, { signal: AbortSignal.timeout(5000) }).catch(() => {}));
+
     const shutdown = async () => {
         try {
             server.close();
