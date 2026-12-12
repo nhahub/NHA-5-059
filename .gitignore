@@ -43,3 +43,7 @@ __pycache__/
 Server/docs/*
 !Server/docs/SEED_DATA.md
 !Server/docs/SEED_CREDENTIALS.md
+
+# Local secrets - never commit
+chatbot/keys/
+Client/apps/web/env.development
